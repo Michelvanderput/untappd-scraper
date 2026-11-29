@@ -1,21 +1,35 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-11-29T15:06:34.387Z",
-  "count": 396,
-  "scrape_duration_seconds": 2.15,
+  "fetched_at": "2026-11-29T20:08:49.737Z",
+  "count": 388,
+  "scrape_duration_seconds": 2.06,
   "stats": {
-    "total_fetched": 396,
-    "total_valid": 396,
+    "total_fetched": 388,
+    "total_valid": 388,
     "duplicates_removed": 0,
     "errors": 0,
     "by_category": {
       "Vaste bieren van de tap": 11,
       "Wisseltap bieren": 17,
-      "Op=Op kaart": 73,
+      "Op=Op kaart": 65,
       "Bierbijbel": 295
     }
   },
   "beers": [
+    {
+      "name": "Blueprints: Star Dust",
+      "beer_url": "https://untappd.com/b/moersleutel-craft-brewery-blueprints-star-dust/6853067",
+      "image_url": "https://labels.untappd.com/6853067",
+      "style": "IPA - New England / Hazy",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 6.5,
+      "ibu": null,
+      "rating": 3.81,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
     {
       "name": "Karmeliet Grand Cru Brut",
       "beer_url": "https://untappd.com/b/brouwerij-bosteels-karmeliet-grand-cru-brut/7230867",
@@ -166,20 +180,6 @@
       "subcategory": null,
       "abv": 6.6,
       "ibu": 15,
-      "rating": 3.8,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
-      "name": "Quad 2024",
-      "beer_url": "https://untappd.com/b/moersleutel-craft-brewery-quad/5873935",
-      "image_url": "https://labels.untappd.com/5873935",
-      "style": "Belgian Quadrupel",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 11,
-      "ibu": 31,
       "rating": 3.8,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
@@ -354,20 +354,6 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
     {
-      "name": "Jef Gosemans",
-      "beer_url": "https://untappd.com/b/brauw-jef-gosemans/4745666",
-      "image_url": "https://labels.untappd.com/4745666",
-      "style": "Sour - Other Gose",
-      "brewery_url": null,
-      "category": "Op=Op kaart",
-      "subcategory": null,
-      "abv": 5.2,
-      "ibu": 9,
-      "rating": 3.31,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
-    },
-    {
       "name": "Meestereske Kinky Tripel",
       "beer_url": "https://untappd.com/b/brewery-de-meester-meestereske-kinky-tripel/5640944",
       "image_url": "https://labels.untappd.com/5640944",
@@ -455,20 +441,6 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
     {
-      "name": "Kompel Nostalgia Collection \"Schietmeester\"",
-      "beer_url": "https://untappd.com/b/brouwerij-kompel-kompel-nostalgia-collection-schietmeester/6622825",
-      "image_url": "https://labels.untappd.com/6622825",
-      "style": "Belgian Blonde",
-      "brewery_url": null,
-      "category": "Op=Op kaart",
-      "subcategory": null,
-      "abv": 7,
-      "ibu": 30,
-      "rating": 3.6,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
-    },
-    {
       "name": "Tarot d'Or",
       "beer_url": "https://untappd.com/b/brouwerij-lindemans-tarot-d-or/5213526",
       "image_url": "https://labels.untappd.com/5213526",
@@ -497,20 +469,6 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
     {
-      "name": "ADONIS",
-      "beer_url": "https://untappd.com/b/brouwerij-lost-adonis/6225058",
-      "image_url": "https://labels.untappd.com/6225058",
-      "style": "Stout - Russian Imperial",
-      "brewery_url": null,
-      "category": "Op=Op kaart",
-      "subcategory": null,
-      "abv": 12.5,
-      "ibu": 42,
-      "rating": 3.9,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
-    },
-    {
       "name": "Light Pants",
       "beer_url": "https://untappd.com/b/de-struise-brouwers-light-pants/5908104",
       "image_url": "https://labels.untappd.com/5908104",
@@ -535,34 +493,6 @@
       "abv": 10,
       "ibu": 27,
       "rating": 3.76,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
-    },
-    {
-      "name": "Tamera",
-      "beer_url": "https://untappd.com/b/enigma-belgian-brewery-tamera/1477291",
-      "image_url": "https://labels.untappd.com/1477291",
-      "style": "Belgian Tripel",
-      "brewery_url": null,
-      "category": "Op=Op kaart",
-      "subcategory": null,
-      "abv": 9,
-      "ibu": 29,
-      "rating": 3.56,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
-    },
-    {
-      "name": "Smooth Criminals: Cosmic Blast",
-      "beer_url": "https://untappd.com/b/frontaal-brewing-co-smooth-criminals-cosmic-blast/6728161",
-      "image_url": "https://labels.untappd.com/6728161",
-      "style": "Sour - Smoothie / Pastry",
-      "brewery_url": null,
-      "category": "Op=Op kaart",
-      "subcategory": null,
-      "abv": 6.5,
-      "ibu": null,
-      "rating": 3.94,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -634,20 +564,6 @@
       "abv": 5.7,
       "ibu": 25,
       "rating": 3.41,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
-    },
-    {
-      "name": "Let's Get Stout",
-      "beer_url": "https://untappd.com/b/jopen-let-s-get-stout/6652941",
-      "image_url": "https://labels.untappd.com/6652941",
-      "style": "Stout - Irish Dry",
-      "brewery_url": null,
-      "category": "Op=Op kaart",
-      "subcategory": null,
-      "abv": 4.2,
-      "ibu": null,
-      "rating": 3.34,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -820,20 +736,6 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
     {
-      "name": "Crazy Lines Series: Waves",
-      "beer_url": "https://untappd.com/b/nepo-brewing-crazy-lines-series-waves/6695300",
-      "image_url": "https://labels.untappd.com/6695300",
-      "style": "IPA - New England / Hazy",
-      "brewery_url": null,
-      "category": "Op=Op kaart",
-      "subcategory": null,
-      "abv": 6.1,
-      "ibu": null,
-      "rating": 3.8,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
-    },
-    {
       "name": "Gold Series: Alpha Howl",
       "beer_url": "https://untappd.com/b/nepo-brewing-alpha-howl/6733321",
       "image_url": "https://labels.untappd.com/6733321",
@@ -900,20 +802,6 @@
       "abv": 4.9,
       "ibu": 14,
       "rating": 3.58,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
-    },
-    {
-      "name": "Say Hello To My Little Friend",
-      "beer_url": "https://untappd.com/b/uiltje-brewing-company-say-hello-to-my-little-friend/6382258",
-      "image_url": "https://labels.untappd.com/6382258",
-      "style": "IPA - Imperial / Double",
-      "brewery_url": null,
-      "category": "Op=Op kaart",
-      "subcategory": null,
-      "abv": 8,
-      "ibu": null,
-      "rating": 3.69,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
