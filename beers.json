@@ -1,21 +1,49 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-03T06:18:45.797Z",
-  "count": 399,
-  "scrape_duration_seconds": 1.52,
+  "fetched_at": "2026-12-03T14:45:30.757Z",
+  "count": 400,
+  "scrape_duration_seconds": 2.03,
   "stats": {
-    "total_fetched": 399,
-    "total_valid": 399,
+    "total_fetched": 400,
+    "total_valid": 400,
     "duplicates_removed": 0,
     "errors": 0,
     "by_category": {
       "Vaste bieren van de tap": 11,
-      "Wisseltap bieren": 17,
+      "Wisseltap bieren": 18,
       "Op=Op kaart": 76,
       "Bierbijbel": 295
     }
   },
   "beers": [
+    {
+      "name": "Bush de Noël",
+      "beer_url": "https://untappd.com/b/brasserie-dubuisson-bush-de-noel/12695",
+      "image_url": "https://labels.untappd.com/12695",
+      "style": "Winter Ale",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 12,
+      "ibu": 21,
+      "rating": 3.71,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
+      "name": "Glühkriek",
+      "beer_url": "https://untappd.com/b/brouwerij-liefmans-gluhkriek/2353",
+      "image_url": "https://labels.untappd.com/2353",
+      "style": "Fruit Beer",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 6,
+      "ibu": 13,
+      "rating": 3.45,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
     {
       "name": "Val-Dieu Grand Cru",
       "beer_url": "https://untappd.com/b/brasserie-de-l-abbaye-du-val-dieu-val-dieu-grand-cru/352",
@@ -111,7 +139,7 @@
       "subcategory": null,
       "abv": 6.5,
       "ibu": 26,
-      "rating": 3.66,
+      "rating": 3.68,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -210,20 +238,6 @@
       "abv": 6.1,
       "ibu": 25,
       "rating": 3.5,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
-      "name": "Corsendonk Grand Hops (2026)",
-      "beer_url": "https://untappd.com/b/brouwerij-corsendonk-corsendonk-grand-hops-2026/6678573",
-      "image_url": "https://labels.untappd.com/6678573",
-      "style": "IPA - Belgian",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 6.9,
-      "ibu": null,
-      "rating": 3.58,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -408,7 +422,7 @@
       "subcategory": null,
       "abv": 10,
       "ibu": 20,
-      "rating": 3.88,
+      "rating": 3.84,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -450,7 +464,7 @@
       "subcategory": null,
       "abv": 6.8,
       "ibu": null,
-      "rating": 4.07,
+      "rating": 4.08,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -478,7 +492,7 @@
       "subcategory": null,
       "abv": 8.8,
       "ibu": 24,
-      "rating": 3.83,
+      "rating": 3.82,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -675,7 +689,7 @@
       "subcategory": null,
       "abv": 7,
       "ibu": null,
-      "rating": 3.69,
+      "rating": 3.68,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -815,7 +829,7 @@
       "subcategory": null,
       "abv": 11.3,
       "ibu": null,
-      "rating": 3.69,
+      "rating": 3.68,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -843,7 +857,7 @@
       "subcategory": null,
       "abv": 8.2,
       "ibu": null,
-      "rating": 3.36,
+      "rating": 3.39,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -1067,7 +1081,7 @@
       "subcategory": null,
       "abv": 6.5,
       "ibu": null,
-      "rating": 4.18,
+      "rating": 4.17,
       "container": "473ml",
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
