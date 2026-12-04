@@ -1,6 +1,261 @@
 {
   "changes": [
     {
+      "date": "2026-12-04T14:21:16.085Z",
+      "summary": {
+        "added": 12,
+        "removed": 0,
+        "updated": 12,
+        "total_beers": 411
+      },
+      "added": [
+        {
+          "name": "Gordon Xmas",
+          "beer_url": "https://untappd.com/b/brewery-john-martin-and-brewery-timmermans-gordon-xmas/12258",
+          "category": "Wisseltap bieren",
+          "subcategory": null,
+          "style": "Scotch Ale / Wee Heavy",
+          "abv": 8.8,
+          "image_url": "https://labels.untappd.com/12258"
+        },
+        {
+          "name": "Ink & Dagger",
+          "beer_url": "https://untappd.com/b/amundsen-bryggeri-ink-and-dagger/1785462",
+          "category": "Op=Op kaart",
+          "subcategory": null,
+          "style": "IPA - Other",
+          "abv": 6.5,
+          "image_url": "https://labels.untappd.com/1785462"
+        },
+        {
+          "name": "Crabbie's Original Alcoholic Ginger Beer",
+          "beer_url": "https://untappd.com/b/brookfield-drinks-ltd-crabbie-s-original-alcoholic-ginger-beer/18526",
+          "category": "Op=Op kaart",
+          "subcategory": null,
+          "style": "Hard Ginger Beer",
+          "abv": 4.8,
+          "image_url": "https://labels.untappd.com/18526"
+        },
+        {
+          "name": "New York Mocaccino",
+          "beer_url": "https://untappd.com/b/mad-scientist-new-york-mocaccino/2485923",
+          "category": "Op=Op kaart",
+          "subcategory": null,
+          "style": "Stout - Milk / Sweet",
+          "abv": 6.6,
+          "image_url": "https://labels.untappd.com/2485923"
+        },
+        {
+          "name": "Méga Trip",
+          "beer_url": "https://untappd.com/b/les-intenables-craft-beer-mega-trip/3820092",
+          "category": "Op=Op kaart",
+          "subcategory": null,
+          "style": "Belgian Tripel",
+          "abv": 7.5,
+          "image_url": "https://labels.untappd.com/3820092"
+        },
+        {
+          "name": "iKi Yuzu",
+          "beer_url": "https://untappd.com/b/iki-beer-iki-yuzu/31656",
+          "category": "Op=Op kaart",
+          "subcategory": null,
+          "brewery": "IKi beer",
+          "style": "Spiced / Herbed Beer",
+          "abv": 4.5,
+          "image_url": "https://labels.untappd.com/31656"
+        },
+        {
+          "name": "Hop House 13 Lager",
+          "beer_url": "https://untappd.com/b/guinness-hop-house-13-lager/989661",
+          "category": "Op=Op kaart",
+          "subcategory": null,
+          "style": "Lager - Pale",
+          "abv": 4.1,
+          "image_url": "https://labels.untappd.com/989661"
+        },
+        {
+          "name": "Leviathan",
+          "beer_url": "https://untappd.com/b/holy-goat-brewing-leviathan/7230943",
+          "category": "Op=Op kaart",
+          "subcategory": null,
+          "style": "Sour - Flanders Red Ale",
+          "abv": 11,
+          "image_url": "https://labels.untappd.com/7230943"
+        },
+        {
+          "name": "Vicaris Tripel / Gueuze",
+          "beer_url": "https://untappd.com/b/brouwerij-dilewyns-vicaris-tripel-gueuze/173345",
+          "category": "Op=Op kaart",
+          "subcategory": null,
+          "style": "Lambic - Other",
+          "abv": 7,
+          "image_url": "https://labels.untappd.com/173345"
+        },
+        {
+          "name": "Triporteur From Heaven",
+          "beer_url": "https://untappd.com/b/bombrewery-triporteur-from-heaven/213636",
+          "category": "Op=Op kaart",
+          "subcategory": null,
+          "style": "Belgian Blonde",
+          "abv": 6.2,
+          "image_url": "https://labels.untappd.com/213636"
+        },
+        {
+          "name": "Viven Smoked Porter",
+          "beer_url": "https://untappd.com/b/beerdevelopment-viven-viven-smoked-porter/157081",
+          "category": "Op=Op kaart",
+          "subcategory": null,
+          "style": "Porter - Smoked",
+          "abv": 7,
+          "image_url": "https://labels.untappd.com/157081"
+        },
+        {
+          "name": "Mc Chouffe",
+          "beer_url": "https://untappd.com/b/brasserie-d-achouffe-mc-chouffe/52336",
+          "category": "Op=Op kaart",
+          "subcategory": null,
+          "style": "Brown Ale - Belgian",
+          "abv": 8,
+          "image_url": "https://labels.untappd.com/52336"
+        }
+      ],
+      "removed": [],
+      "updated": [
+        {
+          "name": "Val-Dieu Grand Cru",
+          "beer_url": "https://untappd.com/b/brasserie-de-l-abbaye-du-val-dieu-val-dieu-grand-cru/352",
+          "changes": {
+            "category": {
+              "old": "Bierbijbel",
+              "new": "Wisseltap bieren"
+            }
+          }
+        },
+        {
+          "name": "Viva El Ryengoud",
+          "beer_url": "https://untappd.com/b/jopen-viva-el-ryengoud/6657462",
+          "changes": {
+            "category": {
+              "old": "Op=Op kaart",
+              "new": "Wisseltap bieren"
+            }
+          }
+        },
+        {
+          "name": "Tongerlo Tripel",
+          "beer_url": "https://untappd.com/b/brouwerij-haacht-brasserie-tongerlo-tripel/27099",
+          "changes": {
+            "container": {
+              "old": "33cl Bottle",
+              "new": null
+            },
+            "category": {
+              "old": "Bierbijbel",
+              "new": "Wisseltap bieren"
+            }
+          }
+        },
+        {
+          "name": "Ter Dolen Blond",
+          "beer_url": "https://untappd.com/b/ter-dolen-ter-dolen-blond/55364",
+          "changes": {
+            "container": {
+              "old": "33cl Bottle",
+              "new": null
+            },
+            "category": {
+              "old": "Bierbijbel",
+              "new": "Wisseltap bieren"
+            }
+          }
+        },
+        {
+          "name": "Tripel LeFort",
+          "beer_url": "https://untappd.com/b/omer-vander-ghinste-tripel-lefort/1533976",
+          "changes": {
+            "container": {
+              "old": "33cl Bottle",
+              "new": null
+            },
+            "category": {
+              "old": "Bierbijbel",
+              "new": "Wisseltap bieren"
+            }
+          }
+        },
+        {
+          "name": "GOODBYE",
+          "beer_url": "https://untappd.com/b/brouwerij-lost-goodbye/6560700",
+          "changes": {
+            "rating": {
+              "old": 4.08,
+              "new": 4.07
+            }
+          }
+        },
+        {
+          "name": "Crazy Lines Series: Case Study",
+          "beer_url": "https://untappd.com/b/nepo-brewing-crazy-lines-series-case-study/6809238",
+          "changes": {
+            "rating": {
+              "old": 3.79,
+              "new": 3.78
+            }
+          }
+        },
+        {
+          "name": "Golden Ticket",
+          "beer_url": "https://untappd.com/b/two-chefs-brewing-golden-ticket/6781143",
+          "changes": {
+            "rating": {
+              "old": 3.68,
+              "new": 3.69
+            }
+          }
+        },
+        {
+          "name": "Superfoeder",
+          "beer_url": "https://untappd.com/b/uiltje-brewing-company-superfoeder/7614553",
+          "changes": {
+            "rating": {
+              "old": 3.39,
+              "new": 3.36
+            }
+          }
+        },
+        {
+          "name": "HOP//CODE X.01",
+          "beer_url": "https://untappd.com/b/gaspard-brasserie-artisanale-hop-code-x-01/6861449",
+          "changes": {
+            "rating": {
+              "old": 4.2,
+              "new": 4.19
+            }
+          }
+        },
+        {
+          "name": "Cuvée Sofie",
+          "beer_url": "https://untappd.com/b/brouwerij-alvinne-cuvee-sofie/662302",
+          "changes": {
+            "category": {
+              "old": "Bierbijbel",
+              "new": "Op=Op kaart"
+            }
+          }
+        },
+        {
+          "name": "Phi",
+          "beer_url": "https://untappd.com/b/brouwerij-alvinne-phi/558162",
+          "changes": {
+            "category": {
+              "old": "Bierbijbel",
+              "new": "Op=Op kaart"
+            }
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-03T19:19:33.174Z",
       "summary": {
         "added": 0,
@@ -10121,183 +10376,6 @@
             "category": {
               "old": "Bierbijbel",
               "new": "Op=Op kaart"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "date": "2026-11-23T17:28:14.399Z",
-      "summary": {
-        "added": 0,
-        "removed": 0,
-        "updated": 14,
-        "total_beers": 396
-      },
-      "added": [],
-      "removed": [],
-      "updated": [
-        {
-          "name": "Gouden Vorst",
-          "beer_url": "https://untappd.com/b/delirium-huyghe-brewery-gouden-vorst/7685254",
-          "changes": {
-            "rating": {
-              "old": 3.7,
-              "new": 3.77
-            }
-          }
-        },
-        {
-          "name": "Chimay Grande Réserve (Blue)",
-          "beer_url": "https://untappd.com/b/bieres-de-chimay-chimay-grande-reserve-blue/34039",
-          "changes": {
-            "container": {
-              "old": "33cl Bottle",
-              "new": null
-            },
-            "category": {
-              "old": "Bierbijbel",
-              "new": "Wisseltap bieren"
-            }
-          }
-        },
-        {
-          "name": "Tongerlo Tripel",
-          "beer_url": "https://untappd.com/b/brouwerij-haacht-brasserie-tongerlo-tripel/27099",
-          "changes": {
-            "container": {
-              "old": "33cl Bottle",
-              "new": null
-            },
-            "category": {
-              "old": "Bierbijbel",
-              "new": "Wisseltap bieren"
-            }
-          }
-        },
-        {
-          "name": "Prior 8",
-          "beer_url": "https://untappd.com/b/brouwerij-st-bernardus-prior-8/475",
-          "changes": {
-            "container": {
-              "old": "33cl Bottle",
-              "new": null
-            },
-            "category": {
-              "old": "Bierbijbel",
-              "new": "Wisseltap bieren"
-            }
-          }
-        },
-        {
-          "name": "Ter Dolen Blond",
-          "beer_url": "https://untappd.com/b/ter-dolen-ter-dolen-blond/55364",
-          "changes": {
-            "container": {
-              "old": "33cl Bottle",
-              "new": null
-            },
-            "category": {
-              "old": "Bierbijbel",
-              "new": "Wisseltap bieren"
-            }
-          }
-        },
-        {
-          "name": "Val-Dieu Triple",
-          "beer_url": "https://untappd.com/b/brasserie-de-l-abbaye-du-val-dieu-val-dieu-triple/442",
-          "changes": {
-            "container": {
-              "old": "33cl Bottle",
-              "new": null
-            },
-            "category": {
-              "old": "Bierbijbel",
-              "new": "Wisseltap bieren"
-            }
-          }
-        },
-        {
-          "name": "Tripel LeFort",
-          "beer_url": "https://untappd.com/b/omer-vander-ghinste-tripel-lefort/1533976",
-          "changes": {
-            "container": {
-              "old": "33cl Bottle",
-              "new": null
-            },
-            "category": {
-              "old": "Bierbijbel",
-              "new": "Wisseltap bieren"
-            }
-          }
-        },
-        {
-          "name": "Vreug Duuster (Editie 2026-2027)",
-          "beer_url": "https://untappd.com/b/brouwerij-vakwerk-vreug-duuster-editie-2026-2027/7658638",
-          "changes": {
-            "rating": {
-              "old": 3.91,
-              "new": 3.87
-            }
-          }
-        },
-        {
-          "name": "LOST+ 2026",
-          "beer_url": "https://untappd.com/b/brouwerij-lost-lost-2026/7659414",
-          "changes": {
-            "rating": {
-              "old": 4.34,
-              "new": 4.33
-            }
-          }
-        },
-        {
-          "name": "Let's Get Stout",
-          "beer_url": "https://untappd.com/b/jopen-let-s-get-stout/6652941",
-          "changes": {
-            "rating": {
-              "old": 3.35,
-              "new": 3.34
-            }
-          }
-        },
-        {
-          "name": "Cuvée Sofie",
-          "beer_url": "https://untappd.com/b/brouwerij-alvinne-cuvee-sofie/662302",
-          "changes": {
-            "category": {
-              "old": "Bierbijbel",
-              "new": "Op=Op kaart"
-            }
-          }
-        },
-        {
-          "name": "Phi",
-          "beer_url": "https://untappd.com/b/brouwerij-alvinne-phi/558162",
-          "changes": {
-            "category": {
-              "old": "Bierbijbel",
-              "new": "Op=Op kaart"
-            }
-          }
-        },
-        {
-          "name": "Ridgeback B.A. 2026",
-          "beer_url": "https://untappd.com/b/frontaal-brewing-co-ridgeback-b-a-2026/7614518",
-          "changes": {
-            "rating": {
-              "old": 4.11,
-              "new": 4.12
-            }
-          }
-        },
-        {
-          "name": "Floris Passion",
-          "beer_url": "https://untappd.com/b/delirium-huyghe-brewery-floris-passion/70362",
-          "changes": {
-            "rating": {
-              "old": 3.45,
-              "new": 3.46
             }
           }
         }
