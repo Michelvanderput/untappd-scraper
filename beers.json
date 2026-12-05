@@ -1,17 +1,17 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-05T20:04:51.210Z",
-  "count": 411,
-  "scrape_duration_seconds": 1.69,
+  "fetched_at": "2026-12-05T23:51:04.675Z",
+  "count": 412,
+  "scrape_duration_seconds": 2.13,
   "stats": {
-    "total_fetched": 411,
-    "total_valid": 411,
+    "total_fetched": 412,
+    "total_valid": 412,
     "duplicates_removed": 0,
     "errors": 0,
     "by_category": {
       "Wisseltap bieren": 18,
       "Vaste bieren van de tap": 11,
-      "Op=Op kaart": 87,
+      "Op=Op kaart": 88,
       "Bierbijbel": 295
     }
   },
@@ -268,6 +268,20 @@
       "rating": 3.72,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
+      "name": "Santa Bee",
+      "beer_url": "https://untappd.com/b/brouwerij-boelens-santa-bee/9515",
+      "image_url": "https://labels.untappd.com/9515",
+      "style": "Winter Ale",
+      "brewery_url": null,
+      "category": "Op=Op kaart",
+      "subcategory": null,
+      "abv": 8.5,
+      "ibu": null,
+      "rating": 3.32,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
     {
       "name": "Ink & Dagger",
