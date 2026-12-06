@@ -1,8 +1,8 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-06T15:17:09.118Z",
+  "fetched_at": "2026-12-06T20:04:44.498Z",
   "count": 412,
-  "scrape_duration_seconds": 0.97,
+  "scrape_duration_seconds": 1.64,
   "stats": {
     "total_fetched": 412,
     "total_valid": 412,
@@ -11,8 +11,8 @@
     "by_category": {
       "Vaste bieren van de tap": 11,
       "Wisseltap bieren": 18,
-      "Bierbijbel": 295,
-      "Op=Op kaart": 88
+      "Op=Op kaart": 88,
+      "Bierbijbel": 295
     }
   },
   "beers": [
@@ -27,6 +27,20 @@
       "abv": 6,
       "ibu": 13,
       "rating": 3.45,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
+      "name": "Deer Hunter (2026)",
+      "beer_url": "https://untappd.com/b/frontaal-brewing-co-deer-hunter-2026/7661260",
+      "image_url": "https://labels.untappd.com/7661260",
+      "style": "Stout - Imperial / Double",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 10,
+      "ibu": null,
+      "rating": 3.86,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -182,20 +196,6 @@
       "abv": 9,
       "ibu": 35,
       "rating": 3.64,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
-      "name": "Caramel Fudge Stout",
-      "beer_url": "https://untappd.com/b/brouwerij-kees-caramel-fudge-stout/1345611",
-      "image_url": "https://labels.untappd.com/1345611",
-      "style": "Stout - Imperial / Double Pastry",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 11.5,
-      "ibu": 45,
-      "rating": 3.84,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
