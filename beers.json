@@ -1,18 +1,18 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-08T05:58:26.733Z",
-  "count": 412,
-  "scrape_duration_seconds": 1.6,
+  "fetched_at": "2026-12-08T17:42:11.998Z",
+  "count": 413,
+  "scrape_duration_seconds": 1.9,
   "stats": {
-    "total_fetched": 412,
-    "total_valid": 412,
+    "total_fetched": 413,
+    "total_valid": 413,
     "duplicates_removed": 0,
     "errors": 0,
     "by_category": {
-      "Vaste bieren van de tap": 11,
+      "Op=Op kaart": 89,
       "Wisseltap bieren": 18,
-      "Op=Op kaart": 88,
-      "Bierbijbel": 295
+      "Bierbijbel": 295,
+      "Vaste bieren van de tap": 11
     }
   },
   "beers": [
@@ -40,7 +40,7 @@
       "subcategory": null,
       "abv": 10,
       "ibu": null,
-      "rating": 3.86,
+      "rating": 3.87,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -125,7 +125,7 @@
       "subcategory": null,
       "abv": 4.3,
       "ibu": null,
-      "rating": 3.44,
+      "rating": 3.45,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -153,7 +153,7 @@
       "subcategory": null,
       "abv": 7.1,
       "ibu": 28,
-      "rating": 3.63,
+      "rating": 3.64,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -268,6 +268,20 @@
       "rating": 3.72,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
+      "name": "Herkenrode Abbey Cister",
+      "beer_url": "https://untappd.com/b/brouwerij-cornelissen-herkenrode-abbey-cister/2197345",
+      "image_url": "https://labels.untappd.com/2197345",
+      "style": "Belgian Blonde",
+      "brewery_url": null,
+      "category": "Op=Op kaart",
+      "subcategory": null,
+      "abv": 6.5,
+      "ibu": 30,
+      "rating": 3.44,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
     {
       "name": "Santa Bee",
@@ -420,7 +434,7 @@
       "subcategory": null,
       "abv": 7,
       "ibu": null,
-      "rating": 3.46,
+      "rating": 3.45,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -591,7 +605,7 @@
       "subcategory": null,
       "abv": 10,
       "ibu": 20,
-      "rating": 3.71,
+      "rating": 3.69,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -760,7 +774,7 @@
       "subcategory": null,
       "abv": 6,
       "ibu": 30,
-      "rating": 3.61,
+      "rating": 3.62,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -774,7 +788,7 @@
       "subcategory": null,
       "abv": 4.3,
       "ibu": null,
-      "rating": 3.44,
+      "rating": 3.45,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -998,7 +1012,7 @@
       "subcategory": null,
       "abv": 11.3,
       "ibu": null,
-      "rating": 3.71,
+      "rating": 3.72,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -1012,7 +1026,7 @@
       "subcategory": null,
       "abv": 11.1,
       "ibu": null,
-      "rating": 3.82,
+      "rating": 3.81,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -1026,7 +1040,7 @@
       "subcategory": null,
       "abv": 8.2,
       "ibu": null,
-      "rating": 3.27,
+      "rating": 3.29,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -1082,7 +1096,7 @@
       "subcategory": null,
       "abv": 5,
       "ibu": 29,
-      "rating": 3.27,
+      "rating": 3.28,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -1152,7 +1166,7 @@
       "subcategory": null,
       "abv": 9,
       "ibu": null,
-      "rating": 4.05,
+      "rating": 4.06,
       "container": "473ml",
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
