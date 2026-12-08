@@ -1,18 +1,18 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-08T17:42:11.998Z",
-  "count": 413,
-  "scrape_duration_seconds": 1.9,
+  "fetched_at": "2026-12-08T23:18:28.452Z",
+  "count": 412,
+  "scrape_duration_seconds": 1.41,
   "stats": {
-    "total_fetched": 413,
-    "total_valid": 413,
+    "total_fetched": 412,
+    "total_valid": 412,
     "duplicates_removed": 0,
     "errors": 0,
     "by_category": {
-      "Op=Op kaart": 89,
+      "Vaste bieren van de tap": 11,
       "Wisseltap bieren": 18,
-      "Bierbijbel": 295,
-      "Vaste bieren van de tap": 11
+      "Op=Op kaart": 88,
+      "Bierbijbel": 295
     }
   },
   "beers": [
@@ -31,6 +31,34 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
     {
+      "name": "Witte Winter",
+      "beer_url": "https://untappd.com/b/jopen-witte-winter/6073415",
+      "image_url": "https://labels.untappd.com/6073415",
+      "style": "Wheat Beer - Witbier / Blanche",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 7.5,
+      "ibu": 25,
+      "rating": 3.6,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
+      "name": "Straffe Hendrik Xmas Blend (2025)",
+      "beer_url": "https://untappd.com/b/brouwerij-de-halve-maan-straffe-hendrik-xmas-blend-2025/6454973",
+      "image_url": "https://labels.untappd.com/6454973",
+      "style": "Winter Ale",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 11,
+      "ibu": 35,
+      "rating": 3.84,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
       "name": "Deer Hunter (2026)",
       "beer_url": "https://untappd.com/b/frontaal-brewing-co-deer-hunter-2026/7661260",
       "image_url": "https://labels.untappd.com/7661260",
@@ -41,20 +69,6 @@
       "abv": 10,
       "ibu": null,
       "rating": 3.87,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
-      "name": "Gordon Xmas",
-      "beer_url": "https://untappd.com/b/brewery-john-martin-and-brewery-timmermans-gordon-xmas/12258",
-      "image_url": "https://labels.untappd.com/12258",
-      "style": "Scotch Ale / Wee Heavy",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 8.8,
-      "ibu": 38,
-      "rating": 3.42,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -112,20 +126,6 @@
       "abv": 10,
       "ibu": 17,
       "rating": 4.11,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
-      "name": "Viva El Ryengoud",
-      "beer_url": "https://untappd.com/b/jopen-viva-el-ryengoud/6657462",
-      "image_url": "https://labels.untappd.com/6657462",
-      "style": "Rye Beer",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 4.3,
-      "ibu": null,
-      "rating": 3.45,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -634,20 +634,6 @@
       "abv": 8,
       "ibu": 16,
       "rating": 3.56,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
-    },
-    {
-      "name": "GOODBYE",
-      "beer_url": "https://untappd.com/b/brouwerij-lost-goodbye/6560700",
-      "image_url": "https://labels.untappd.com/6560700",
-      "style": "IPA - New England / Hazy",
-      "brewery_url": null,
-      "category": "Op=Op kaart",
-      "subcategory": null,
-      "abv": 6.8,
-      "ibu": null,
-      "rating": 4.07,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
