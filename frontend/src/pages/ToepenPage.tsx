@@ -248,11 +248,11 @@ function PlayerRow({
             </span>
             {dealer && !out && (
               <span
-                className="enter-pop shrink-0 inline-flex items-center h-6 px-2 rounded-full text-[11px] font-semibold uppercase tracking-wider"
-                style={{ background: INK, color: '#f7f1e6' }}
+                className="enter-pop shrink-0 inline-flex items-center h-7 px-2.5 rounded-full border-2 text-xl leading-none -rotate-3"
+                style={{ ...HAND, fontWeight: 700, color: INK, borderColor: INK }}
                 title="Deze speler deelt deze ronde"
               >
-                Deelt
+                deelt
               </span>
             )}
             {p && (
