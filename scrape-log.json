@@ -1,5 +1,22 @@
 [
   {
+    "timestamp": "2026-12-10T21:58:46.240Z",
+    "success": true,
+    "duration_seconds": 1.59,
+    "beers_count": 407,
+    "stats": {
+      "totalFetched": 407,
+      "totalValid": 407,
+      "errors": 0,
+      "byCategory": {
+        "Vaste bieren van de tap": 11,
+        "Wisseltap bieren": 18,
+        "Op=Op kaart": 83,
+        "Bierbijbel": 295
+      }
+    }
+  },
+  {
     "timestamp": "2026-12-10T07:21:25.908Z",
     "success": true,
     "duration_seconds": 1.41,
@@ -1664,23 +1681,6 @@
     "timestamp": "2026-11-06T13:46:40.760Z",
     "success": true,
     "duration_seconds": 2.82,
-    "beers_count": 396,
-    "stats": {
-      "totalFetched": 396,
-      "totalValid": 396,
-      "errors": 0,
-      "byCategory": {
-        "Vaste bieren van de tap": 11,
-        "Wisseltap bieren": 17,
-        "Op=Op kaart": 73,
-        "Bierbijbel": 295
-      }
-    }
-  },
-  {
-    "timestamp": "2026-11-05T23:17:25.248Z",
-    "success": true,
-    "duration_seconds": 2.57,
     "beers_count": 396,
     "stats": {
       "totalFetched": 396,
