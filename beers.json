@@ -1,35 +1,21 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-10T21:58:46.236Z",
-  "count": 407,
-  "scrape_duration_seconds": 1.59,
+  "fetched_at": "2026-12-11T05:32:47.951Z",
+  "count": 408,
+  "scrape_duration_seconds": 1.63,
   "stats": {
-    "total_fetched": 407,
-    "total_valid": 407,
+    "total_fetched": 408,
+    "total_valid": 408,
     "duplicates_removed": 0,
     "errors": 0,
     "by_category": {
       "Vaste bieren van de tap": 11,
       "Wisseltap bieren": 18,
-      "Op=Op kaart": 83,
+      "Op=Op kaart": 84,
       "Bierbijbel": 295
     }
   },
   "beers": [
-    {
-      "name": "Jingle Hops 2026",
-      "beer_url": "https://untappd.com/b/brouwerij-kees-jingle-hops-2026/7672720",
-      "image_url": "https://labels.untappd.com/7672720",
-      "style": "IPA - Triple",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 8,
-      "ibu": 51,
-      "rating": 3.66,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
     {
       "name": "Glühkriek",
       "beer_url": "https://untappd.com/b/brouwerij-liefmans-gluhkriek/2353",
@@ -41,6 +27,20 @@
       "abv": 6,
       "ibu": 13,
       "rating": 3.45,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
+      "name": "Jingle Hops 2026",
+      "beer_url": "https://untappd.com/b/brouwerij-kees-jingle-hops-2026/7672720",
+      "image_url": "https://labels.untappd.com/7672720",
+      "style": "IPA - Triple",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 8,
+      "ibu": 51,
+      "rating": 3.66,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -268,6 +268,21 @@
       "rating": 3.72,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
+      "name": "Trappist Westvleteren Blond",
+      "beer_url": "https://untappd.com/b/brouwerij-de-sint-sixtusabdij-van-westvleteren-trappist-westvleteren-blond/4681",
+      "image_url": "https://labels.untappd.com/4681",
+      "style": "Belgian Blonde",
+      "brewery": "Brouwerij De Sint-Sixtusabdij van Westvleteren",
+      "brewery_url": "https://untappd.com/w/brouwerij-de-sint-sixtusabdij-van-westvleteren/263",
+      "category": "Op=Op kaart",
+      "subcategory": null,
+      "abv": 5.8,
+      "ibu": 41,
+      "rating": 3.97,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
     {
       "name": "Ink & Dagger",
@@ -1057,7 +1072,7 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
     {
-      "name": "12.\n                                                                Hoppy Gelato",
+      "name": "Hoppy Gelato",
       "beer_url": "https://untappd.com/b/zuyd-craft-hoppy-gelato/6729612",
       "image_url": "https://labels.untappd.com/6729612",
       "style": "IPA - White / Wheat",
