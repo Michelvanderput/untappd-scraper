@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { Minus, Pencil, Undo2, RotateCcw, UserPlus, X, Play, Crown, Skull, Users, Hand, ChevronRight, Beer } from 'lucide-react';
+import { Minus, Pencil, Undo2, RotateCcw, UserPlus, X, Play, Crown, Skull, Users, Beer } from 'lucide-react';
 import PageLayout from '../components/PageLayout';
 import BottleCap from '../components/BottleCap';
 import SEO from '../components/SEO';
@@ -10,21 +10,19 @@ import { haptics } from '../utils/haptic';
 import { stagger } from '../lib/stagger';
 import { ConfirmSheet, GameSwitch, NightStandings } from '../components/GameKit';
 import type { NightEntry } from '../components/GameKit';
-import { plural, rememberGame } from '../lib/games';
+import { rememberGame } from '../lib/games';
 
 /*
  * Toepen scoreboard.
  * Everyone starts at 0. Points are written down as tally marks on a beer coaster.
  * 14 points → "P" next to your name. 15 points → out.
  * Two ways to play: last one standing wins, or the game stops as soon as one player is out (that one lost).
- * Each round starts with a stake of 1; every "toep" raises it. Writing a point down adds the current stake.
  */
 
 const MAX_POINTS = 15;
 const P_POINTS = 14;
 const MIN_PLAYERS = 2;
 const MAX_PLAYERS = 8;
-const MAX_STAKE = MAX_POINTS;
 const STORAGE_KEY = 'toepen:game:v1';
 const NAMES_KEY = 'toepen:names:v1';
 const MODE_KEY = 'toepen:mode:v1';
@@ -46,20 +44,15 @@ interface Player {
 
 interface Snapshot {
   players: Player[];
-  stake: number;
-  round: number;
-  dealer: number;
 }
 
 interface GameState extends Snapshot {
   phase: 'setup' | 'playing';
   mode: GameMode;
-  /** Seat that dealt the first round, so a rematch can move the deal one seat on */
-  firstDealer: number;
   history: Snapshot[];
 }
 
-const EMPTY: GameState = { phase: 'setup', mode: 'winner', players: [], stake: 1, round: 1, dealer: 0, firstDealer: 0, history: [] };
+const EMPTY: GameState = { phase: 'setup', mode: 'winner', players: [], history: [] };
 
 function readStorage<T>(key: string, fallback: T): T {
   try {
@@ -78,33 +71,21 @@ function writeStorage(key: string, value: unknown) {
   }
 }
 
-/** Older saved games have no mode/dealer yet */
+/** Older saved games have no mode yet, and may still carry stake/round/dealer from an earlier version */
 function loadGame(): GameState {
   const saved = readStorage<Partial<GameState>>(STORAGE_KEY, EMPTY);
   return {
     ...EMPTY,
     ...saved,
     mode: saved.mode === 'loser' ? 'loser' : 'winner',
-    dealer: saved.dealer ?? 0,
-    firstDealer: saved.firstDealer ?? 0,
-    stake: saved.stake ?? 1,
-    round: saved.round ?? 1,
-    history: (saved.history ?? []).map((h) => ({ ...h, dealer: h.dealer ?? 0 })),
+    players: saved.players ?? [],
+    history: (saved.history ?? []).map((h) => ({ players: h.players })),
   };
 }
 
 const newId = () => Math.random().toString(36).slice(2, 10);
 const isOut = (p: Player) => p.score >= MAX_POINTS;
 const hasP = (p: Player) => p.score === P_POINTS;
-
-/** Next seat after `from` that is still in the game */
-function nextDealer(players: Player[], from: number): number {
-  for (let step = 1; step <= players.length; step++) {
-    const i = (from + step) % players.length;
-    if (!isOut(players[i])) return i;
-  }
-  return from;
-}
 
 /* ------------------------------------------------------------------ */
 
@@ -161,21 +142,15 @@ function Tally({ score, red }: { score: number; red: boolean }) {
 
 function PlayerRow({
   player,
-  stake,
-  dealer,
   onAdd,
   onSubtract,
 }: {
   player: Player;
-  stake: number;
-  dealer: boolean;
   onAdd: () => void;
   onSubtract: () => void;
 }) {
   const out = isOut(player);
   const p = hasP(player);
-  const gain = Math.min(stake, MAX_POINTS - player.score);
-  const danger = !out && player.score + stake >= MAX_POINTS;
 
   return (
     <li
@@ -191,15 +166,6 @@ function PlayerRow({
             >
               {player.name}
             </span>
-            {dealer && !out && (
-              <span
-                className="enter-pop shrink-0 inline-flex items-center h-7 px-2.5 rounded-full border-2 text-xl leading-none -rotate-3"
-                style={{ ...HAND, fontWeight: 700, color: INK, borderColor: INK }}
-                title="Deze speler deelt deze ronde"
-              >
-                deelt
-              </span>
-            )}
             {p && (
               <span
                 className="enter-pop shrink-0 grid place-items-center w-7 h-7 rounded-full border-2 text-lg leading-none"
@@ -236,7 +202,7 @@ function PlayerRow({
           onClick={onAdd}
           disabled={out}
           className="flex-1 min-w-0 text-left rounded-lg px-1 -mx-1 active:bg-black/5 disabled:pointer-events-none"
-          aria-label={`${plural(gain, 'punt', 'punten')} bijschrijven voor ${player.name}`}
+          aria-label={`Punt bijschrijven voor ${player.name}`}
         >
           <Tally score={player.score} red={out || p} />
         </button>
@@ -254,17 +220,11 @@ function PlayerRow({
           type="button"
           onClick={onAdd}
           disabled={out}
-          className="relative grid place-items-center min-w-11 h-11 px-2 shrink-0 rounded-full transition-[transform,background-color] duration-150 enabled:active:scale-90 enabled:active:-rotate-6 disabled:opacity-25"
-          style={{ background: danger ? INK_RED : INK, color: '#f7f1e6' }}
-          aria-label={`${plural(gain, 'punt', 'punten')} bijschrijven voor ${player.name}`}
+          className="grid place-items-center w-11 h-11 shrink-0 rounded-full transition-transform duration-150 enabled:active:scale-90 enabled:active:-rotate-6 disabled:opacity-25"
+          style={{ background: INK, color: '#f7f1e6' }}
+          aria-label={`Punt bijschrijven voor ${player.name}`}
         >
-          {stake > 1 && !out ? (
-            <span key={stake} className="enter-pop text-2xl leading-none" style={{ ...HAND, fontWeight: 700 }}>
-              +{gain}
-            </span>
-          ) : (
-            <Pencil className="w-5 h-5" />
-          )}
+          <Pencil className="w-5 h-5" />
         </button>
       </div>
     </li>
@@ -272,64 +232,6 @@ function PlayerRow({
 }
 
 /* ------------------------------------------------------------------ */
-
-/** Round number, dealer and stake. Sticks under the header so Toep! stays in reach while scrolling the coaster. */
-function RoundBar({
-  round,
-  stake,
-  dealerName,
-  onToep,
-  onLower,
-}: {
-  round: number;
-  stake: number;
-  dealerName: string;
-  onToep: () => void;
-  onLower: () => void;
-}) {
-  return (
-    <section
-      className="sticky z-30 top-[calc(3.5rem+env(safe-area-inset-top)+0.5rem)] md:top-[calc(4rem+0.75rem)] surface bg-surface/95 backdrop-blur-xl p-3 sm:p-4 shadow-[0_12px_32px_-16px_rgba(0,0,0,0.6)]"
-      aria-label="Ronde"
-    >
-      <div className="flex items-center gap-3">
-        <div className="min-w-0 flex-1 pl-1">
-          <p className="stat-label">Ronde {round}</p>
-          <p className="text-sm text-muted truncate">
-            <span className="text-fg">{dealerName}</span> deelt
-          </p>
-        </div>
-
-        <div className="flex items-center gap-1 rounded-full bg-line/5 border border-line/10 p-1">
-          <button
-            type="button"
-            onClick={onLower}
-            disabled={stake <= 1}
-            className="grid place-items-center w-9 h-9 rounded-full text-muted disabled:opacity-30 active:scale-90 transition-transform"
-            aria-label="Inzet één lager"
-          >
-            <Minus className="w-4 h-4" />
-          </button>
-          <div className="text-center w-12" aria-live="polite">
-            <p className="text-[10px] uppercase tracking-wider text-muted leading-none">Inzet</p>
-            <p key={stake} className="enter-pop font-display italic font-extrabold text-2xl leading-none tabular mt-0.5">
-              {stake}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onToep}
-            disabled={stake >= MAX_STAKE}
-            className="btn h-9 px-3 rounded-full bg-ember text-white text-sm font-semibold active:scale-95 transition-transform disabled:opacity-40"
-          >
-            <Hand className="w-4 h-4" aria-hidden />
-            Toep!
-          </button>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 
@@ -477,13 +379,7 @@ function Setup({
         <p className="stat-label mb-3">Spelregels in dit spel</p>
         <ul className="space-y-2 text-sm text-muted">
           <li className="flex gap-3">
-            <span className="text-fg tabular w-8 shrink-0">+1</span>Wie een ronde verliest krijgt de inzet erbij. Een ronde begint op 1.
-          </li>
-          <li className="flex gap-3">
-            <span className="w-8 shrink-0">
-              <Hand className="w-5 h-5 text-ember" aria-hidden />
-            </span>
-            Elke toep maakt de inzet één hoger. Wie past, krijgt meteen de inzet van dat moment.
+            <span className="text-fg tabular w-8 shrink-0">+1</span>Wie een ronde verliest krijgt er een streepje bij.
           </li>
           <li className="flex gap-3">
             <span className="w-8 shrink-0">
@@ -663,20 +559,15 @@ export default function ToepenPage() {
     setGame((g) => ({
       ...g,
       ...next,
-      history: [...g.history, { players: g.players, stake: g.stake, round: g.round, dealer: g.dealer }].slice(-UNDO_LIMIT),
+      history: [...g.history, { players: g.players }].slice(-UNDO_LIMIT),
     }));
 
-  const start = (names: string[], mode: GameMode = setupMode, firstDealer = 0) => {
+  const start = (names: string[], mode: GameMode = setupMode) => {
     haptics.success();
-    const dealer = firstDealer % Math.max(1, names.length);
     setGame({
       phase: 'playing',
       mode,
       players: names.map((name) => ({ id: newId(), name, score: 0 })),
-      stake: 1,
-      round: 1,
-      dealer,
-      firstDealer: dealer,
       history: [],
     });
   };
@@ -684,7 +575,7 @@ export default function ToepenPage() {
   const addPoints = (id: string) => {
     const player = game.players.find((p) => p.id === id);
     if (!player || isOut(player)) return;
-    const score = Math.min(MAX_POINTS, player.score + game.stake);
+    const score = Math.min(MAX_POINTS, player.score + 1);
     if (score >= MAX_POINTS) haptics.error();
     else if (score === P_POINTS) haptics.warning();
     else haptics.select();
@@ -694,21 +585,6 @@ export default function ToepenPage() {
   const subtractPoint = (id: string) => {
     haptics.tap();
     commit({ players: game.players.map((p) => (p.id === id ? { ...p, score: Math.max(0, p.score - 1) } : p)) });
-  };
-
-  const toep = () => {
-    haptics.warning();
-    commit({ stake: Math.min(MAX_STAKE, game.stake + 1) });
-  };
-
-  const lowerStake = () => {
-    haptics.tap();
-    commit({ stake: Math.max(1, game.stake - 1) });
-  };
-
-  const nextRound = () => {
-    haptics.select();
-    commit({ stake: 1, round: game.round + 1, dealer: nextDealer(game.players, game.dealer) });
   };
 
   const undo = () => {
@@ -722,13 +598,12 @@ export default function ToepenPage() {
 
   const recordResult = () => setNight((n) => withResult(n));
 
-  // Same players, same mode; the deal moves one seat on
+  // Same players, same mode
   const rematch = () => {
     recordResult();
     start(
       game.players.map((p) => p.name),
-      game.mode,
-      game.firstDealer + 1
+      game.mode
     );
   };
 
@@ -748,11 +623,10 @@ export default function ToepenPage() {
   const sorted = [...alive].sort((a, b) => a.score - b.score);
   const best = sorted[0];
   const worst = sorted[sorted.length - 1];
-  const dealer = game.players[game.dealer] && !isOut(game.players[game.dealer]) ? game.players[game.dealer] : alive[0];
 
   return (
     <>
-      <SEO title="Toepen – BeerMenu" description="Houd de punten van een potje Toepen bij. Met inzet, toepen, deler en een stand van de avond." />
+      <SEO title="Toepen – BeerMenu" description="Houd de punten van een potje Toepen bij. Op 14 een P, op 15 eruit, met een stand van de avond." />
       <PageLayout
         eyebrow="Kaartspel"
         title="Toepen"
@@ -790,16 +664,6 @@ export default function ToepenPage() {
               )}
             </div>
 
-            {dealer && (
-              <RoundBar
-                round={game.round}
-                stake={game.stake}
-                dealerName={dealer.name}
-                onToep={toep}
-                onLower={lowerStake}
-              />
-            )}
-
             {/* Beer coaster with the tally */}
             <section
               className="relative rounded-[2rem] px-5 pt-6 pb-3 sm:px-8 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.55)] ring-1 ring-black/10"
@@ -832,23 +696,11 @@ export default function ToepenPage() {
                   <PlayerRow
                     key={player.id}
                     player={player}
-                    stake={game.stake}
-                    dealer={dealer?.id === player.id}
                     onAdd={() => addPoints(player.id)}
                     onSubtract={() => subtractPoint(player.id)}
                   />
                 ))}
               </ul>
-
-              <button
-                type="button"
-                onClick={nextRound}
-                className="relative mt-2 mb-2 w-full h-12 inline-flex items-center justify-center gap-2 rounded-full text-2xl leading-none transition-transform active:scale-[0.98]"
-                style={{ ...HAND, fontWeight: 700, background: INK, color: '#f7f1e6' }}
-              >
-                Volgende ronde
-                <ChevronRight className="w-5 h-5" aria-hidden />
-              </button>
             </section>
 
             <div className="flex justify-center pt-2">
