@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { Heart, Minus, Plus, Undo2, RotateCcw, UserPlus, X, Play, Crown, Skull, Users, Moon, Check, PenLine } from 'lucide-react';
+import { Heart, Minus, Plus, Undo2, RotateCcw, UserPlus, X, Play, Crown, Skull, Users, Moon, Check, PenLine, Target } from 'lucide-react';
 import PageLayout from '../components/PageLayout';
 import BottleCap from '../components/BottleCap';
 import SEO from '../components/SEO';
@@ -14,24 +14,36 @@ import { stagger } from '../lib/stagger';
 import { HAND, INK, INK_RED, plural, rememberGame } from '../lib/games';
 
 /*
- * Hartenjagen (Hearts) scoreboard.
- * Every round has 13 hearts (1 point each) and the queen of spades (13 points): 26 points in total.
- * Whoever takes all of them "shoots the moon": the others get 26 points (or the shooter gets −26).
- * The game ends when someone reaches the limit; the lowest score wins, the highest score loses.
+ * Hartenjagen (Heart Hunter) scoreboard, 32 cards.
+ * A round has 8 hearts (1 point each) and the queen of spades (8 points): 16 points in total.
+ *
+ * Phase 1: points are bad. They add up until one player reaches the limit (50).
+ * Phase 2: everybody counts back down from their own score; what you take in a round is deducted.
+ *          You have to land exactly on 0. Going below 0 bounces you back up
+ *          (4 to go, you take 10: 4 − 10 = −6, so you are back at 6).
+ * Winning: "first to 0" ends the game when someone lands on 0;
+ *          "last to 0" plays on until only one player is not at 0 yet, and that one loses.
+ * All points ("moon"): in phase 1 everybody else gets 16, in phase 2 the shooter deducts 16.
  */
 
 const MIN_PLAYERS = 3;
 const MAX_PLAYERS = 6;
-const HEARTS = 13;
-const QUEEN = 13;
+const HEARTS = 8;
+const QUEEN = 8;
 const ALL = HEARTS + QUEEN;
-const LIMITS = [50, 100, 150] as const;
-const STORAGE_KEY = 'harten:game:v1';
+const LIMITS = [50, 75, 100] as const;
+const STORAGE_KEY = 'harten:game:v2';
 const NAMES_KEY = 'harten:names:v1';
 const TOEPEN_NAMES_KEY = 'toepen:names:v1';
 const NIGHT_KEY = 'harten:night:v1';
+const GREEN = '#3f6e12';
 
-type MoonRule = 'others' | 'self';
+type Mode = 'first' | 'last';
+
+const MODES: { id: Mode; label: string; hint: string; icon: typeof Crown }[] = [
+  { id: 'first', label: 'Eerste op 0', hint: 'Wie als eerste precies op 0 komt, wint.', icon: Crown },
+  { id: 'last', label: 'Laatste op 0', hint: 'Doorspelen tot er nog één niet op 0 staat. Die verliest.', icon: Skull },
+];
 
 interface Player {
   id: string;
@@ -39,11 +51,11 @@ interface Player {
 }
 
 interface Round {
-  /** Points this round, in player order */
+  /** Points each player took this round (phase 2: deducted; all points: see `moon`) */
   points: number[];
   /** Index of the player who got the queen of spades (normal rounds) */
   queen: number | null;
-  /** Index of the player who shot the moon */
+  /** Index of the player who took all points */
   moon: number | null;
 }
 
@@ -52,10 +64,10 @@ interface GameState {
   players: Player[];
   rounds: Round[];
   limit: number;
-  moonRule: MoonRule;
+  mode: Mode;
 }
 
-const EMPTY: GameState = { phase: 'setup', players: [], rounds: [], limit: 100, moonRule: 'others' };
+const EMPTY: GameState = { phase: 'setup', players: [], rounds: [], limit: 50, mode: 'first' };
 
 function readStorage<T>(key: string, fallback: T): T {
   try {
@@ -81,32 +93,115 @@ function loadGame(): GameState {
     phase: saved.phase === 'playing' && players.length >= MIN_PLAYERS ? 'playing' : 'setup',
     players,
     rounds: Array.isArray(saved.rounds) ? saved.rounds : [],
-    limit: typeof saved.limit === 'number' ? saved.limit : 100,
-    moonRule: saved.moonRule === 'self' ? 'self' : 'others',
+    limit: typeof saved.limit === 'number' ? saved.limit : 50,
+    mode: saved.mode === 'last' ? 'last' : 'first',
   };
 }
 
 const newId = () => Math.random().toString(36).slice(2, 10);
 
-const totalsOf = (players: Player[], rounds: Round[]) =>
-  players.map((_, i) => rounds.reduce((sum, r) => sum + (r.points[i] ?? 0), 0));
+/* ------------------------------------------------------------------ */
+/* Game rules                                                          */
+
+/** Phase 2: deduct points; going below 0 bounces back up */
+function deduct(score: number, points: number): { next: number; bounced: boolean } {
+  const raw = score - points;
+  return raw < 0 ? { next: -raw, bounced: true } : { next: raw, bounced: false };
+}
+
+interface RoundOutcome {
+  phase: 1 | 2;
+  after: number[];
+  bounced: boolean[];
+}
+
+interface Sim {
+  scores: number[];
+  phase: 1 | 2;
+  /** Scores at the start of phase 2 */
+  start: number[];
+  /** Round number (1-based) in which each player landed on 0, or null */
+  done: (number | null)[];
+  /** Index (0-based) of the round after which phase 2 began */
+  flipAfter: number | null;
+  outcomes: RoundOutcome[];
+}
+
+/** Replays every round from the start, so undo is simply dropping the last round */
+function simulate(count: number, rounds: Round[], limit: number): Sim {
+  let scores = Array<number>(count).fill(0);
+  let phase: 1 | 2 = 1;
+  let start = Array<number>(count).fill(0);
+  let flipAfter: number | null = null;
+  const done = Array<number | null>(count).fill(null);
+  const outcomes: RoundOutcome[] = [];
+
+  rounds.forEach((round, r) => {
+    if (phase === 1) {
+      scores = scores.map((s, i) => s + (round.points[i] ?? 0));
+      outcomes.push({ phase: 1, after: [...scores], bounced: Array<boolean>(count).fill(false) });
+      if (Math.max(...scores) >= limit) {
+        phase = 2;
+        flipAfter = r;
+        start = [...scores];
+        scores.forEach((s, i) => {
+          if (s === 0) done[i] = r + 1;
+        });
+      }
+      return;
+    }
+    const bounced = Array<boolean>(count).fill(false);
+    scores = scores.map((s, i) => {
+      if (done[i] !== null) return 0;
+      const result = deduct(s, round.points[i] ?? 0);
+      bounced[i] = result.bounced;
+      if (result.next === 0) done[i] = r + 1;
+      return result.next;
+    });
+    outcomes.push({ phase: 2, after: [...scores], bounced });
+  });
+
+  return { scores, phase, start, done, flipAfter, outcomes };
+}
+
+interface Ending {
+  winners: number[];
+  losers: number[];
+}
+
+function endingOf(sim: Sim, mode: Mode): Ending | null {
+  if (sim.phase !== 2) return null;
+  const finished = sim.done.flatMap((d, i) => (d !== null ? [i] : []));
+  const remaining = sim.done.flatMap((d, i) => (d === null ? [i] : []));
+  if (finished.length === 0) return null;
+
+  const rounds = finished.map((i) => sim.done[i] as number);
+  const first = Math.min(...rounds);
+  const last = Math.max(...rounds);
+  const winners = finished.filter((i) => sim.done[i] === first);
+
+  if (mode === 'first') return { winners, losers: [] };
+  if (remaining.length > 1) return null;
+  const losers = remaining.length === 1 ? remaining : finished.filter((i) => sim.done[i] === last);
+  return { winners, losers: losers.filter((i) => !winners.includes(i)) };
+}
 
 /* ------------------------------------------------------------------ */
 
 function Setup({
   limit,
-  moonRule,
+  mode,
   night,
   onLimit,
-  onMoonRule,
+  onMode,
   onClearNight,
   onStart,
 }: {
   limit: number;
-  moonRule: MoonRule;
+  mode: Mode;
   night: NightEntry[];
   onLimit: (limit: number) => void;
-  onMoonRule: (rule: MoonRule) => void;
+  onMode: (mode: Mode) => void;
   onClearNight: () => void;
   onStart: (names: string[]) => void;
 }) {
@@ -147,8 +242,38 @@ function Setup({
   return (
     <div className="space-y-6">
       <div>
-        <p className="stat-label mb-3 px-1">Tot hoeveel punten?</p>
-        <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Eindscore">
+        <p className="stat-label mb-3 px-1">Hoe spelen jullie?</p>
+        <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Spelvorm">
+          {MODES.map(({ id, label, hint, icon: Icon }) => {
+            const active = mode === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => {
+                  haptics.tap();
+                  onMode(id);
+                }}
+                className={`text-left rounded-2xl border p-4 transition-[border-color,background-color,transform] duration-200 active:scale-[0.98] ${
+                  active ? 'border-gold bg-gold/10 shadow-[0_8px_24px_-12px_rgb(var(--gold)/0.6)]' : 'border-line/10 bg-surface hover:border-line/25'
+                }`}
+              >
+                <span className={`grid place-items-center w-9 h-9 rounded-full mb-3 ${active ? 'bg-gold text-on-gold' : 'bg-line/10 text-muted'}`}>
+                  <Icon className="w-5 h-5" aria-hidden />
+                </span>
+                <span className="block font-semibold leading-tight">{label}</span>
+                <span className="block mt-1 text-xs text-muted leading-snug">{hint}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div>
+        <p className="stat-label mb-3 px-1">Fase 1 duurt tot…</p>
+        <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Grens van fase 1">
           {LIMITS.map((value) => {
             const active = limit === value;
             return (
@@ -170,7 +295,7 @@ function Setup({
             );
           })}
         </div>
-        <p className="mt-2 px-1 text-sm text-muted">Wie als eerste de grens haalt, beëindigt het potje. Laagste score wint.</p>
+        <p className="mt-2 px-1 text-sm text-muted">Zodra iemand dit aantal punten haalt, gaat iedereen terug naar 0.</p>
       </div>
 
       <form onSubmit={add} className="surface p-4 sm:p-5">
@@ -234,39 +359,40 @@ function Setup({
       <NightStandings night={night} onClear={onClearNight} />
 
       <div className="surface p-5">
-        <p className="stat-label mb-3">Alle punten gehaald</p>
-        <div className="grid grid-cols-2 gap-1 p-1 rounded-full bg-line/5 border border-line/10" role="radiogroup" aria-label="Regel bij alle punten">
-          {(
-            [
-              ['others', 'Anderen +26'],
-              ['self', 'Zelf −26'],
-            ] as const
-          ).map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              role="radio"
-              aria-checked={moonRule === id}
-              onClick={() => {
-                haptics.tap();
-                onMoonRule(id);
-              }}
-              className={`h-10 rounded-full text-sm font-medium transition-colors ${moonRule === id ? 'bg-fg text-bg' : 'text-muted hover:text-fg'}`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <ul className="mt-4 space-y-2 text-sm text-muted">
+        <p className="stat-label mb-3">Spelregels in dit spel</p>
+        <ul className="space-y-3 text-sm text-muted">
           <li className="flex gap-3">
             <Heart className="w-4 h-4 mt-0.5 shrink-0 text-ember" aria-hidden />
-            Elke hart is 1 punt, de schoppenvrouw is 13. Samen 26 per ronde.
+            <span>
+              Elke hart is 1 punt, de schoppenvrouw is {QUEEN}. Samen {ALL} per ronde.
+            </span>
+          </li>
+          <li className="flex gap-3">
+            <span className="grid place-items-center w-5 h-5 mt-0.5 shrink-0 rounded-full bg-line/10 text-[11px] font-semibold text-fg">1</span>
+            <span>
+              <strong className="text-fg font-medium">Fase 1:</strong> punten zijn slecht. Ze tellen op tot iemand {limit} haalt.
+            </span>
+          </li>
+          <li className="flex gap-3">
+            <span className="grid place-items-center w-5 h-5 mt-0.5 shrink-0 rounded-full bg-gold text-on-gold text-[11px] font-semibold">2</span>
+            <span>
+              <strong className="text-fg font-medium">Fase 2:</strong> terug naar 0. Wat je binnenhaalt gaat van je score af, en je moet precies op 0
+              uitkomen. Kom je eronder, dan kaats je terug: heb je er nog 4 over en haal je 10 binnen, dan sta je op 6.
+            </span>
           </li>
           <li className="flex gap-3">
             <Moon className="w-4 h-4 mt-0.5 shrink-0 text-gold" aria-hidden />
-            {moonRule === 'others'
-              ? 'Haal je alles, dan krijgt iedereen behalve jij 26 punten.'
-              : 'Haal je alles, dan gaan er 26 punten af bij jou.'}
+            <span>
+              Alle punten gehaald: in fase 1 krijgt iedereen behalve jij {ALL}, in fase 2 gaan er {ALL} van je af.
+            </span>
+          </li>
+          <li className="flex gap-3">
+            <Target className="w-4 h-4 mt-0.5 shrink-0 text-hop" aria-hidden />
+            <span>
+              {mode === 'first'
+                ? 'Wie als eerste op 0 staat, heeft gewonnen.'
+                : 'Wie op 0 staat is klaar. De laatste die nog niet op 0 staat, geeft een rondje.'}
+            </span>
           </li>
         </ul>
       </div>
@@ -291,18 +417,18 @@ function Setup({
 
 /* ------------------------------------------------------------------ */
 
-/** Notes one round: how many hearts each player took, who got the queen, or who shot the moon */
+/** Notes one round: how many hearts each player took, who got the queen, or who took all points */
 function RoundSheet({
   open,
   players,
-  moonRule,
+  sim,
   round,
   onClose,
   onSave,
 }: {
   open: boolean;
   players: Player[];
-  moonRule: MoonRule;
+  sim: Sim;
   round: number;
   onClose: () => void;
   onSave: (round: Round) => void;
@@ -310,12 +436,13 @@ function RoundSheet({
   return (
     <Sheet open={open} onClose={onClose} title={`Ronde ${round}`}>
       {/* The form is mounted only while open, so every round starts with a clean slate */}
-      <RoundForm key={round} players={players} moonRule={moonRule} onSave={onSave} />
+      <RoundForm players={players} sim={sim} onSave={onSave} />
     </Sheet>
   );
 }
 
-function RoundForm({ players, moonRule, onSave }: { players: Player[]; moonRule: MoonRule; onSave: (round: Round) => void }) {
+function RoundForm({ players, sim, onSave }: { players: Player[]; sim: Sim; onSave: (round: Round) => void }) {
+  const phase2 = sim.phase === 2;
   const [tab, setTab] = useState<'normal' | 'moon'>('normal');
   const [hearts, setHearts] = useState<number[]>(() => players.map(() => 0));
   const [queen, setQueen] = useState<number | null>(null);
@@ -331,6 +458,17 @@ function RoundForm({ players, moonRule, onSave }: { players: Player[]; moonRule:
 
   const pointsFor = (i: number) => hearts[i] + (queen === i ? QUEEN : 0);
 
+  /** What this player's score would become with `points` */
+  const preview = (i: number, points: number): string => {
+    const score = sim.scores[i];
+    if (!phase2) return points > 0 ? `+${points}` : '0';
+    if (sim.done[i] !== null) return 'al op 0';
+    if (points === 0) return `blijft ${score}`;
+    const { next, bounced } = deduct(score, points);
+    if (next === 0) return 'op 0!';
+    return `${score} → ${next}${bounced ? ' ↩' : ''}`;
+  };
+
   const normalReady = left === 0 && queen !== null;
   const ready = tab === 'normal' ? normalReady : moon !== null;
   const hint =
@@ -339,20 +477,21 @@ function RoundForm({ players, moonRule, onSave }: { players: Player[]; moonRule:
         ? `Nog ${plural(left, 'hart', 'harten')} verdelen`
         : queen === null
           ? 'Wie kreeg de schoppenvrouw?'
-          : 'Klopt: 26 punten verdeeld'
+          : `Klopt: ${ALL} punten verdeeld`
       : moon === null
         ? 'Wie had alles?'
-        : moonRule === 'others'
-          ? `Alle anderen krijgen +${ALL}`
-          : `${players[moon].name} krijgt −${ALL}`;
+        : phase2
+          ? `${players[moon].name}: ${preview(moon, ALL)}`
+          : `Alle anderen krijgen +${ALL}`;
 
   const save = () => {
     if (!ready) return;
     if (tab === 'normal') {
       onSave({ points: players.map((_, i) => pointsFor(i)), queen, moon: null });
     } else if (moon !== null) {
+      // Phase 1: everybody else gets all points. Phase 2: the shooter deducts them.
       onSave({
-        points: players.map((_, i) => (moonRule === 'others' ? (i === moon ? 0 : ALL) : i === moon ? -ALL : 0)),
+        points: players.map((_, i) => (phase2 ? (i === moon ? ALL : 0) : i === moon ? 0 : ALL)),
         queen: null,
         moon,
       });
@@ -361,6 +500,13 @@ function RoundForm({ players, moonRule, onSave }: { players: Player[]; moonRule:
 
   return (
     <div className="space-y-5 pb-2">
+      <p
+        className={`flex items-center gap-2 rounded-2xl px-4 py-3 text-sm ${phase2 ? 'bg-gold/10 border border-gold/30 text-fg' : 'bg-line/5 border border-line/10 text-muted'}`}
+      >
+        {phase2 ? <Target className="w-4 h-4 shrink-0 text-gold" aria-hidden /> : <Heart className="w-4 h-4 shrink-0 text-ember" aria-hidden />}
+        {phase2 ? 'Fase 2: wat je binnenhaalt gaat van je score af.' : 'Fase 1: punten tellen op, liefst zo min mogelijk.'}
+      </p>
+
       <div className="grid grid-cols-2 gap-1 p-1 rounded-full bg-line/5 border border-line/10" role="tablist" aria-label="Soort ronde">
         {(
           [
@@ -390,13 +536,13 @@ function RoundForm({ players, moonRule, onSave }: { players: Player[]; moonRule:
           <ul className="space-y-2" aria-label="Harten per speler">
             {players.map((player, i) => {
               const points = pointsFor(i);
+              const text = preview(i, points);
+              const lands = phase2 && text === 'op 0!';
               return (
                 <li key={player.id} className="flex items-center gap-3 rounded-2xl border border-line/10 bg-surface-2/50 pl-4 pr-2 py-2">
                   <div className="min-w-0 flex-1">
                     <p className="font-medium truncate">{player.name}</p>
-                    <p className="text-xs text-muted tabular">
-                      {points > 0 ? `+${points}` : '0'} {points === 1 ? 'punt' : 'punten'}
-                    </p>
+                    <p className={`text-xs tabular ${lands ? 'text-hop font-medium' : 'text-muted'}`}>{text}</p>
                   </div>
                   <button
                     type="button"
@@ -452,9 +598,9 @@ function RoundForm({ players, moonRule, onSave }: { players: Player[]; moonRule:
       ) : (
         <div>
           <p className="text-sm text-muted mb-3">
-            {moonRule === 'others'
-              ? `Wie alle harten en de schoppenvrouw haalt, laat de anderen ${ALL} punten pakken.`
-              : `Wie alle harten en de schoppenvrouw haalt, krijgt ${ALL} punten eraf.`}
+            {phase2
+              ? `Wie alle harten en de schoppenvrouw haalt, haalt ${ALL} punten van de eigen score af.`
+              : `Wie alle harten en de schoppenvrouw haalt, laat de anderen ${ALL} punten pakken.`}
           </p>
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Wie haalde alle punten?">
             {players.map((player, i) => (
@@ -495,29 +641,32 @@ function RoundForm({ players, moonRule, onSave }: { players: Player[]; moonRule:
 
 function EndOverlay({
   players,
-  totals,
-  winners,
-  losers,
+  sim,
+  ending,
   night,
   onRematch,
   onNewPlayers,
   onUndo,
 }: {
   players: Player[];
-  totals: number[];
-  winners: number[];
-  losers: number[];
+  sim: Sim;
+  ending: Ending;
   night: NightEntry[];
   onRematch: () => void;
   onNewPlayers: () => void;
   onUndo: () => void;
 }) {
+  const { winners, losers } = ending;
   const join = (idx: number[]) => {
     const names = idx.map((i) => players[i].name);
     return names.length > 1 ? `${names.slice(0, -1).join(', ')} & ${names[names.length - 1]}` : names[0];
   };
   const title = join(winners);
-  const order = players.map((p, i) => ({ p, i })).sort((a, b) => totals[a.i] - totals[b.i]);
+  const winRound = sim.done[winners[0]] as number;
+  // Finished players by the round they landed on 0, then the rest by how far they still have to go
+  const order = players
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => (sim.done[a.i] ?? Infinity) - (sim.done[b.i] ?? Infinity) || sim.scores[a.i] - sim.scores[b.i]);
 
   return (
     <div
@@ -543,15 +692,19 @@ function EndOverlay({
             {title}
           </h2>
           <p className="text-muted mb-5">
-            Met slechts <span className="text-fg tabular">{totals[winners[0]]}</span> {totals[winners[0]] === 1 ? 'punt' : 'punten'}. Proost!
+            Precies op <span className="text-fg tabular">0</span> in ronde <span className="text-fg tabular">{winRound}</span>. Proost!
           </p>
 
-          <p className="enter-fade inline-flex items-center gap-2 rounded-full border border-ember/40 bg-ember/10 text-ember px-4 py-2 text-sm mb-8" style={stagger(12)}>
-            <Skull className="w-4 h-4 shrink-0" aria-hidden />
-            <span>
-              <strong className="font-semibold">{join(losers)}</strong> geeft een rondje
-            </span>
-          </p>
+          {losers.length > 0 ? (
+            <p className="enter-fade inline-flex items-center gap-2 rounded-full border border-ember/40 bg-ember/10 text-ember px-4 py-2 text-sm mb-8" style={stagger(12)}>
+              <Skull className="w-4 h-4 shrink-0" aria-hidden />
+              <span>
+                <strong className="font-semibold">{join(losers)}</strong> geeft een rondje
+              </span>
+            </p>
+          ) : (
+            <div className="mb-3" />
+          )}
 
           <div className="grid gap-3">
             <button type="button" className="btn-primary h-14 text-lg" onClick={onRematch} autoFocus>
@@ -575,7 +728,14 @@ function EndOverlay({
               <li key={p.id} className="flex items-center gap-3 py-2">
                 <span className="w-5 text-sm tabular text-muted">{rank + 1}</span>
                 <span className="flex-1 min-w-0 truncate font-medium">{p.name}</span>
-                <span className={`tabular ${losers.includes(i) ? 'text-ember' : ''}`}>{totals[i]}</span>
+                {sim.done[i] !== null ? (
+                  <span className="inline-flex items-center gap-1 text-sm text-hop tabular">
+                    <Check className="w-4 h-4" aria-hidden />
+                    ronde {sim.done[i]}
+                  </span>
+                ) : (
+                  <span className={`tabular ${losers.includes(i) ? 'text-ember' : ''}`}>nog {sim.scores[i]}</span>
+                )}
               </li>
             ))}
           </ol>
@@ -597,7 +757,7 @@ export default function HartenjagenPage() {
   const [game, setGame] = useState<GameState>(loadGame);
   const [night, setNight] = useState<NightEntry[]>(() => readStorage<NightEntry[]>(NIGHT_KEY, []));
   const [setupLimit, setSetupLimit] = useState(() => loadGame().limit);
-  const [setupMoon, setSetupMoon] = useState<MoonRule>(() => loadGame().moonRule);
+  const [setupMode, setSetupMode] = useState<Mode>(() => loadGame().mode);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [confirm, setConfirm] = useState<null | 'reset' | 'clear-night'>(null);
 
@@ -606,15 +766,12 @@ export default function HartenjagenPage() {
   useEffect(() => writeStorage(NIGHT_KEY, night), [night]);
 
   const playing = game.phase === 'playing' && game.players.length >= MIN_PLAYERS;
-  const totals = totalsOf(game.players, game.rounds);
-  const lowest = totals.length ? Math.min(...totals) : 0;
-  const highest = totals.length ? Math.max(...totals) : 0;
-  const finished = playing && game.rounds.length > 0 && highest >= game.limit;
-  const winners = finished ? totals.flatMap((t, i) => (t === lowest ? [i] : [])) : [];
-  const losers = finished ? totals.flatMap((t, i) => (t === highest ? [i] : [])) : [];
+  const sim = simulate(game.players.length, game.rounds, game.limit);
+  const ending = playing ? endingOf(sim, game.mode) : null;
+  const phase2 = sim.phase === 2;
 
   const withResult = (base: NightEntry[]): NightEntry[] => {
-    if (!finished) return base;
+    if (!ending) return base;
     const next = base.map((e) => ({ ...e }));
     const bump = (name: string, key: 'wins' | 'losses') => {
       let entry = next.find((e) => e.name.toLowerCase() === name.toLowerCase());
@@ -624,8 +781,8 @@ export default function HartenjagenPage() {
       }
       entry[key] += 1;
     };
-    winners.forEach((i) => bump(game.players[i].name, 'wins'));
-    losers.forEach((i) => bump(game.players[i].name, 'losses'));
+    ending.winners.forEach((i) => bump(game.players[i].name, 'wins'));
+    ending.losers.forEach((i) => bump(game.players[i].name, 'losses'));
     return next;
   };
 
@@ -636,15 +793,17 @@ export default function HartenjagenPage() {
       players: names.map((name) => ({ id: newId(), name })),
       rounds: [],
       limit: setupLimit,
-      moonRule: setupMoon,
+      mode: setupMode,
     });
   };
 
   const saveRound = (round: Round) => {
-    const nextTotals = totalsOf(game.players, [...game.rounds, round]);
-    const max = Math.max(...nextTotals);
-    if (max >= game.limit) haptics.error();
-    else if (max >= game.limit * 0.8) haptics.warning();
+    const after = simulate(game.players.length, [...game.rounds, round], game.limit);
+    const result = endingOf(after, game.mode);
+    const flipped = after.phase === 2 && sim.phase === 1;
+    const landed = after.done.some((d, i) => d !== null && sim.done[i] === null);
+    if (result) haptics.error();
+    else if (flipped || landed) haptics.warning();
     else haptics.success();
     setGame((g) => ({ ...g, rounds: [...g.rounds, round] }));
     setSheetOpen(false);
@@ -661,48 +820,63 @@ export default function HartenjagenPage() {
     recordResult();
     // Same table, the seating rotates one place
     const names = game.players.map((p) => p.name);
-    const rotated = [...names.slice(1), names[0]];
-    start(rotated);
+    start([...names.slice(1), names[0]]);
   };
+
+  const resetToSetup = () => setGame({ ...EMPTY, limit: game.limit, mode: game.mode });
 
   const newPlayers = () => {
     recordResult();
-    setGame({ ...EMPTY, limit: game.limit, moonRule: game.moonRule });
+    resetToSetup();
   };
 
   const stopGame = () => {
     setConfirm(null);
-    setGame({ ...EMPTY, limit: game.limit, moonRule: game.moonRule });
+    resetToSetup();
   };
 
   return (
     <>
-      <SEO title="Hartenjagen – BeerMenu" description="Houd de punten van een potje Hartenjagen bij: harten, schoppenvrouw en alle punten halen." />
+      <SEO title="Hartenjagen – BeerMenu" description="Houd de punten van een potje Hartenjagen bij: eerst punten verzamelen, daarna precies terug naar 0." />
       <PageLayout
         eyebrow="Kaartspel"
         title="Hartenjagen"
-        subtitle={game.phase === 'setup' ? 'Schrijf per ronde de harten en de schoppenvrouw op. Laagste score wint.' : undefined}
+        subtitle={!playing ? 'Eerst punten verzamelen, dan precies terug naar 0. Schrijf per ronde de harten en de schoppenvrouw op.' : undefined}
         contentWidth="compact"
       >
         <GameSwitch current="/hartenjagen" />
         {!playing ? (
           <Setup
             limit={setupLimit}
-            moonRule={setupMoon}
+            mode={setupMode}
             night={night}
             onLimit={setSetupLimit}
-            onMoonRule={setSetupMoon}
+            onMode={setSetupMode}
             onClearNight={() => setConfirm('clear-night')}
             onStart={start}
           />
         ) : (
           <div className="space-y-4">
-            <div className="flex items-center justify-between gap-3 px-1">
-              <span className="inline-flex items-center gap-1.5 h-7 px-3 rounded-full bg-line/10 text-xs font-medium text-muted">
-                <Heart className="w-3.5 h-3.5 text-ember" aria-hidden />
-                Tot {game.limit} punten
-              </span>
-              <p className="text-sm text-muted">Ronde {game.rounds.length + 1}</p>
+            <div
+              className={`flex items-center justify-between gap-3 rounded-2xl px-4 py-3 border ${
+                phase2 ? 'bg-gold/10 border-gold/30' : 'bg-surface border-line/10'
+              }`}
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <span
+                  className={`grid place-items-center w-9 h-9 shrink-0 rounded-full ${phase2 ? 'bg-gold text-on-gold' : 'bg-line/10 text-ember'}`}
+                  aria-hidden
+                >
+                  {phase2 ? <Target className="w-5 h-5" /> : <Heart className="w-5 h-5" />}
+                </span>
+                <div className="min-w-0">
+                  <p className="font-semibold leading-tight">{phase2 ? 'Fase 2: terug naar 0' : `Fase 1: tot ${game.limit} punten`}</p>
+                  <p className="text-xs text-muted leading-snug">
+                    {phase2 ? 'Nu wil je punten. Precies op 0 uitkomen.' : 'Punten zijn slecht. Zo min mogelijk harten.'}
+                  </p>
+                </div>
+              </div>
+              <p className="text-sm text-muted shrink-0">Ronde {game.rounds.length + 1}</p>
             </div>
 
             {/* Paper score card */}
@@ -736,10 +910,15 @@ export default function HartenjagenPage() {
 
               <ul className="relative" aria-label="Totaalstand">
                 {game.players.map((player, i) => {
-                  const total = totals[i];
-                  const ratio = Math.max(0, Math.min(1, total / game.limit));
-                  const danger = total >= game.limit * 0.8;
-                  const leads = game.rounds.length > 0 && total === lowest && lowest !== highest;
+                  const score = sim.scores[i];
+                  const finished = sim.done[i] !== null;
+                  // Phase 1: how close to the limit (bad). Phase 2: how far you have come back down (good).
+                  const ratio = phase2
+                    ? sim.start[i] > 0
+                      ? Math.max(0, Math.min(1, 1 - score / sim.start[i]))
+                      : 1
+                    : Math.max(0, Math.min(1, score / game.limit));
+                  const danger = !phase2 && score >= game.limit * 0.8;
                   return (
                     <li key={player.id} className="py-2.5 border-b-2 border-dashed last:border-b-0" style={{ borderColor: `${INK}33` }}>
                       <div className="flex items-end gap-3">
@@ -747,21 +926,29 @@ export default function HartenjagenPage() {
                           <span className="text-3xl leading-[1.3] pr-2 truncate" style={{ ...HAND, fontWeight: 700 }}>
                             {player.name}
                           </span>
-                          {leads && <Crown className="w-4 h-4 shrink-0 mb-1" style={{ color: INK }} aria-label="Staat voorop" />}
+                          {finished && (
+                            <span
+                              className="enter-pop shrink-0 inline-flex items-center gap-1 text-xl leading-none mb-1"
+                              style={{ ...HAND, fontWeight: 700, color: GREEN }}
+                            >
+                              <Check className="w-4 h-4" aria-hidden />
+                              op 0!
+                            </span>
+                          )}
                         </span>
                         <span
-                          key={total}
+                          key={`${score}-${sim.phase}`}
                           className="enter-pop text-4xl leading-none tabular pr-1"
-                          style={{ ...HAND, fontWeight: 700, color: danger ? INK_RED : INK }}
-                          aria-label={`${total} punten`}
+                          style={{ ...HAND, fontWeight: 700, color: danger ? INK_RED : finished ? GREEN : INK }}
+                          aria-label={phase2 ? `nog ${score} te gaan` : `${score} punten`}
                         >
-                          {total}
+                          {score}
                         </span>
                       </div>
                       <div className="mt-1.5 h-2 rounded-full overflow-hidden" style={{ background: `${INK}1f` }} aria-hidden>
                         <div
                           className="h-full rounded-full transition-[width] duration-500 ease-out"
-                          style={{ width: `${ratio * 100}%`, background: danger ? INK_RED : INK }}
+                          style={{ width: `${ratio * 100}%`, background: danger ? INK_RED : finished ? GREEN : INK }}
                         />
                       </div>
                     </li>
@@ -786,28 +973,55 @@ export default function HartenjagenPage() {
                       </tr>
                     </thead>
                     <tbody className="text-2xl leading-[1.5]">
-                      {game.rounds.map((round, r) => (
-                        <tr key={r}>
-                          <th scope="row" className="text-left text-lg font-bold" style={{ color: `${INK}99` }}>
-                            {r + 1}
-                          </th>
-                          {round.points.map((pts, i) => {
-                            const queen = round.queen === i;
-                            const moon = round.moon === i;
-                            return (
-                              <td key={i} style={{ color: queen || (pts >= 13 && round.moon === null) ? INK_RED : undefined }}>
-                                {moon && <Moon className="inline w-3.5 h-3.5 mr-0.5 -mt-1" aria-label="Alle punten" />}
-                                {queen && (
-                                  <span aria-label="Schoppenvrouw" className="text-base mr-0.5">
-                                    ♠
-                                  </span>
-                                )}
-                                {pts}
+                      {game.rounds.flatMap((round, r) => {
+                        const outcome = sim.outcomes[r];
+                        const rows = [
+                          <tr key={r}>
+                            <th scope="row" className="text-left text-lg font-bold" style={{ color: `${INK}99` }}>
+                              {r + 1}
+                            </th>
+                            {round.points.map((pts, i) => {
+                              const queen = round.queen === i;
+                              const moon = round.moon === i;
+                              const bounced = outcome.bounced[i];
+                              const landed = outcome.phase === 2 && sim.done[i] === r + 1;
+                              return (
+                                <td key={i} style={{ color: landed ? GREEN : queen ? INK_RED : undefined }}>
+                                  {moon && <Moon className="inline w-3.5 h-3.5 mr-0.5 -mt-1" aria-label="Alle punten" />}
+                                  {queen && (
+                                    <span aria-label="Schoppenvrouw" className="text-base mr-0.5">
+                                      ♠
+                                    </span>
+                                  )}
+                                  {outcome.phase === 2 && pts > 0 ? `−${pts}` : pts}
+                                  {bounced && (
+                                    <span aria-label="teruggekaatst" className="text-base ml-0.5" style={{ color: INK_RED }}>
+                                      ↩
+                                    </span>
+                                  )}
+                                  {landed && <Check className="inline w-4 h-4 ml-0.5 -mt-1" aria-label="op 0" />}
+                                </td>
+                              );
+                            })}
+                          </tr>,
+                        ];
+                        if (sim.flipAfter === r) {
+                          rows.push(
+                            <tr key={`flip-${r}`}>
+                              <td colSpan={game.players.length + 1} className="py-1 text-lg leading-none" style={{ color: INK_RED }}>
+                                <span
+                                  className="inline-flex items-center gap-1.5 border-t-2 border-dashed pt-1.5 w-full justify-center"
+                                  style={{ borderColor: `${INK}33` }}
+                                >
+                                  <Target className="w-4 h-4" aria-hidden />
+                                  fase 2: terug naar 0
+                                </span>
                               </td>
-                            );
-                          })}
-                        </tr>
-                      ))}
+                            </tr>
+                          );
+                        }
+                        return rows;
+                      })}
                     </tbody>
                   </table>
                 </div>
@@ -840,9 +1054,9 @@ export default function HartenjagenPage() {
 
       {playing && (
         <RoundSheet
-          open={sheetOpen && !finished}
+          open={sheetOpen && !ending}
           players={game.players}
-          moonRule={game.moonRule}
+          sim={sim}
           round={game.rounds.length + 1}
           onClose={() => setSheetOpen(false)}
           onSave={saveRound}
@@ -871,12 +1085,11 @@ export default function HartenjagenPage() {
             onCancel={() => setConfirm(null)}
           />
 
-          {finished && (
+          {ending && (
             <EndOverlay
               players={game.players}
-              totals={totals}
-              winners={winners}
-              losers={losers}
+              sim={sim}
+              ending={ending}
               night={withResult(night)}
               onRematch={rematch}
               onNewPlayers={newPlayers}
