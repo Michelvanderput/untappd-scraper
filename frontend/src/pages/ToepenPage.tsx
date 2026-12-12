@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { Minus, Pencil, Undo2, RotateCcw, UserPlus, X, Play, Crown, Skull, Users, Hand, ChevronRight, Trophy, Beer } from 'lucide-react';
+import { Minus, Pencil, Undo2, RotateCcw, UserPlus, X, Play, Crown, Skull, Users, Hand, ChevronRight, Beer } from 'lucide-react';
 import PageLayout from '../components/PageLayout';
 import BottleCap from '../components/BottleCap';
 import SEO from '../components/SEO';
 import Bubbles from '../components/Bubbles';
 import { haptics } from '../utils/haptic';
-import { usePresence } from '../lib/usePresence';
 import { stagger } from '../lib/stagger';
+import { ConfirmSheet, GameSwitch, NightStandings } from '../components/GameKit';
+import type { NightEntry } from '../components/GameKit';
+import { plural, rememberGame } from '../lib/games';
 
 /*
  * Toepen scoreboard.
@@ -57,12 +59,6 @@ interface GameState extends Snapshot {
   history: Snapshot[];
 }
 
-interface NightEntry {
-  name: string;
-  wins: number;
-  losses: number;
-}
-
 const EMPTY: GameState = { phase: 'setup', mode: 'winner', players: [], stake: 1, round: 1, dealer: 0, firstDealer: 0, history: [] };
 
 function readStorage<T>(key: string, fallback: T): T {
@@ -100,7 +96,6 @@ function loadGame(): GameState {
 const newId = () => Math.random().toString(36).slice(2, 10);
 const isOut = (p: Player) => p.score >= MAX_POINTS;
 const hasP = (p: Player) => p.score === P_POINTS;
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /** Next seat after `from` that is still in the game */
 function nextDealer(players: Player[], from: number): number {
@@ -112,56 +107,6 @@ function nextDealer(players: Player[], from: number): number {
 }
 
 /* ------------------------------------------------------------------ */
-
-function ConfirmSheet({
-  open,
-  title,
-  body,
-  confirmLabel,
-  onConfirm,
-  onCancel,
-}: {
-  open: boolean;
-  title: string;
-  body: string;
-  confirmLabel: string;
-  onConfirm: () => void;
-  onCancel: () => void;
-}) {
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onCancel();
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onCancel]);
-
-  const { mounted, state } = usePresence(open, 250);
-  if (!mounted) return null;
-
-  return (
-    <div data-state={state} className="fade fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-3">
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onCancel} />
-      <div
-        data-state={state}
-        role="alertdialog"
-        aria-modal="true"
-        aria-labelledby="confirm-title"
-        className="lift relative w-full max-w-sm surface p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:pb-6"
-      >
-        <h2 id="confirm-title" className="font-display italic font-extrabold text-2xl mb-2">{title}</h2>
-        <p className="text-muted mb-6">{body}</p>
-        <div className="grid grid-cols-2 gap-3">
-          <button type="button" className="btn-secondary" onClick={onCancel} autoFocus>
-            Annuleer
-          </button>
-          <button type="button" className="btn bg-ember text-white" onClick={onConfirm}>
-            {confirmLabel}
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 
@@ -387,49 +332,6 @@ function RoundBar({
 }
 
 /* ------------------------------------------------------------------ */
-
-function NightStandings({ night, onClear, compact = false }: { night: NightEntry[]; onClear?: () => void; compact?: boolean }) {
-  if (night.length === 0) return null;
-  // Best night on top: most wins, fewest losses
-  const rows = [...night].sort((a, b) => b.wins - b.losses - (a.wins - a.losses) || b.wins - a.wins || a.name.localeCompare(b.name));
-  const total = Math.max(
-    rows.reduce((n, r) => n + r.wins, 0),
-    rows.reduce((n, r) => n + r.losses, 0)
-  );
-
-  return (
-    <section className={compact ? 'text-left' : 'surface p-5'} aria-labelledby="night-title">
-      <div className="flex items-center justify-between mb-3">
-        <h3 id="night-title" className="stat-label">
-          Stand van de avond · {plural(total, 'potje', 'potjes')}
-        </h3>
-        {onClear && (
-          <button type="button" onClick={onClear} className="text-xs text-muted hover:text-ember underline underline-offset-2">
-            Wissen
-          </button>
-        )}
-      </div>
-      <ul className="divide-y divide-line/10">
-        {rows.map((r, i) => (
-          <li key={r.name} className="flex items-center gap-3 py-2">
-            <span className="w-5 text-sm tabular text-muted">{i + 1}</span>
-            <span className="flex-1 min-w-0 truncate font-medium">{r.name}</span>
-            <span className="inline-flex items-center gap-1 text-sm tabular text-gold w-10 justify-end" title="Gewonnen">
-              <Trophy className="w-3.5 h-3.5" aria-hidden />
-              {r.wins}
-              <span className="sr-only">gewonnen</span>
-            </span>
-            <span className="inline-flex items-center gap-1 text-sm tabular text-ember w-10 justify-end" title="Verloren">
-              <Skull className="w-3.5 h-3.5" aria-hidden />
-              {r.losses}
-              <span className="sr-only">verloren</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 
@@ -718,6 +620,7 @@ export default function ToepenPage() {
   const [night, setNight] = useState<NightEntry[]>(() => readStorage<NightEntry[]>(NIGHT_KEY, []));
   const [confirm, setConfirm] = useState<null | 'reset' | 'clear-night'>(null);
 
+  useEffect(() => rememberGame('/toepen'), []);
   useEffect(() => writeStorage(STORAGE_KEY, game), [game]);
   useEffect(() => writeStorage(MODE_KEY, setupMode), [setupMode]);
   useEffect(() => writeStorage(NIGHT_KEY, night), [night]);
@@ -856,6 +759,7 @@ export default function ToepenPage() {
         subtitle={game.phase === 'setup' ? 'Houd de stand bij van je potje. Op 14 krijg je een P, op 15 lig je eruit.' : undefined}
         contentWidth="compact"
       >
+        <GameSwitch current="/toepen" />
         {game.phase === 'setup' ? (
           <Setup
             mode={setupMode}

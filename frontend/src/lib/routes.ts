@@ -8,6 +8,7 @@ export const routeLoaders = {
   '/menu-builder': () => import('../pages/MenuBuilderPage'),
   '/surprise': () => import('../pages/SurprisePage'),
   '/toepen': () => import('../pages/ToepenPage'),
+  '/hartenjagen': () => import('../pages/HartenjagenPage'),
   '/install': () => import('../pages/InstallPage'),
   '/compare': () => import('../pages/ComparePage'),
   '*': () => import('../pages/NotFoundPage'),

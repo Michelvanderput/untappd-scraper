@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Command } from 'cmdk';
 import { useNavigate } from 'react-router-dom';
-import { Beer, TrendingUp, Sparkles, Spade, Dices, Download, Search, CornerDownLeft } from 'lucide-react';
+import { Beer, TrendingUp, Sparkles, Spade, Heart, Dices, Download, Search, CornerDownLeft } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useBeers } from '../hooks/useBeers';
 import { haptics } from '../utils/haptic';
@@ -13,6 +13,7 @@ const PAGES: { path: string; label: string; hint: string; icon: LucideIcon }[] =
   { path: '/surprise', label: 'Verras me', hint: 'Het lot kiest een bier', icon: Dices },
   { path: '/menu-builder', label: 'Menu', hint: 'Laat een menu samenstellen', icon: Sparkles },
   { path: '/toepen', label: 'Toepen', hint: 'Punten bijhouden', icon: Spade },
+  { path: '/hartenjagen', label: 'Hartenjagen', hint: 'Punten bijhouden', icon: Heart },
   { path: '/install', label: 'Installeer de app', hint: 'Op je beginscherm', icon: Download },
 ];
 

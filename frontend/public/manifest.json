@@ -73,6 +73,18 @@
           "sizes": "any"
         }
       ]
+    },
+    {
+      "name": "Hartenjagen",
+      "short_name": "Hartenjagen",
+      "description": "Houd een potje Hartenjagen bij",
+      "url": "/hartenjagen",
+      "icons": [
+        {
+          "src": "/icon.svg",
+          "sizes": "any"
+        }
+      ]
     }
   ]
 }

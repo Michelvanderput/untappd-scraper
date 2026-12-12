@@ -16,6 +16,7 @@ import { haptics } from './utils/haptic';
 import { useSlidingPill } from './lib/useSlidingPill';
 import { prefetchAllRoutes, prefetchRoute, routeLoaders } from './lib/routes';
 import { scrollToTop } from './lib/lenis';
+import { isGamePath, lastGame } from './lib/games';
 import SmoothScroll from './components/SmoothScroll';
 import CommandPalette from './components/CommandPalette';
 import { openCommandPalette } from './lib/command';
@@ -27,6 +28,7 @@ const TrendsPage = lazy(routeLoaders['/trends']);
 const MenuBuilderPage = lazy(routeLoaders['/menu-builder']);
 const SurprisePage = lazy(routeLoaders['/surprise']);
 const ToepenPage = lazy(routeLoaders['/toepen']);
+const HartenjagenPage = lazy(routeLoaders['/hartenjagen']);
 const InstallPage = lazy(routeLoaders['/install']);
 const ComparePage = lazy(routeLoaders['/compare']);
 const NotFoundPage = lazy(routeLoaders['*']);
@@ -42,8 +44,14 @@ const NAV_ITEMS: NavItem[] = [
   { path: '/trends', icon: TrendingUp, label: 'Trends' },
   { path: '/surprise', icon: Dices, label: 'Verras me' },
   { path: '/menu-builder', icon: Sparkles, label: 'Menu' },
-  { path: '/toepen', icon: Spade, label: 'Toepen' },
+  { path: '/toepen', icon: Spade, label: 'Spellen' },
 ];
+
+/** The "Spellen" tab opens whichever card game was played last, and stays lit on both */
+function navTarget(path: string, pathname: string) {
+  if (!isGamePath(path)) return path;
+  return isGamePath(pathname) ? pathname : lastGame();
+}
 
 function PageFallback() {
   return (
@@ -69,7 +77,8 @@ function Logo() {
 function TopBar() {
   const nav = useRef<HTMLElement>(null);
   const pill = useRef<HTMLSpanElement>(null);
-  useSlidingPill(nav, pill, 'a[aria-current="page"]', useLocation().pathname);
+  const { pathname } = useLocation();
+  useSlidingPill(nav, pill, 'a[aria-current="page"]', pathname);
 
   return (
     <header className="header-edge sticky top-0 z-40 pt-safe bg-bg/75 backdrop-blur-xl border-b border-line/5">
@@ -81,11 +90,11 @@ function TopBar() {
           {NAV_ITEMS.map(({ path, label }) => (
             <NavLink
               key={path}
-              to={path}
+              to={navTarget(path, pathname)}
               end={path === '/'}
               viewTransition
-              onPointerEnter={() => prefetchRoute(path)}
-              onFocus={() => prefetchRoute(path)}
+              onPointerEnter={() => prefetchRoute(navTarget(path, pathname))}
+              onFocus={() => prefetchRoute(navTarget(path, pathname))}
               className={({ isActive }) =>
                 `relative z-10 px-4 min-h-[40px] inline-flex items-center rounded-full text-sm font-medium transition-colors duration-300 ${
                   isActive ? 'text-bg' : 'text-muted hover:text-fg'
@@ -126,7 +135,8 @@ function TabBar() {
   const pill = useRef<HTMLSpanElement>(null);
   // Pressed feedback via pointer events: iOS Safari only applies :active when a touch listener exists
   const [pressed, setPressed] = useState<string | null>(null);
-  useSlidingPill(bar, pill, 'a[aria-current="page"]:not([data-no-pill])', useLocation().pathname);
+  const { pathname } = useLocation();
+  useSlidingPill(bar, pill, 'a[aria-current="page"]:not([data-no-pill])', pathname);
 
   return (
     <nav
@@ -143,13 +153,13 @@ function TabBar() {
           return (
             <NavLink
               key={path}
-              to={path}
+              to={navTarget(path, pathname)}
               end={path === '/'}
               viewTransition
               data-no-pill={isCenter ? '' : undefined}
               data-pressed={pressed === path ? '' : undefined}
               onPointerDown={() => {
-                prefetchRoute(path);
+                prefetchRoute(navTarget(path, pathname));
                 setPressed(path);
               }}
               onPointerUp={() => setPressed(null)}
@@ -200,6 +210,7 @@ function AppRoutes() {
           <Route path="/menu-builder" element={<MenuBuilderPage />} />
           <Route path="/surprise" element={<SurprisePage />} />
           <Route path="/toepen" element={<ToepenPage />} />
+          <Route path="/hartenjagen" element={<HartenjagenPage />} />
           <Route path="/install" element={<InstallPage />} />
           <Route path="/compare" element={<ComparePage />} />
           <Route path="*" element={<NotFoundPage />} />
