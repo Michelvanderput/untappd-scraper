@@ -8,7 +8,7 @@ import SEO from '../components/SEO';
 import Bubbles from '../components/Bubbles';
 import { haptics } from '../utils/haptic';
 import { stagger } from '../lib/stagger';
-import { ConfirmSheet, GameSwitch, NightStandings } from '../components/GameKit';
+import { ConfirmSheet, DealerTag, GameSwitch, NightStandings } from '../components/GameKit';
 import type { NightEntry } from '../components/GameKit';
 import { rememberGame } from '../lib/games';
 
@@ -49,10 +49,12 @@ interface Snapshot {
 interface GameState extends Snapshot {
   phase: 'setup' | 'playing';
   mode: GameMode;
+  /** Seat of whoever deals; passed on by hand because Toepen has no fixed rounds */
+  dealer: number;
   history: Snapshot[];
 }
 
-const EMPTY: GameState = { phase: 'setup', mode: 'winner', players: [], history: [] };
+const EMPTY: GameState = { phase: 'setup', mode: 'winner', players: [], dealer: 0, history: [] };
 
 function readStorage<T>(key: string, fallback: T): T {
   try {
@@ -79,6 +81,7 @@ function loadGame(): GameState {
     ...saved,
     mode: saved.mode === 'loser' ? 'loser' : 'winner',
     players: saved.players ?? [],
+    dealer: Number.isInteger(saved.dealer) && (saved.dealer as number) < (saved.players?.length ?? 0) ? (saved.dealer as number) : 0,
     history: (saved.history ?? []).map((h) => ({ players: h.players })),
   };
 }
@@ -86,6 +89,15 @@ function loadGame(): GameState {
 const newId = () => Math.random().toString(36).slice(2, 10);
 const isOut = (p: Player) => p.score >= MAX_POINTS;
 const hasP = (p: Player) => p.score === P_POINTS;
+
+/** Next seat after `from` that is still in the game */
+function nextDealer(players: Player[], from: number): number {
+  for (let step = 1; step <= players.length; step++) {
+    const i = (from + step) % players.length;
+    if (!isOut(players[i])) return i;
+  }
+  return from;
+}
 
 /* ------------------------------------------------------------------ */
 
@@ -142,10 +154,12 @@ function Tally({ score, red }: { score: number; red: boolean }) {
 
 function PlayerRow({
   player,
+  dealer,
   onAdd,
   onSubtract,
 }: {
   player: Player;
+  dealer: boolean;
   onAdd: () => void;
   onSubtract: () => void;
 }) {
@@ -166,6 +180,7 @@ function PlayerRow({
             >
               {player.name}
             </span>
+            {dealer && !out && <DealerTag />}
             {p && (
               <span
                 className="enter-pop shrink-0 grid place-items-center w-7 h-7 rounded-full border-2 text-lg leading-none"
@@ -562,12 +577,13 @@ export default function ToepenPage() {
       history: [...g.history, { players: g.players }].slice(-UNDO_LIMIT),
     }));
 
-  const start = (names: string[], mode: GameMode = setupMode) => {
+  const start = (names: string[], mode: GameMode = setupMode, dealer = 0) => {
     haptics.success();
     setGame({
       phase: 'playing',
       mode,
       players: names.map((name) => ({ id: newId(), name, score: 0 })),
+      dealer: dealer % Math.max(1, names.length),
       history: [],
     });
   };
@@ -603,8 +619,14 @@ export default function ToepenPage() {
     recordResult();
     start(
       game.players.map((p) => p.name),
-      game.mode
+      game.mode,
+      dealerIdx + 1
     );
+  };
+
+  const passDeal = () => {
+    haptics.tap();
+    setGame((g) => ({ ...g, dealer: nextDealer(g.players, dealerIdx) }));
   };
 
   const newPlayers = () => {
@@ -621,6 +643,8 @@ export default function ToepenPage() {
 
   // Status line: in "tot 1 verliezer" the interesting bit is who's closest to 15
   const sorted = [...alive].sort((a, b) => a.score - b.score);
+  // If the dealer has just been knocked out, the deal moves on to the next player still in
+  const dealerIdx = game.players[game.dealer] && !isOut(game.players[game.dealer]) ? game.dealer : nextDealer(game.players, game.dealer);
   const best = sorted[0];
   const worst = sorted[sorted.length - 1];
 
@@ -691,11 +715,26 @@ export default function ToepenPage() {
                   Ongedaan
                 </button>
               </div>
+              {alive.length > 1 && (
+                <button
+                  type="button"
+                  onClick={passDeal}
+                  className="relative w-full mb-1 inline-flex items-center justify-center gap-2 h-10 rounded-full border-2 border-dashed text-xl leading-none active:scale-[0.98] transition-transform"
+                  style={{ ...HAND, fontWeight: 700, borderColor: `${INK}55` }}
+                  aria-label={`${game.players[dealerIdx]?.name} deelt. Tik om de deal door te geven`}
+                >
+                  {game.players[dealerIdx]?.name} deelt
+                  <span className="text-base opacity-60" style={{ fontWeight: 400 }}>
+                    · volgende ›
+                  </span>
+                </button>
+              )}
               <ul className="relative" aria-label="Scorebord">
-                {game.players.map((player) => (
+                {game.players.map((player, i) => (
                   <PlayerRow
                     key={player.id}
                     player={player}
+                    dealer={i === dealerIdx}
                     onAdd={() => addPoints(player.id)}
                     onSubtract={() => subtractPoint(player.id)}
                   />

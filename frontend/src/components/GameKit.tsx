@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Spade, Heart, Skull, Trophy } from 'lucide-react';
 import { usePresence } from '../lib/usePresence';
 import { haptics } from '../utils/haptic';
-import { plural } from '../lib/games';
+import { HAND, INK, plural } from '../lib/games';
 
 /* Shared building blocks of the card-game scoreboards (Toepen, Hartenjagen) */
 
@@ -106,6 +106,21 @@ export function NightStandings({ night, onClear, compact = false }: { night: Nig
   );
 }
 
+
+/* ------------------------------------------------------------------ */
+
+/** Handwritten "deelt" stamp next to the name of whoever deals */
+export function DealerTag() {
+  return (
+    <span
+      className="enter-pop shrink-0 inline-flex items-center h-7 px-2.5 rounded-full border-2 text-xl leading-none -rotate-3"
+      style={{ ...HAND, fontWeight: 700, color: INK, borderColor: INK }}
+      title="Deze speler deelt"
+    >
+      deelt
+    </span>
+  );
+}
 
 /* ------------------------------------------------------------------ */
 

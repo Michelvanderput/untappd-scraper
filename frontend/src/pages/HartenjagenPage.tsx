@@ -7,7 +7,7 @@ import BottleCap from '../components/BottleCap';
 import SEO from '../components/SEO';
 import Bubbles from '../components/Bubbles';
 import Sheet from '../components/Sheet';
-import { ConfirmSheet, GameSwitch, NightStandings } from '../components/GameKit';
+import { ConfirmSheet, DealerTag, GameSwitch, NightStandings } from '../components/GameKit';
 import type { NightEntry } from '../components/GameKit';
 import { haptics } from '../utils/haptic';
 import { stagger } from '../lib/stagger';
@@ -769,6 +769,8 @@ export default function HartenjagenPage() {
   const sim = simulate(game.players.length, game.rounds, game.limit);
   const ending = playing ? endingOf(sim, game.mode) : null;
   const phase2 = sim.phase === 2;
+  // The deal moves one seat on every round, starting with the first player in the list
+  const dealer = game.players.length ? game.rounds.length % game.players.length : 0;
 
   const withResult = (base: NightEntry[]): NightEntry[] => {
     if (!ending) return base;
@@ -876,7 +878,10 @@ export default function HartenjagenPage() {
                   </p>
                 </div>
               </div>
-              <p className="text-sm text-muted shrink-0">Ronde {game.rounds.length + 1}</p>
+              <div className="text-right shrink-0">
+                <p className="text-sm text-muted">Ronde {game.rounds.length + 1}</p>
+                <p className="text-sm font-medium max-w-[7.5rem] truncate">{game.players[dealer]?.name} deelt</p>
+              </div>
             </div>
 
             {/* Paper score card */}
@@ -926,6 +931,7 @@ export default function HartenjagenPage() {
                           <span className="text-3xl leading-[1.3] pr-2 truncate" style={{ ...HAND, fontWeight: 700 }}>
                             {player.name}
                           </span>
+                          {i === dealer && <DealerTag />}
                           {finished && (
                             <span
                               className="enter-pop shrink-0 inline-flex items-center gap-1 text-xl leading-none mb-1"
