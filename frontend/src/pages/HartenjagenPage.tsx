@@ -466,7 +466,7 @@ function RoundForm({ players, sim, onSave }: { players: Player[]; sim: Sim; onSa
     if (points === 0) return `blijft ${score}`;
     const { next, bounced } = deduct(score, points);
     if (next === 0) return 'op 0!';
-    return `${score} → ${next}${bounced ? ' ↩' : ''}`;
+    return `${score} → ${next}${bounced ? ' (terug)' : ''}`;
   };
 
   const normalReady = left === 0 && queen !== null;
@@ -572,8 +572,7 @@ function RoundForm({ players, sim, onSave }: { players: Player[]; sim: Sim; onSa
           </ul>
 
           <div>
-            <p className="stat-label mb-2 flex items-center gap-2">
-              <span aria-hidden className="text-base leading-none">♠</span>
+            <p className="stat-label mb-2">
               Schoppenvrouw · {QUEEN} punten
             </p>
             <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Wie kreeg de schoppenvrouw?">
@@ -989,22 +988,11 @@ export default function HartenjagenPage() {
                             {round.points.map((pts, i) => {
                               const queen = round.queen === i;
                               const moon = round.moon === i;
-                              const bounced = outcome.bounced[i];
                               const landed = outcome.phase === 2 && sim.done[i] === r + 1;
                               return (
                                 <td key={i} style={{ color: landed ? GREEN : queen ? INK_RED : undefined }}>
                                   {moon && <Moon className="inline w-3.5 h-3.5 mr-0.5 -mt-1" aria-label="Alle punten" />}
-                                  {queen && (
-                                    <span aria-label="Schoppenvrouw" className="text-base mr-0.5">
-                                      ♠
-                                    </span>
-                                  )}
                                   {outcome.phase === 2 && pts > 0 ? `−${pts}` : pts}
-                                  {bounced && (
-                                    <span aria-label="teruggekaatst" className="text-base ml-0.5" style={{ color: INK_RED }}>
-                                      ↩
-                                    </span>
-                                  )}
                                   {landed && <Check className="inline w-4 h-4 ml-0.5 -mt-1" aria-label="op 0" />}
                                 </td>
                               );
