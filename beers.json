@@ -1,8 +1,8 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-16T23:46:18.931Z",
+  "fetched_at": "2026-12-17T12:25:48.674Z",
   "count": 405,
-  "scrape_duration_seconds": 1.89,
+  "scrape_duration_seconds": 1.44,
   "stats": {
     "total_fetched": 405,
     "total_valid": 405,
@@ -87,6 +87,49 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
     {
+      "name": "Val-Dieu Grand Cru",
+      "beer_url": "https://untappd.com/b/brasserie-de-l-abbaye-du-val-dieu-val-dieu-grand-cru/352",
+      "image_url": "https://labels.untappd.com/352",
+      "style": "Belgian Quadrupel",
+      "brewery": "Brasserie de l'Abbaye du Val-Dieu",
+      "brewery_url": "https://untappd.com/w/brasserie-de-l-abbaye-du-val-dieu/175",
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 10.5,
+      "ibu": 20,
+      "rating": 3.77,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
+      "name": "Kasteel Cuvée Du Château (2025)",
+      "beer_url": "https://untappd.com/b/kasteel-brouwerij-vanhonsebrouck-kasteel-cuvee-du-chateau-2025/7215263",
+      "image_url": "https://labels.untappd.com/7215263",
+      "style": "Belgian Quadrupel",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 11,
+      "ibu": null,
+      "rating": 3.93,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
+      "name": "Achel Superior Winter",
+      "beer_url": "https://untappd.com/b/de-achelse-kluis-achel-superior-winter/5619249",
+      "image_url": "https://labels.untappd.com/5619249",
+      "style": "Winter Ale",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 9.5,
+      "ibu": null,
+      "rating": 3.68,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
       "name": "Triple Fruited Mango (4.8%)",
       "beer_url": "https://untappd.com/b/vault-city-brewing-triple-fruited-mango-4-8/5979983",
       "image_url": "https://labels.untappd.com/5979983",
@@ -111,20 +154,6 @@
       "abv": 11,
       "ibu": 30,
       "rating": 3.63,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
-      "name": "Achel Superior Winter",
-      "beer_url": "https://untappd.com/b/de-achelse-kluis-achel-superior-winter/5619249",
-      "image_url": "https://labels.untappd.com/5619249",
-      "style": "Winter Ale",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 9.5,
-      "ibu": null,
-      "rating": 3.68,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -185,21 +214,6 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
     {
-      "name": "Val-Dieu Grand Cru",
-      "beer_url": "https://untappd.com/b/brasserie-de-l-abbaye-du-val-dieu-val-dieu-grand-cru/352",
-      "image_url": "https://labels.untappd.com/352",
-      "style": "Belgian Quadrupel",
-      "brewery": "Brasserie de l'Abbaye du Val-Dieu",
-      "brewery_url": "https://untappd.com/w/brasserie-de-l-abbaye-du-val-dieu/175",
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 10.5,
-      "ibu": 20,
-      "rating": 3.77,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
       "name": "Karmeliet Grand Cru Brut",
       "beer_url": "https://untappd.com/b/brouwerij-bosteels-karmeliet-grand-cru-brut/7230867",
       "image_url": "https://labels.untappd.com/7230867",
@@ -238,20 +252,6 @@
       "abv": 6.5,
       "ibu": 26,
       "rating": 3.53,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
-      "name": "Kasteel Cuvée Du Château (2025)",
-      "beer_url": "https://untappd.com/b/kasteel-brouwerij-vanhonsebrouck-kasteel-cuvee-du-chateau-2025/7215263",
-      "image_url": "https://labels.untappd.com/7215263",
-      "style": "Belgian Quadrupel",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 11,
-      "ibu": null,
-      "rating": 3.93,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -941,7 +941,7 @@
       "subcategory": null,
       "abv": 8.2,
       "ibu": null,
-      "rating": 3.22,
+      "rating": 3.21,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
