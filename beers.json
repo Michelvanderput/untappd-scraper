@@ -1,17 +1,17 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-17T12:25:48.674Z",
-  "count": 405,
-  "scrape_duration_seconds": 1.44,
+  "fetched_at": "2026-12-17T17:46:59.767Z",
+  "count": 403,
+  "scrape_duration_seconds": 1.87,
   "stats": {
-    "total_fetched": 405,
-    "total_valid": 405,
+    "total_fetched": 403,
+    "total_valid": 403,
     "duplicates_removed": 0,
     "errors": 0,
     "by_category": {
       "Vaste bieren van de tap": 11,
       "Wisseltap bieren": 18,
-      "Op=Op kaart": 81,
+      "Op=Op kaart": 79,
       "Bierbijbel": 295
     }
   },
@@ -279,7 +279,7 @@
       "subcategory": null,
       "abv": null,
       "ibu": null,
-      "rating": 3.36,
+      "rating": 3.39,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -534,7 +534,7 @@
       "subcategory": null,
       "abv": 8.8,
       "ibu": 24,
-      "rating": 3.8,
+      "rating": 3.79,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -834,34 +834,6 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
     {
-      "name": "Gold Series: Alpha Howl",
-      "beer_url": "https://untappd.com/b/nepo-brewing-alpha-howl/6733321",
-      "image_url": "https://labels.untappd.com/6733321",
-      "style": "IPA - Imperial / Double New England / Hazy",
-      "brewery_url": null,
-      "category": "Op=Op kaart",
-      "subcategory": null,
-      "abv": 6.7,
-      "ibu": null,
-      "rating": 3.82,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
-    },
-    {
-      "name": "Hops Around the World: New Zealand - Nelson Sauvin, Motueka",
-      "beer_url": "https://untappd.com/b/nepo-brewing-hops-around-the-world-new-zealand-nelson-sauvin-mouteka/6205833",
-      "image_url": "https://labels.untappd.com/6205833",
-      "style": "IPA - New Zealand",
-      "brewery_url": null,
-      "category": "Op=Op kaart",
-      "subcategory": null,
-      "abv": 6.4,
-      "ibu": null,
-      "rating": 3.83,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
-    },
-    {
       "name": "Grand Cru Tripel",
       "beer_url": "https://untappd.com/b/rex-beer-blending-and-bottling-grand-cru-tripel/6638838",
       "image_url": "https://labels.untappd.com/6638838",
@@ -927,7 +899,7 @@
       "subcategory": null,
       "abv": 11.1,
       "ibu": null,
-      "rating": 3.85,
+      "rating": 3.87,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
