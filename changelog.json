@@ -1,6 +1,231 @@
 {
   "changes": [
     {
+      "date": "2026-12-18T17:30:35.275Z",
+      "summary": {
+        "added": 0,
+        "removed": 0,
+        "updated": 20,
+        "total_beers": 403
+      },
+      "added": [],
+      "removed": [],
+      "updated": [
+        {
+          "name": "Sour N' Sweet",
+          "beer_url": "https://untappd.com/b/jopen-sour-n-sweet/6810389",
+          "changes": {
+            "rating": {
+              "old": 3.29,
+              "new": 3.28
+            }
+          }
+        },
+        {
+          "name": "Val-Dieu Grand Cru",
+          "beer_url": "https://untappd.com/b/brasserie-de-l-abbaye-du-val-dieu-val-dieu-grand-cru/352",
+          "changes": {
+            "category": {
+              "old": "Bierbijbel",
+              "new": "Wisseltap bieren"
+            }
+          }
+        },
+        {
+          "name": "Kasteel Tripel",
+          "beer_url": "https://untappd.com/b/kasteel-brouwerij-vanhonsebrouck-kasteel-tripel/8782",
+          "changes": {
+            "container": {
+              "old": "33cl Bottle",
+              "new": null
+            },
+            "category": {
+              "old": "Bierbijbel",
+              "new": "Wisseltap bieren"
+            }
+          }
+        },
+        {
+          "name": "LeFort",
+          "beer_url": "https://untappd.com/b/omer-vander-ghinste-lefort/504924",
+          "changes": {
+            "container": {
+              "old": "33cl Bottle",
+              "new": null
+            },
+            "category": {
+              "old": "Bierbijbel",
+              "new": "Wisseltap bieren"
+            }
+          }
+        },
+        {
+          "name": "Blueprints: Space Suit",
+          "beer_url": "https://untappd.com/b/moersleutel-craft-brewery-blueprints-space-suit/6853066",
+          "changes": {
+            "category": {
+              "old": "Op=Op kaart",
+              "new": "Wisseltap bieren"
+            }
+          }
+        },
+        {
+          "name": "Gouden Vorst",
+          "beer_url": "https://untappd.com/b/delirium-huyghe-brewery-gouden-vorst/7685254",
+          "changes": {
+            "rating": {
+              "old": 3.53,
+              "new": 3.55
+            }
+          }
+        },
+        {
+          "name": "Ter Dolen Blond",
+          "beer_url": "https://untappd.com/b/ter-dolen-ter-dolen-blond/55364",
+          "changes": {
+            "container": {
+              "old": "33cl Bottle",
+              "new": null
+            },
+            "category": {
+              "old": "Bierbijbel",
+              "new": "Wisseltap bieren"
+            }
+          }
+        },
+        {
+          "name": "Aperolling In the Dipa",
+          "beer_url": "https://untappd.com/b/jopen-aperolling-in-the-dipa/7713062",
+          "changes": {
+            "rating": {
+              "old": 3.39,
+              "new": 3.38
+            }
+          }
+        },
+        {
+          "name": "Kompel Nostalgia Collection 'Kerfmachine'",
+          "beer_url": "https://untappd.com/b/brouwerij-kompel-kompel-nostalgia-collection-kerfmachine/7699278",
+          "changes": {
+            "rating": {
+              "old": 3.71,
+              "new": 3.7
+            }
+          }
+        },
+        {
+          "name": "Vreug Duuster (Editie 2026-2027)",
+          "beer_url": "https://untappd.com/b/brouwerij-vakwerk-vreug-duuster-editie-2026-2027/7658638",
+          "changes": {
+            "rating": {
+              "old": 3.79,
+              "new": 3.77
+            }
+          }
+        },
+        {
+          "name": "Leviathan",
+          "beer_url": "https://untappd.com/b/holy-goat-brewing-leviathan/7230943",
+          "changes": {
+            "rating": {
+              "old": 4.08,
+              "new": 4.09
+            }
+          }
+        },
+        {
+          "name": "Velvet Spoon",
+          "beer_url": "https://untappd.com/b/two-chefs-brewing-velvet-spoon/6781142",
+          "changes": {
+            "rating": {
+              "old": 3.87,
+              "new": 3.86
+            }
+          }
+        },
+        {
+          "name": "Superfoeder",
+          "beer_url": "https://untappd.com/b/uiltje-brewing-company-superfoeder/7614553",
+          "changes": {
+            "rating": {
+              "old": 3.21,
+              "new": 3.2
+            }
+          }
+        },
+        {
+          "name": "Tranentrekker",
+          "beer_url": "https://untappd.com/b/vandestreek-bier-tranentrekker/6744109",
+          "changes": {
+            "rating": {
+              "old": 3.19,
+              "new": 3.2
+            }
+          }
+        },
+        {
+          "name": "TDH Sun Kissed",
+          "beer_url": "https://untappd.com/b/imprint-beer-co-tdh-sun-kissed/5814165",
+          "changes": {
+            "rating": {
+              "old": 4.08,
+              "new": 4.07
+            }
+          }
+        },
+        {
+          "name": "HOP//CODE X.01",
+          "beer_url": "https://untappd.com/b/gaspard-brasserie-artisanale-hop-code-x-01/6861449",
+          "changes": {
+            "rating": {
+              "old": 4.19,
+              "new": 4.18
+            }
+          }
+        },
+        {
+          "name": "Cuvée Sofie",
+          "beer_url": "https://untappd.com/b/brouwerij-alvinne-cuvee-sofie/662302",
+          "changes": {
+            "category": {
+              "old": "Bierbijbel",
+              "new": "Op=Op kaart"
+            }
+          }
+        },
+        {
+          "name": "Phi",
+          "beer_url": "https://untappd.com/b/brouwerij-alvinne-phi/558162",
+          "changes": {
+            "category": {
+              "old": "Bierbijbel",
+              "new": "Op=Op kaart"
+            }
+          }
+        },
+        {
+          "name": "LOST+ 2026",
+          "beer_url": "https://untappd.com/b/brouwerij-lost-lost-2026/7659414",
+          "changes": {
+            "rating": {
+              "old": 4.3,
+              "new": 4.29
+            }
+          }
+        },
+        {
+          "name": "Mont des Cats",
+          "beer_url": "https://untappd.com/b/abbaye-du-mont-des-cats-mont-des-cats/61759",
+          "changes": {
+            "rating": {
+              "old": 3.53,
+              "new": 3.54
+            }
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-18T12:00:35.135Z",
       "summary": {
         "added": 1,
@@ -3731,123 +3956,6 @@
       },
       "added": [],
       "removed": [],
-      "updated": [
-        {
-          "name": "Val-Dieu Grand Cru",
-          "beer_url": "https://untappd.com/b/brasserie-de-l-abbaye-du-val-dieu-val-dieu-grand-cru/352",
-          "changes": {
-            "category": {
-              "old": "Bierbijbel",
-              "new": "Wisseltap bieren"
-            }
-          }
-        },
-        {
-          "name": "Tongerlo Tripel",
-          "beer_url": "https://untappd.com/b/brouwerij-haacht-brasserie-tongerlo-tripel/27099",
-          "changes": {
-            "container": {
-              "old": "33cl Bottle",
-              "new": null
-            },
-            "category": {
-              "old": "Bierbijbel",
-              "new": "Wisseltap bieren"
-            }
-          }
-        },
-        {
-          "name": "Ter Dolen Blond",
-          "beer_url": "https://untappd.com/b/ter-dolen-ter-dolen-blond/55364",
-          "changes": {
-            "container": {
-              "old": "33cl Bottle",
-              "new": null
-            },
-            "category": {
-              "old": "Bierbijbel",
-              "new": "Wisseltap bieren"
-            }
-          }
-        },
-        {
-          "name": "Tripel LeFort",
-          "beer_url": "https://untappd.com/b/omer-vander-ghinste-tripel-lefort/1533976",
-          "changes": {
-            "container": {
-              "old": "33cl Bottle",
-              "new": null
-            },
-            "category": {
-              "old": "Bierbijbel",
-              "new": "Wisseltap bieren"
-            }
-          }
-        },
-        {
-          "name": "Cuvée Sofie",
-          "beer_url": "https://untappd.com/b/brouwerij-alvinne-cuvee-sofie/662302",
-          "changes": {
-            "category": {
-              "old": "Bierbijbel",
-              "new": "Op=Op kaart"
-            }
-          }
-        },
-        {
-          "name": "Phi",
-          "beer_url": "https://untappd.com/b/brouwerij-alvinne-phi/558162",
-          "changes": {
-            "category": {
-              "old": "Bierbijbel",
-              "new": "Op=Op kaart"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "date": "2026-12-08T23:18:28.522Z",
-      "summary": {
-        "added": 2,
-        "removed": 2,
-        "updated": 6,
-        "total_beers": 412
-      },
-      "added": [
-        {
-          "name": "Witte Winter",
-          "beer_url": "https://untappd.com/b/jopen-witte-winter/6073415",
-          "category": "Wisseltap bieren",
-          "subcategory": null,
-          "style": "Wheat Beer - Witbier / Blanche",
-          "abv": 7.5,
-          "image_url": "https://labels.untappd.com/6073415"
-        },
-        {
-          "name": "Straffe Hendrik Xmas Blend (2025)",
-          "beer_url": "https://untappd.com/b/brouwerij-de-halve-maan-straffe-hendrik-xmas-blend-2025/6454973",
-          "category": "Wisseltap bieren",
-          "subcategory": null,
-          "style": "Winter Ale",
-          "abv": 11,
-          "image_url": "https://labels.untappd.com/6454973"
-        }
-      ],
-      "removed": [
-        {
-          "name": "Gordon Xmas",
-          "beer_url": "https://untappd.com/b/brewery-john-martin-and-brewery-timmermans-gordon-xmas/12258",
-          "category": "Wisseltap bieren",
-          "subcategory": null
-        },
-        {
-          "name": "GOODBYE",
-          "beer_url": "https://untappd.com/b/brouwerij-lost-goodbye/6560700",
-          "category": "Op=Op kaart",
-          "subcategory": null
-        }
-      ],
       "updated": [
         {
           "name": "Val-Dieu Grand Cru",
