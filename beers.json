@@ -1,21 +1,35 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-17T21:48:30.313Z",
+  "fetched_at": "2026-12-18T12:00:35.064Z",
   "count": 403,
-  "scrape_duration_seconds": 1.9,
+  "scrape_duration_seconds": 1.71,
   "stats": {
     "total_fetched": 403,
     "total_valid": 403,
     "duplicates_removed": 0,
     "errors": 0,
     "by_category": {
-      "Wisseltap bieren": 18,
       "Vaste bieren van de tap": 11,
-      "Op=Op kaart": 79,
-      "Bierbijbel": 295
+      "Wisseltap bieren": 18,
+      "Bierbijbel": 295,
+      "Op=Op kaart": 79
     }
   },
   "beers": [
+    {
+      "name": "Sour N' Sweet",
+      "beer_url": "https://untappd.com/b/jopen-sour-n-sweet/6810389",
+      "image_url": "https://labels.untappd.com/6810389",
+      "style": "Sour - Fruited",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 4.5,
+      "ibu": null,
+      "rating": 3.29,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
     {
       "name": "Glühkriek",
       "beer_url": "https://untappd.com/b/brouwerij-liefmans-gluhkriek/2353",
@@ -126,20 +140,6 @@
       "abv": 9.5,
       "ibu": null,
       "rating": 3.68,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
-      "name": "Triple Fruited Mango (4.8%)",
-      "beer_url": "https://untappd.com/b/vault-city-brewing-triple-fruited-mango-4-8/5979983",
-      "image_url": "https://labels.untappd.com/5979983",
-      "style": "Sour - Fruited",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 4.8,
-      "ibu": null,
-      "rating": 3.66,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
