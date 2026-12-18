@@ -1,8 +1,8 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-18T17:30:35.184Z",
+  "fetched_at": "2026-12-18T21:37:47.531Z",
   "count": 403,
-  "scrape_duration_seconds": 2.42,
+  "scrape_duration_seconds": 1.96,
   "stats": {
     "total_fetched": 403,
     "total_valid": 403,
@@ -16,6 +16,20 @@
     }
   },
   "beers": [
+    {
+      "name": "Blueprints: Light Ray",
+      "beer_url": "https://untappd.com/b/moersleutel-craft-brewery-blueprints-light-ray/6740544",
+      "image_url": "https://labels.untappd.com/6740544",
+      "style": "IPA - Rye",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 5.5,
+      "ibu": null,
+      "rating": 3.73,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
     {
       "name": "Sour N' Sweet",
       "beer_url": "https://untappd.com/b/jopen-sour-n-sweet/6810389",
@@ -182,20 +196,6 @@
       "abv": 10,
       "ibu": 18,
       "rating": 3.62,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
-      "name": "Blueprints: Space Suit",
-      "beer_url": "https://untappd.com/b/moersleutel-craft-brewery-blueprints-space-suit/6853066",
-      "image_url": "https://labels.untappd.com/6853066",
-      "style": "IPA - American",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 7,
-      "ibu": null,
-      "rating": 3.68,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
