@@ -1,18 +1,18 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-19T11:31:13.826Z",
+  "fetched_at": "2026-12-19T16:44:27.835Z",
   "count": 403,
-  "scrape_duration_seconds": 3.28,
+  "scrape_duration_seconds": 1.62,
   "stats": {
     "total_fetched": 403,
     "total_valid": 403,
     "duplicates_removed": 0,
     "errors": 0,
     "by_category": {
+      "Vaste bieren van de tap": 11,
       "Wisseltap bieren": 18,
       "Op=Op kaart": 79,
-      "Bierbijbel": 295,
-      "Vaste bieren van de tap": 11
+      "Bierbijbel": 295
     }
   },
   "beers": [
@@ -31,44 +31,16 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
     {
-      "name": "Tripel Karmeliet",
-      "beer_url": "https://untappd.com/b/brouwerij-bosteels-tripel-karmeliet/6511",
-      "image_url": "https://labels.untappd.com/6511",
-      "style": "Belgian Tripel",
+      "name": "Gouden Vorst",
+      "beer_url": "https://untappd.com/b/delirium-huyghe-brewery-gouden-vorst/7685254",
+      "image_url": "https://labels.untappd.com/7685254",
+      "style": "Blonde / Golden Ale - Other",
       "brewery_url": null,
       "category": "Wisseltap bieren",
       "subcategory": null,
-      "abv": 8.4,
-      "ibu": 16,
-      "rating": 3.97,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
-      "name": "Blueprints: Light Ray",
-      "beer_url": "https://untappd.com/b/moersleutel-craft-brewery-blueprints-light-ray/6740544",
-      "image_url": "https://labels.untappd.com/6740544",
-      "style": "IPA - Rye",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 5.5,
-      "ibu": null,
-      "rating": 3.73,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
-      "name": "Sour N' Sweet",
-      "beer_url": "https://untappd.com/b/jopen-sour-n-sweet/6810389",
-      "image_url": "https://labels.untappd.com/6810389",
-      "style": "Sour - Fruited",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 4.5,
-      "ibu": null,
-      "rating": 3.28,
+      "abv": 6.5,
+      "ibu": 26,
+      "rating": 3.56,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -124,7 +96,21 @@
       "subcategory": null,
       "abv": 8,
       "ibu": 51,
-      "rating": 3.64,
+      "rating": 3.63,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
+      "name": "Kasteel Cuvée Du Château (2025)",
+      "beer_url": "https://untappd.com/b/kasteel-brouwerij-vanhonsebrouck-kasteel-cuvee-du-chateau-2025/7215263",
+      "image_url": "https://labels.untappd.com/7215263",
+      "style": "Belgian Quadrupel",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 11,
+      "ibu": null,
+      "rating": 3.93,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -144,20 +130,6 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
     {
-      "name": "Kasteel Cuvée Du Château (2025)",
-      "beer_url": "https://untappd.com/b/kasteel-brouwerij-vanhonsebrouck-kasteel-cuvee-du-chateau-2025/7215263",
-      "image_url": "https://labels.untappd.com/7215263",
-      "style": "Belgian Quadrupel",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 11,
-      "ibu": null,
-      "rating": 3.93,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
       "name": "Achel Superior Winter",
       "beer_url": "https://untappd.com/b/de-achelse-kluis-achel-superior-winter/5619249",
       "image_url": "https://labels.untappd.com/5619249",
@@ -168,20 +140,6 @@
       "abv": 9.5,
       "ibu": null,
       "rating": 3.68,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
-      "name": "Kasteel Tripel",
-      "beer_url": "https://untappd.com/b/kasteel-brouwerij-vanhonsebrouck-kasteel-tripel/8782",
-      "image_url": "https://labels.untappd.com/8782",
-      "style": "Belgian Tripel",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 11,
-      "ibu": 30,
-      "rating": 3.63,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -200,16 +158,16 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
     {
-      "name": "LeFort",
-      "beer_url": "https://untappd.com/b/omer-vander-ghinste-lefort/504924",
-      "image_url": "https://labels.untappd.com/504924",
-      "style": "Belgian Strong Dark Ale",
+      "name": "Tripel Karmeliet",
+      "beer_url": "https://untappd.com/b/brouwerij-bosteels-tripel-karmeliet/6511",
+      "image_url": "https://labels.untappd.com/6511",
+      "style": "Belgian Tripel",
       "brewery_url": null,
       "category": "Wisseltap bieren",
       "subcategory": null,
-      "abv": 10,
-      "ibu": 18,
-      "rating": 3.62,
+      "abv": 8.4,
+      "ibu": 16,
+      "rating": 3.97,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -228,6 +186,48 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
     {
+      "name": "Kasteel Tripel",
+      "beer_url": "https://untappd.com/b/kasteel-brouwerij-vanhonsebrouck-kasteel-tripel/8782",
+      "image_url": "https://labels.untappd.com/8782",
+      "style": "Belgian Tripel",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 11,
+      "ibu": 30,
+      "rating": 3.63,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
+      "name": "Blueprints: Light Ray",
+      "beer_url": "https://untappd.com/b/moersleutel-craft-brewery-blueprints-light-ray/6740544",
+      "image_url": "https://labels.untappd.com/6740544",
+      "style": "IPA - Rye",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 5.5,
+      "ibu": null,
+      "rating": 3.72,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
+      "name": "Sour N' Sweet",
+      "beer_url": "https://untappd.com/b/jopen-sour-n-sweet/6810389",
+      "image_url": "https://labels.untappd.com/6810389",
+      "style": "Sour - Fruited",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 4.5,
+      "ibu": null,
+      "rating": 3.28,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
       "name": "Gouverneur Exquise Whisky Infused Blond",
       "beer_url": "https://untappd.com/b/lindeboom-gouverneur-exquise-whisky-infused-blond/6851885",
       "image_url": "https://labels.untappd.com/6851885",
@@ -242,16 +242,16 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
     {
-      "name": "Gouden Vorst",
-      "beer_url": "https://untappd.com/b/delirium-huyghe-brewery-gouden-vorst/7685254",
-      "image_url": "https://labels.untappd.com/7685254",
-      "style": "Blonde / Golden Ale - Other",
+      "name": "LeFort",
+      "beer_url": "https://untappd.com/b/omer-vander-ghinste-lefort/504924",
+      "image_url": "https://labels.untappd.com/504924",
+      "style": "Belgian Strong Dark Ale",
       "brewery_url": null,
       "category": "Wisseltap bieren",
       "subcategory": null,
-      "abv": 6.5,
-      "ibu": 26,
-      "rating": 3.55,
+      "abv": 10,
+      "ibu": 18,
+      "rating": 3.62,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -279,7 +279,7 @@
       "subcategory": null,
       "abv": 8.5,
       "ibu": null,
-      "rating": 3.38,
+      "rating": 3.33,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -506,7 +506,7 @@
       "subcategory": null,
       "abv": 10,
       "ibu": 20,
-      "rating": 3.7,
+      "rating": 3.71,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -773,7 +773,7 @@
       "subcategory": null,
       "abv": 5.5,
       "ibu": null,
-      "rating": 3.73,
+      "rating": 3.72,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -899,7 +899,7 @@
       "subcategory": null,
       "abv": 11.1,
       "ibu": null,
-      "rating": 3.86,
+      "rating": 3.87,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -913,7 +913,7 @@
       "subcategory": null,
       "abv": 8.2,
       "ibu": null,
-      "rating": 3.2,
+      "rating": 3.18,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -955,7 +955,7 @@
       "subcategory": null,
       "abv": 7.2,
       "ibu": 31,
-      "rating": 3.5,
+      "rating": 3.49,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -997,7 +997,7 @@
       "subcategory": null,
       "abv": 4,
       "ibu": 15,
-      "rating": 3.2,
+      "rating": 3.19,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -1109,7 +1109,7 @@
       "subcategory": null,
       "abv": 9.5,
       "ibu": null,
-      "rating": 4.18,
+      "rating": 4.19,
       "container": "473ml",
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -1137,7 +1137,7 @@
       "subcategory": null,
       "abv": 6.5,
       "ibu": null,
-      "rating": 4.18,
+      "rating": 4.17,
       "container": "473ml",
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -1697,7 +1697,7 @@
       "subcategory": "Limburgse Bieren",
       "abv": 8,
       "ibu": 15,
-      "rating": 3.67,
+      "rating": 3.68,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141985"
     },
@@ -1711,7 +1711,7 @@
       "subcategory": "Limburgse Bieren",
       "abv": 7.5,
       "ibu": 29,
-      "rating": 3.59,
+      "rating": 3.58,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141985"
     },
