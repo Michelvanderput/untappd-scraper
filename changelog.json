@@ -1,6 +1,132 @@
 {
   "changes": [
     {
+      "date": "2026-12-19T11:31:14.087Z",
+      "summary": {
+        "added": 0,
+        "removed": 1,
+        "updated": 9,
+        "total_beers": 403
+      },
+      "added": [],
+      "removed": [
+        {
+          "name": "Karmeliet Grand Cru Brut",
+          "beer_url": "https://untappd.com/b/brouwerij-bosteels-karmeliet-grand-cru-brut/7230867",
+          "category": "Wisseltap bieren",
+          "subcategory": null
+        }
+      ],
+      "updated": [
+        {
+          "name": "Tripel Karmeliet",
+          "beer_url": "https://untappd.com/b/brouwerij-bosteels-tripel-karmeliet/6511",
+          "changes": {
+            "container": {
+              "old": "33cl Bottle",
+              "new": null
+            },
+            "category": {
+              "old": "Bierbijbel",
+              "new": "Wisseltap bieren"
+            }
+          }
+        },
+        {
+          "name": "Blueprints: Light Ray",
+          "beer_url": "https://untappd.com/b/moersleutel-craft-brewery-blueprints-light-ray/6740544",
+          "changes": {
+            "category": {
+              "old": "Op=Op kaart",
+              "new": "Wisseltap bieren"
+            }
+          }
+        },
+        {
+          "name": "Val-Dieu Grand Cru",
+          "beer_url": "https://untappd.com/b/brasserie-de-l-abbaye-du-val-dieu-val-dieu-grand-cru/352",
+          "changes": {
+            "category": {
+              "old": "Bierbijbel",
+              "new": "Wisseltap bieren"
+            }
+          }
+        },
+        {
+          "name": "Kasteel Tripel",
+          "beer_url": "https://untappd.com/b/kasteel-brouwerij-vanhonsebrouck-kasteel-tripel/8782",
+          "changes": {
+            "container": {
+              "old": "33cl Bottle",
+              "new": null
+            },
+            "category": {
+              "old": "Bierbijbel",
+              "new": "Wisseltap bieren"
+            }
+          }
+        },
+        {
+          "name": "LeFort",
+          "beer_url": "https://untappd.com/b/omer-vander-ghinste-lefort/504924",
+          "changes": {
+            "container": {
+              "old": "33cl Bottle",
+              "new": null
+            },
+            "category": {
+              "old": "Bierbijbel",
+              "new": "Wisseltap bieren"
+            }
+          }
+        },
+        {
+          "name": "Ter Dolen Blond",
+          "beer_url": "https://untappd.com/b/ter-dolen-ter-dolen-blond/55364",
+          "changes": {
+            "container": {
+              "old": "33cl Bottle",
+              "new": null
+            },
+            "category": {
+              "old": "Bierbijbel",
+              "new": "Wisseltap bieren"
+            }
+          }
+        },
+        {
+          "name": "Aperolling In the Dipa",
+          "beer_url": "https://untappd.com/b/jopen-aperolling-in-the-dipa/7713062",
+          "changes": {
+            "abv": {
+              "old": null,
+              "new": 8.5
+            }
+          }
+        },
+        {
+          "name": "Cuvée Sofie",
+          "beer_url": "https://untappd.com/b/brouwerij-alvinne-cuvee-sofie/662302",
+          "changes": {
+            "category": {
+              "old": "Bierbijbel",
+              "new": "Op=Op kaart"
+            }
+          }
+        },
+        {
+          "name": "Phi",
+          "beer_url": "https://untappd.com/b/brouwerij-alvinne-phi/558162",
+          "changes": {
+            "category": {
+              "old": "Bierbijbel",
+              "new": "Op=Op kaart"
+            }
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-18T21:37:47.618Z",
       "summary": {
         "added": 0,
@@ -3783,259 +3909,6 @@
             "category": {
               "old": "Bierbijbel",
               "new": "Op=Op kaart"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "date": "2026-12-09T19:59:55.045Z",
-      "summary": {
-        "added": 4,
-        "removed": 8,
-        "updated": 14,
-        "total_beers": 408
-      },
-      "added": [
-        {
-          "name": "Kompel Nostalgia Collection \"Schietmeester\"",
-          "beer_url": "https://untappd.com/b/brouwerij-kompel-kompel-nostalgia-collection-schietmeester/6622825",
-          "category": "Op=Op kaart",
-          "subcategory": null,
-          "style": "Belgian Blonde",
-          "abv": 7,
-          "image_url": "https://labels.untappd.com/6622825"
-        },
-        {
-          "name": "NEPTUNE",
-          "beer_url": "https://untappd.com/b/brouwerij-lost-neptune/6560683",
-          "category": "Op=Op kaart",
-          "subcategory": null,
-          "style": "IPA - American",
-          "abv": 6,
-          "image_url": "https://labels.untappd.com/6560683"
-        },
-        {
-          "name": "Let's Get Stout",
-          "beer_url": "https://untappd.com/b/jopen-let-s-get-stout/6652941",
-          "category": "Op=Op kaart",
-          "subcategory": null,
-          "style": "Stout - Irish Dry",
-          "abv": 4.2,
-          "image_url": "https://labels.untappd.com/6652941"
-        },
-        {
-          "name": "Oude Kriek Jart-Elle (2025)",
-          "beer_url": "https://untappd.com/b/lambiek-fabriek-oude-kriek-jart-elle-2025/6533048",
-          "category": "Op=Op kaart",
-          "subcategory": null,
-          "style": "Lambic - Kriek",
-          "abv": 6.3,
-          "image_url": "https://labels.untappd.com/6533048"
-        }
-      ],
-      "removed": [
-        {
-          "name": "Herkenrode Abbey Cister",
-          "beer_url": "https://untappd.com/b/brouwerij-cornelissen-herkenrode-abbey-cister/2197345",
-          "category": "Op=Op kaart",
-          "subcategory": null
-        },
-        {
-          "name": "Triporteur From Heaven",
-          "beer_url": "https://untappd.com/b/bombrewery-triporteur-from-heaven/213636",
-          "category": "Op=Op kaart",
-          "subcategory": null
-        },
-        {
-          "name": "Oude Gueuze Cuvée",
-          "beer_url": "https://untappd.com/b/brouwerij-de-troch-oude-gueuze-cuvee/391723",
-          "category": "Op=Op kaart",
-          "subcategory": null,
-          "brewery": "Brouwerij De Troch"
-        },
-        {
-          "name": "Schaarbeekse Kriek",
-          "beer_url": "https://untappd.com/b/hanssens-artisanaal-schaerbeekse-kriek/2079987",
-          "category": "Op=Op kaart",
-          "subcategory": null,
-          "brewery": "Hanssens Artisanaal"
-        },
-        {
-          "name": "Joey Greenhorn Restless IPA",
-          "beer_url": "https://untappd.com/b/kompaan-bier-brouwerij-kompaan-joey-greenhorn-restless-ipa/1953229",
-          "category": "Op=Op kaart",
-          "subcategory": null
-        },
-        {
-          "name": "D'n Ossekop Blond",
-          "beer_url": "https://untappd.com/b/muifelbrouwerij-d-n-ossekop-blond/188824",
-          "category": "Op=Op kaart",
-          "subcategory": null
-        },
-        {
-          "name": "Gooische Grape Ale XII - FORTE",
-          "beer_url": "https://untappd.com/b/gooische-bierbrouwerij-gooische-grape-ale-xii-forte/6122911",
-          "category": "Op=Op kaart",
-          "subcategory": null
-        },
-        {
-          "name": "Oude Kriek Jart-Elle (2022)",
-          "beer_url": "https://untappd.com/b/lambiek-fabriek-oude-kriek-jart-elle-2022/4822501",
-          "category": "Op=Op kaart",
-          "subcategory": null
-        }
-      ],
-      "updated": [
-        {
-          "name": "Val-Dieu Grand Cru",
-          "beer_url": "https://untappd.com/b/brasserie-de-l-abbaye-du-val-dieu-val-dieu-grand-cru/352",
-          "changes": {
-            "category": {
-              "old": "Bierbijbel",
-              "new": "Wisseltap bieren"
-            }
-          }
-        },
-        {
-          "name": "Karmeliet Grand Cru Brut",
-          "beer_url": "https://untappd.com/b/brouwerij-bosteels-karmeliet-grand-cru-brut/7230867",
-          "changes": {
-            "rating": {
-              "old": 4.11,
-              "new": 4.1
-            }
-          }
-        },
-        {
-          "name": "Gouverneur Exquise Whisky Infused Blond",
-          "beer_url": "https://untappd.com/b/lindeboom-gouverneur-exquise-whisky-infused-blond/6851885",
-          "changes": {
-            "rating": {
-              "old": 3.64,
-              "new": 3.63
-            }
-          }
-        },
-        {
-          "name": "Tongerlo Tripel",
-          "beer_url": "https://untappd.com/b/brouwerij-haacht-brasserie-tongerlo-tripel/27099",
-          "changes": {
-            "container": {
-              "old": "33cl Bottle",
-              "new": null
-            },
-            "category": {
-              "old": "Bierbijbel",
-              "new": "Wisseltap bieren"
-            }
-          }
-        },
-        {
-          "name": "Ter Dolen Blond",
-          "beer_url": "https://untappd.com/b/ter-dolen-ter-dolen-blond/55364",
-          "changes": {
-            "container": {
-              "old": "33cl Bottle",
-              "new": null
-            },
-            "category": {
-              "old": "Bierbijbel",
-              "new": "Wisseltap bieren"
-            }
-          }
-        },
-        {
-          "name": "Tripel LeFort",
-          "beer_url": "https://untappd.com/b/omer-vander-ghinste-tripel-lefort/1533976",
-          "changes": {
-            "container": {
-              "old": "33cl Bottle",
-              "new": null
-            },
-            "category": {
-              "old": "Bierbijbel",
-              "new": "Wisseltap bieren"
-            }
-          }
-        },
-        {
-          "name": "So Fresh, So Clean",
-          "beer_url": "https://untappd.com/b/jopen-so-fresh-so-clean/7062818",
-          "changes": {
-            "rating": {
-              "old": 3.62,
-              "new": 3.61
-            }
-          }
-        },
-        {
-          "name": "Golden Ticket",
-          "beer_url": "https://untappd.com/b/two-chefs-brewing-golden-ticket/6781143",
-          "changes": {
-            "rating": {
-              "old": 3.72,
-              "new": 3.7
-            }
-          }
-        },
-        {
-          "name": "Velvet Spoon",
-          "beer_url": "https://untappd.com/b/two-chefs-brewing-velvet-spoon/6781142",
-          "changes": {
-            "rating": {
-              "old": 3.81,
-              "new": 3.8
-            }
-          }
-        },
-        {
-          "name": "D'Artagnan 2024",
-          "beer_url": "https://untappd.com/b/zuyd-craft-d-artagnan-2024/5844230",
-          "changes": {
-            "rating": {
-              "old": 3.84,
-              "new": 3.83
-            }
-          }
-        },
-        {
-          "name": "Hydra Pop",
-          "beer_url": "https://untappd.com/b/3-sons-brewing-co-hydra-pop/6903482",
-          "changes": {
-            "rating": {
-              "old": 4.06,
-              "new": 4.05
-            }
-          }
-        },
-        {
-          "name": "Cuvée Sofie",
-          "beer_url": "https://untappd.com/b/brouwerij-alvinne-cuvee-sofie/662302",
-          "changes": {
-            "category": {
-              "old": "Bierbijbel",
-              "new": "Op=Op kaart"
-            }
-          }
-        },
-        {
-          "name": "Phi",
-          "beer_url": "https://untappd.com/b/brouwerij-alvinne-phi/558162",
-          "changes": {
-            "category": {
-              "old": "Bierbijbel",
-              "new": "Op=Op kaart"
-            }
-          }
-        },
-        {
-          "name": "Prior 8",
-          "beer_url": "https://untappd.com/b/brouwerij-st-bernardus-prior-8/475",
-          "changes": {
-            "rating": {
-              "old": 3.7,
-              "new": 3.69
             }
           }
         }
