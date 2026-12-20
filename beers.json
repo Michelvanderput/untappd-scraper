@@ -1,16 +1,16 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-19T20:54:29.184Z",
+  "fetched_at": "2026-12-20T11:40:45.827Z",
   "count": 403,
-  "scrape_duration_seconds": 1.62,
+  "scrape_duration_seconds": 1.38,
   "stats": {
     "total_fetched": 403,
     "total_valid": 403,
     "duplicates_removed": 0,
     "errors": 0,
     "by_category": {
-      "Vaste bieren van de tap": 11,
       "Wisseltap bieren": 18,
+      "Vaste bieren van de tap": 11,
       "Op=Op kaart": 79,
       "Bierbijbel": 295
     }
