@@ -1,17 +1,17 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-20T17:00:43.068Z",
-  "count": 403,
-  "scrape_duration_seconds": 1.81,
+  "fetched_at": "2026-12-20T21:07:57.213Z",
+  "count": 404,
+  "scrape_duration_seconds": 1.84,
   "stats": {
-    "total_fetched": 403,
-    "total_valid": 403,
+    "total_fetched": 404,
+    "total_valid": 404,
     "duplicates_removed": 0,
     "errors": 0,
     "by_category": {
-      "Wisseltap bieren": 18,
       "Vaste bieren van de tap": 11,
-      "Op=Op kaart": 79,
+      "Wisseltap bieren": 18,
+      "Op=Op kaart": 80,
       "Bierbijbel": 295
     }
   },
@@ -268,6 +268,20 @@
       "rating": 3.6,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
+      "name": "Quintessence",
+      "beer_url": "https://untappd.com/b/biergilde-sainte-gertrude-quintessence/7738088",
+      "image_url": "https://labels.untappd.com/7738088",
+      "style": "Belgian Quadrupel",
+      "brewery_url": null,
+      "category": "Op=Op kaart",
+      "subcategory": null,
+      "abv": 10,
+      "ibu": 15,
+      "rating": 0,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
     {
       "name": "Aperolling In the Dipa",
