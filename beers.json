@@ -1,16 +1,16 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-21T20:55:10.258Z",
+  "fetched_at": "2026-12-22T00:04:59.280Z",
   "count": 405,
-  "scrape_duration_seconds": 1.95,
+  "scrape_duration_seconds": 1.76,
   "stats": {
     "total_fetched": 405,
     "total_valid": 405,
     "duplicates_removed": 0,
     "errors": 0,
     "by_category": {
-      "Wisseltap bieren": 18,
       "Vaste bieren van de tap": 11,
+      "Wisseltap bieren": 18,
       "Op=Op kaart": 81,
       "Bierbijbel": 295
     }
@@ -27,6 +27,20 @@
       "abv": 6,
       "ibu": 13,
       "rating": 3.45,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
+      "name": "Mestreechs Bloond / Maastrichts Blond",
+      "beer_url": "https://untappd.com/b/brouwerij-klinker-mestreechs-bloond-maastrichts-blond/4744344",
+      "image_url": "https://labels.untappd.com/4744344",
+      "style": "Blonde / Golden Ale - Other",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 6,
+      "ibu": 20,
+      "rating": 3.4,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -139,20 +153,6 @@
       "abv": 7.5,
       "ibu": 25,
       "rating": 3.59,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
-      "name": "Tripel Karmeliet",
-      "beer_url": "https://untappd.com/b/brouwerij-bosteels-tripel-karmeliet/6511",
-      "image_url": "https://labels.untappd.com/6511",
-      "style": "Belgian Tripel",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 8.4,
-      "ibu": 16,
-      "rating": 3.97,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
