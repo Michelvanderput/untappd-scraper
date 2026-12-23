@@ -1,17 +1,17 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-23T13:08:59.346Z",
-  "count": 406,
-  "scrape_duration_seconds": 1.72,
+  "fetched_at": "2026-12-23T18:49:38.977Z",
+  "count": 405,
+  "scrape_duration_seconds": 1.6,
   "stats": {
-    "total_fetched": 406,
-    "total_valid": 406,
+    "total_fetched": 405,
+    "total_valid": 405,
     "duplicates_removed": 0,
     "errors": 0,
     "by_category": {
       "Vaste bieren van de tap": 11,
       "Wisseltap bieren": 18,
-      "Op=Op kaart": 82,
+      "Op=Op kaart": 81,
       "Bierbijbel": 295
     }
   },
@@ -82,7 +82,7 @@
       "subcategory": null,
       "abv": 6.5,
       "ibu": 26,
-      "rating": 3.55,
+      "rating": 3.54,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -166,7 +166,7 @@
       "subcategory": null,
       "abv": 10,
       "ibu": null,
-      "rating": 3.86,
+      "rating": 3.85,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -322,7 +322,7 @@
       "subcategory": null,
       "abv": 8.5,
       "ibu": null,
-      "rating": 3.31,
+      "rating": 3.28,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -549,7 +549,7 @@
       "subcategory": null,
       "abv": 10,
       "ibu": 20,
-      "rating": 3.71,
+      "rating": 3.7,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -1115,20 +1115,6 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
     {
-      "name": "Through These Eyes",
-      "beer_url": "https://untappd.com/b/long-live-beerworks-through-these-eyes/2780072",
-      "image_url": "https://labels.untappd.com/2780072",
-      "style": "IPA - Imperial / Double New England / Hazy",
-      "brewery_url": null,
-      "category": "Op=Op kaart",
-      "subcategory": null,
-      "abv": 8.2,
-      "ibu": null,
-      "rating": 4.26,
-      "container": "473ml",
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
-    },
-    {
       "name": "TDH Sun Kissed",
       "beer_url": "https://untappd.com/b/imprint-beer-co-tdh-sun-kissed/5814165",
       "image_url": "https://labels.untappd.com/5814165",
@@ -1362,7 +1348,7 @@
       "subcategory": null,
       "abv": 10.5,
       "ibu": null,
-      "rating": 4.09,
+      "rating": 4.08,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
