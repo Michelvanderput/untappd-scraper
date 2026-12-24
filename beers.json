@@ -1,8 +1,8 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-24T13:17:09.687Z",
+  "fetched_at": "2026-12-24T18:28:41.177Z",
   "count": 405,
-  "scrape_duration_seconds": 2.39,
+  "scrape_duration_seconds": 1.64,
   "stats": {
     "total_fetched": 405,
     "total_valid": 405,
@@ -10,12 +10,26 @@
     "errors": 0,
     "by_category": {
       "Wisseltap bieren": 18,
-      "Vaste bieren van de tap": 11,
       "Op=Op kaart": 81,
+      "Vaste bieren van de tap": 11,
       "Bierbijbel": 295
     }
   },
   "beers": [
+    {
+      "name": "St-Barbara Salvatoris",
+      "beer_url": "https://untappd.com/b/brouwerij-kompel-st-barbara-salvatoris/5555686",
+      "image_url": "https://labels.untappd.com/5555686",
+      "style": "Belgian Strong Golden Ale",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 8.5,
+      "ibu": 20,
+      "rating": 3.58,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
     {
       "name": "Glühkriek",
       "beer_url": "https://untappd.com/b/brouwerij-liefmans-gluhkriek/2353",
@@ -55,20 +69,6 @@
       "abv": 11.2,
       "ibu": null,
       "rating": 3.97,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
-      "name": "Gouverneur Exquise Whisky Infused Blond",
-      "beer_url": "https://untappd.com/b/lindeboom-gouverneur-exquise-whisky-infused-blond/6851885",
-      "image_url": "https://labels.untappd.com/6851885",
-      "style": "Belgian Blonde",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 7.1,
-      "ibu": 28,
-      "rating": 3.64,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -124,7 +124,7 @@
       "subcategory": null,
       "abv": 8,
       "ibu": 51,
-      "rating": 3.62,
+      "rating": 3.63,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -322,7 +322,7 @@
       "subcategory": null,
       "abv": 8.5,
       "ibu": null,
-      "rating": 3.28,
+      "rating": 3.27,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -549,7 +549,7 @@
       "subcategory": null,
       "abv": 10,
       "ibu": 20,
-      "rating": 3.7,
+      "rating": 3.68,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -577,7 +577,7 @@
       "subcategory": null,
       "abv": 8.8,
       "ibu": 24,
-      "rating": 3.77,
+      "rating": 3.75,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
