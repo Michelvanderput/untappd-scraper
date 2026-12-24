@@ -1,8 +1,8 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-23T22:36:27.299Z",
+  "fetched_at": "2026-12-24T13:17:09.687Z",
   "count": 405,
-  "scrape_duration_seconds": 1.63,
+  "scrape_duration_seconds": 2.39,
   "stats": {
     "total_fetched": 405,
     "total_valid": 405,
@@ -54,7 +54,7 @@
       "subcategory": null,
       "abv": 11.2,
       "ibu": null,
-      "rating": 3.96,
+      "rating": 3.97,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -393,7 +393,7 @@
       "subcategory": null,
       "abv": 7,
       "ibu": null,
-      "rating": 3.46,
+      "rating": 3.45,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -928,7 +928,7 @@
       "subcategory": null,
       "abv": 11.3,
       "ibu": null,
-      "rating": 3.73,
+      "rating": 3.74,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -956,7 +956,7 @@
       "subcategory": null,
       "abv": 8.2,
       "ibu": null,
-      "rating": 3.16,
+      "rating": 3.14,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -1012,7 +1012,7 @@
       "subcategory": null,
       "abv": 5,
       "ibu": 29,
-      "rating": 3.27,
+      "rating": 3.28,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -1040,7 +1040,7 @@
       "subcategory": null,
       "abv": 4,
       "ibu": 15,
-      "rating": 3.19,
+      "rating": 3.2,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
