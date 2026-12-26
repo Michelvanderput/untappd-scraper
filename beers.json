@@ -1,8 +1,8 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-26T17:29:45.902Z",
+  "fetched_at": "2026-12-26T21:25:28.181Z",
   "count": 405,
-  "scrape_duration_seconds": 2.7,
+  "scrape_duration_seconds": 1.73,
   "stats": {
     "total_fetched": 405,
     "total_valid": 405,
@@ -16,21 +16,6 @@
     }
   },
   "beers": [
-    {
-      "name": "Saison du Meyboom",
-      "beer_url": "https://untappd.com/b/brasserie-de-la-senne-saison-du-meyboom/803276",
-      "image_url": "https://labels.untappd.com/803276",
-      "style": "Farmhouse Ale - Saison",
-      "brewery": "Brasserie de la Senne",
-      "brewery_url": "https://untappd.com/w/brasserie-de-la-senne/176",
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 5.2,
-      "ibu": null,
-      "rating": 3.46,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
     {
       "name": "Glühkriek",
       "beer_url": "https://untappd.com/b/brouwerij-liefmans-gluhkriek/2353",
@@ -60,6 +45,48 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
     {
+      "name": "Bush de Noël",
+      "beer_url": "https://untappd.com/b/brasserie-dubuisson-bush-de-noel/12695",
+      "image_url": "https://labels.untappd.com/12695",
+      "style": "Winter Ale",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 12,
+      "ibu": 21,
+      "rating": 3.71,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
+      "name": "Gouden Vorst",
+      "beer_url": "https://untappd.com/b/delirium-huyghe-brewery-gouden-vorst/7685254",
+      "image_url": "https://labels.untappd.com/7685254",
+      "style": "Blonde / Golden Ale - Other",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 6.5,
+      "ibu": 26,
+      "rating": 3.54,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
+      "name": "Witte Winter",
+      "beer_url": "https://untappd.com/b/jopen-witte-winter/6073415",
+      "image_url": "https://labels.untappd.com/6073415",
+      "style": "Wheat Beer - Witbier / Blanche",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 7.5,
+      "ibu": 25,
+      "rating": 3.59,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
       "name": "Jingle Hops 2026",
       "beer_url": "https://untappd.com/b/brouwerij-kees-jingle-hops-2026/7672720",
       "image_url": "https://labels.untappd.com/7672720",
@@ -74,16 +101,17 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
     {
-      "name": "Bush de Noël",
-      "beer_url": "https://untappd.com/b/brasserie-dubuisson-bush-de-noel/12695",
-      "image_url": "https://labels.untappd.com/12695",
-      "style": "Winter Ale",
-      "brewery_url": null,
+      "name": "Saison du Meyboom",
+      "beer_url": "https://untappd.com/b/brasserie-de-la-senne-saison-du-meyboom/803276",
+      "image_url": "https://labels.untappd.com/803276",
+      "style": "Farmhouse Ale - Saison",
+      "brewery": "Brasserie de la Senne",
+      "brewery_url": "https://untappd.com/w/brasserie-de-la-senne/176",
       "category": "Wisseltap bieren",
       "subcategory": null,
-      "abv": 12,
-      "ibu": 21,
-      "rating": 3.71,
+      "abv": 5.2,
+      "ibu": null,
+      "rating": 3.46,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -126,34 +154,6 @@
       "abv": 11.2,
       "ibu": null,
       "rating": 3.96,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
-      "name": "Gouden Vorst",
-      "beer_url": "https://untappd.com/b/delirium-huyghe-brewery-gouden-vorst/7685254",
-      "image_url": "https://labels.untappd.com/7685254",
-      "style": "Blonde / Golden Ale - Other",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 6.5,
-      "ibu": 26,
-      "rating": 3.54,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
-      "name": "Witte Winter",
-      "beer_url": "https://untappd.com/b/jopen-witte-winter/6073415",
-      "image_url": "https://labels.untappd.com/6073415",
-      "style": "Wheat Beer - Witbier / Blanche",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 7.5,
-      "ibu": 25,
-      "rating": 3.59,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -214,20 +214,6 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
     {
-      "name": "LeFort",
-      "beer_url": "https://untappd.com/b/omer-vander-ghinste-lefort/504924",
-      "image_url": "https://labels.untappd.com/504924",
-      "style": "Belgian Strong Dark Ale",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 10,
-      "ibu": 18,
-      "rating": 3.62,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
       "name": "Val-Dieu Triple",
       "beer_url": "https://untappd.com/b/brasserie-de-l-abbaye-du-val-dieu-val-dieu-triple/442",
       "image_url": "https://labels.untappd.com/442",
@@ -267,6 +253,20 @@
       "abv": 8.1,
       "ibu": 30,
       "rating": 3.6,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
+      "name": "LeFort",
+      "beer_url": "https://untappd.com/b/omer-vander-ghinste-lefort/504924",
+      "image_url": "https://labels.untappd.com/504924",
+      "style": "Belgian Strong Dark Ale",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 10,
+      "ibu": 18,
+      "rating": 3.62,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
