@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { Minus, Pencil, Undo2, RotateCcw, UserPlus, X, Play, Crown, Skull, Users, Beer } from 'lucide-react';
+import { ChevronRight, Minus, Pencil, Undo2, RotateCcw, UserPlus, X, Play, Crown, Skull, Users, Beer } from 'lucide-react';
 import PageLayout from '../components/PageLayout';
 import BottleCap from '../components/BottleCap';
 import SEO from '../components/SEO';
@@ -10,7 +10,8 @@ import { haptics } from '../utils/haptic';
 import { stagger } from '../lib/stagger';
 import { ConfirmSheet, DealerTag, GameSwitch, NightStandings } from '../components/GameKit';
 import type { NightEntry } from '../components/GameKit';
-import { rememberGame } from '../lib/games';
+import { HAND, INK, INK_RED, rememberGame } from '../lib/games';
+import { useWakeLock } from '../lib/useWakeLock';
 
 /*
  * Toepen scoreboard.
@@ -101,12 +102,6 @@ function nextDealer(players: Player[], from: number): number {
 
 /* ------------------------------------------------------------------ */
 
-/* ------------------------------------------------------------------ */
-
-const INK = '#1f2a4d';
-const INK_RED = '#b22222';
-const HAND = { fontFamily: "'Caveat','Segoe Print','Bradley Hand','Comic Sans MS',cursive" } as const;
-
 /** One group of up to five strokes: four uprights and a diagonal strike-through */
 function TallyGroup({ count, seed, red }: { count: number; seed: number; red: boolean }) {
   const color = red ? INK_RED : INK;
@@ -120,7 +115,7 @@ function TallyGroup({ count, seed, red }: { count: number; seed: number; red: bo
   ];
 
   return (
-    <svg viewBox="0 0 46 48" className="w-[38px] h-10 shrink-0" fill="none" aria-hidden>
+    <svg viewBox="0 0 46 48" className="w-[31px] h-8 shrink-0" fill="none" aria-hidden>
       {strokes.map((st, i) => (
         <path
           key={i}
@@ -140,7 +135,7 @@ function TallyGroup({ count, seed, red }: { count: number; seed: number; red: bo
 function Tally({ score, red }: { score: number; red: boolean }) {
   const groups = Array.from({ length: Math.ceil(score / 5) }, (_, g) => Math.min(5, score - g * 5));
   return (
-    <div className="flex flex-wrap gap-x-2 gap-y-1 min-h-10 items-center" aria-hidden>
+    <span className="flex flex-wrap gap-x-2 gap-y-1 min-h-8 items-center" aria-hidden>
       {groups.length === 0 ? (
         <span className="text-lg opacity-40" style={HAND}>
           nog niks…
@@ -148,7 +143,7 @@ function Tally({ score, red }: { score: number; red: boolean }) {
       ) : (
         groups.map((count, g) => <TallyGroup key={g} count={count} seed={g + 1} red={red} />)
       )}
-    </div>
+    </span>
   );
 }
 
@@ -168,87 +163,78 @@ function PlayerRow({
 
   return (
     <li
-      className={`enter-up py-3 border-b-2 border-dashed last:border-b-0 ${out ? 'shake-once' : ''}`}
+      className={`enter-up flex items-center gap-2 border-b-2 border-dashed last:border-b-0 ${out ? 'shake-once' : ''}`}
       style={{ borderColor: `${INK}33` }}
     >
-      <div className="flex items-end gap-3">
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2 min-w-0 flex-wrap">
+      {/* The whole name + tally area adds a point, so you can hit it without looking */}
+      <button
+        type="button"
+        onClick={onAdd}
+        disabled={out}
+        className="flex-1 min-w-0 text-left rounded-xl py-2 px-1 -mx-1 active:bg-black/5 disabled:pointer-events-none"
+        aria-label={`Punt bijschrijven voor ${player.name}`}
+      >
+        <span className="flex flex-wrap items-center gap-x-2 min-w-0">
+          <span
+            className={`text-3xl leading-[1.25] pr-1 [overflow-wrap:anywhere] ${out ? 'line-through decoration-2 opacity-60' : ''}`}
+            style={{ ...HAND, fontWeight: 700 }}
+          >
+            {player.name}
+          </span>
+          {dealer && !out && <DealerTag />}
+          {p && (
             <span
-              className={`text-3xl leading-[1.35] py-0.5 pr-1 break-words [overflow-wrap:anywhere] ${out ? 'line-through decoration-2 opacity-60' : ''}`}
-              style={{ ...HAND, fontWeight: 700 }}
+              className="enter-pop shrink-0 grid place-items-center w-7 h-7 rounded-full border-2 text-lg leading-none"
+              style={{ ...HAND, fontWeight: 700, color: INK_RED, borderColor: INK_RED }}
+              title="P: nog één punt en je ligt eruit"
             >
-              {player.name}
+              P
             </span>
-            {dealer && !out && <DealerTag />}
-            {p && (
-              <span
-                className="enter-pop shrink-0 grid place-items-center w-7 h-7 rounded-full border-2 text-lg leading-none"
-                style={{ ...HAND, fontWeight: 700, color: INK_RED, borderColor: INK_RED }}
-                aria-label="P: nog één punt"
-                title="P — nog één punt en je ligt eruit"
-              >
-                P
-              </span>
-            )}
-            {out && (
-              <span
-                className="enter-pop shrink-0 inline-flex items-center gap-1 text-xl leading-none"
-                style={{ ...HAND, fontWeight: 700, color: INK_RED }}
-              >
-                <Skull className="w-4 h-4" aria-hidden />
-                eruit!
-              </span>
-            )}
-          </div>
-        </div>
-        <span
-          className="text-4xl leading-none tabular pr-1"
-          style={{ ...HAND, fontWeight: 700, color: p || out ? INK_RED : INK }}
-          aria-label={`${player.score} punten`}
-        >
-          {player.score}
+          )}
+          {out && (
+            <span
+              className="enter-pop shrink-0 inline-flex items-center gap-1 text-xl leading-none"
+              style={{ ...HAND, fontWeight: 700, color: INK_RED }}
+            >
+              <Skull className="w-4 h-4" aria-hidden />
+              eruit!
+            </span>
+          )}
         </span>
-      </div>
-
-      <div className="mt-1 flex items-center gap-2">
-        <button
-          type="button"
-          onClick={onAdd}
-          disabled={out}
-          className="flex-1 min-w-0 text-left rounded-lg px-1 -mx-1 active:bg-black/5 disabled:pointer-events-none"
-          aria-label={`Punt bijschrijven voor ${player.name}`}
-        >
-          <Tally score={player.score} red={out || p} />
-        </button>
-        <button
-          type="button"
-          onClick={onSubtract}
-          disabled={player.score === 0}
-          className="grid place-items-center w-11 h-11 shrink-0 rounded-full border-2 disabled:opacity-25 disabled:pointer-events-none active:scale-95 transition-transform"
-          style={{ borderColor: `${INK}55`, color: INK }}
-          aria-label={`Eén punt eraf bij ${player.name}`}
-        >
-          <Minus className="w-5 h-5" />
-        </button>
-        <button
-          type="button"
-          onClick={onAdd}
-          disabled={out}
-          className="grid place-items-center w-11 h-11 shrink-0 rounded-full transition-transform duration-150 enabled:active:scale-90 enabled:active:-rotate-6 disabled:opacity-25"
-          style={{ background: INK, color: '#f7f1e6' }}
-          aria-label={`Punt bijschrijven voor ${player.name}`}
-        >
-          <Pencil className="w-5 h-5" />
-        </button>
-      </div>
+        <Tally score={player.score} red={out || p} />
+      </button>
+      <span
+        key={player.score}
+        className="enter-pop w-10 shrink-0 text-right text-4xl leading-none tabular pr-1"
+        style={{ ...HAND, fontWeight: 700, color: p || out ? INK_RED : INK }}
+        role="status"
+        aria-label={`${player.name}: ${player.score} punten${p ? ', nog één punt' : ''}`}
+      >
+        {player.score}
+      </span>
+      <button
+        type="button"
+        onClick={onSubtract}
+        disabled={player.score === 0}
+        className="grid place-items-center w-11 h-11 shrink-0 rounded-full border-2 disabled:opacity-25 disabled:pointer-events-none active:scale-95 transition-transform"
+        style={{ borderColor: `${INK}55`, color: INK }}
+        aria-label={`Eén punt eraf bij ${player.name}`}
+      >
+        <Minus className="w-5 h-5" />
+      </button>
+      <button
+        type="button"
+        onClick={onAdd}
+        disabled={out}
+        className="grid place-items-center w-11 h-11 shrink-0 rounded-full transition-transform duration-150 enabled:active:scale-90 enabled:active:-rotate-6 disabled:opacity-25"
+        style={{ background: INK, color: '#f7f1e6' }}
+        aria-label={`Punt bijschrijven voor ${player.name}`}
+      >
+        <Pencil className="w-5 h-5" />
+      </button>
     </li>
   );
 }
-
-/* ------------------------------------------------------------------ */
-
-/* ------------------------------------------------------------------ */
 
 /* ------------------------------------------------------------------ */
 
@@ -436,6 +422,7 @@ function Setup({
 function EndOverlay({
   mode,
   players,
+  table,
   night,
   onRematch,
   onNewPlayers,
@@ -444,6 +431,8 @@ function EndOverlay({
   mode: GameMode;
   /** Winner (winner mode) or everyone who went out (loser mode) */
   players: Player[];
+  /** Everybody who played, for the final standings */
+  table: Player[];
   night: NightEntry[];
   onRematch: () => void;
   onNewPlayers: () => void;
@@ -512,8 +501,20 @@ function EndOverlay({
             </div>
           </div>
 
+          <ol className="mt-8 surface p-4 text-left divide-y divide-line/10" aria-label="Eindstand">
+            {[...table]
+              .sort((a, b) => a.score - b.score)
+              .map((p, rank) => (
+                <li key={p.id} className="flex items-center gap-3 py-2">
+                  <span className="w-5 text-sm tabular text-muted">{rank + 1}</span>
+                  <span className="flex-1 min-w-0 truncate font-medium">{p.name}</span>
+                  <span className={`tabular ${isOut(p) ? 'text-ember' : ''}`}>{p.score}</span>
+                </li>
+              ))}
+          </ol>
+
           {night.length > 0 && (
-            <div className="mt-8 surface p-4">
+            <div className="mt-4 surface p-4">
               <NightStandings night={night} compact />
             </div>
           )}
@@ -537,6 +538,7 @@ export default function ToepenPage() {
   useEffect(() => writeStorage(NIGHT_KEY, night), [night]);
 
   const playing = game.phase === 'playing' && game.players.length >= MIN_PLAYERS;
+  useWakeLock(playing);
   const alive = game.players.filter((p) => !isOut(p));
   const out = game.players.filter(isOut);
 
@@ -656,6 +658,7 @@ export default function ToepenPage() {
         title="Toepen"
         subtitle={game.phase === 'setup' ? 'Houd de stand bij van je potje. Op 14 krijg je een P, op 15 lig je eruit.' : undefined}
         contentWidth="compact"
+        hideHeader={game.phase !== 'setup'}
       >
         <GameSwitch current="/toepen" />
         {game.phase === 'setup' ? (
@@ -690,7 +693,7 @@ export default function ToepenPage() {
 
             {/* Beer coaster with the tally */}
             <section
-              className="relative rounded-[2rem] px-5 pt-6 pb-3 sm:px-8 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.55)] ring-1 ring-black/10"
+              className="relative rounded-[2rem] px-5 pt-4 pb-3 sm:px-8 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.55)] ring-1 ring-black/10"
               style={{
                 color: INK,
                 backgroundColor: '#e9dcbc',
@@ -700,35 +703,30 @@ export default function ToepenPage() {
               aria-label="Bierviltje met stand"
             >
               <div className="absolute inset-2 rounded-[1.6rem] border-2 border-dashed pointer-events-none" style={{ borderColor: `${INK}22` }} aria-hidden />
-              <div className="relative flex items-center justify-between mb-1">
-                <h2 className="text-2xl leading-none" style={{ ...HAND, fontWeight: 700 }}>
-                  De stand
-                </h2>
+              <div className="relative flex items-center justify-between gap-3 mb-1">
+                <h2 className="sr-only">De stand</h2>
+                <button
+                  type="button"
+                  onClick={passDeal}
+                  className="min-w-0 inline-flex items-center gap-1 h-11 -ml-1 pl-1 pr-2 rounded-full text-2xl leading-none active:bg-black/5"
+                  style={{ ...HAND, fontWeight: 700 }}
+                  aria-label={`${game.players[dealerIdx]?.name} deelt. Tik om de deal door te geven`}
+                >
+                  <span className="truncate leading-[1.3]">{game.players[dealerIdx]?.name}</span>
+                  <span className="shrink-0">deelt</span>
+                  <ChevronRight className="w-5 h-5 shrink-0 opacity-60" aria-hidden />
+                </button>
                 <button
                   type="button"
                   onClick={undo}
                   disabled={game.history.length === 0}
-                  className="inline-flex items-center gap-1.5 px-3 h-9 rounded-full border-2 text-lg leading-none disabled:opacity-25 active:scale-95 transition-transform"
+                  className="shrink-0 inline-flex items-center gap-1.5 px-3 h-11 rounded-full border-2 text-lg leading-none disabled:opacity-25 active:scale-95 transition-transform"
                   style={{ ...HAND, fontWeight: 700, borderColor: `${INK}55` }}
                 >
                   <Undo2 className="w-4 h-4" />
                   Ongedaan
                 </button>
               </div>
-              {alive.length > 1 && (
-                <button
-                  type="button"
-                  onClick={passDeal}
-                  className="relative w-full mb-1 inline-flex items-center justify-center gap-2 h-10 rounded-full border-2 border-dashed text-xl leading-none active:scale-[0.98] transition-transform"
-                  style={{ ...HAND, fontWeight: 700, borderColor: `${INK}55` }}
-                  aria-label={`${game.players[dealerIdx]?.name} deelt. Tik om de deal door te geven`}
-                >
-                  {game.players[dealerIdx]?.name} deelt
-                  <span className="text-base opacity-60" style={{ fontWeight: 400 }}>
-                    · volgende ›
-                  </span>
-                </button>
-              )}
               <ul className="relative" aria-label="Scorebord">
                 {game.players.map((player, i) => (
                   <PlayerRow
@@ -778,6 +776,7 @@ export default function ToepenPage() {
             <EndOverlay
               mode={game.mode}
               players={ended}
+              table={game.players}
               night={withResult(night)}
               onRematch={rematch}
               onNewPlayers={newPlayers}

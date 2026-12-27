@@ -11,6 +11,8 @@ interface PageLayoutProps {
   aside?: ReactNode;
   /** Float the aside in the top-right corner instead of stacking it (used for the 3D hero piece) */
   floatAside?: boolean;
+  /** Visually hide the header, e.g. while a game is being played and every pixel counts */
+  hideHeader?: boolean;
   children: ReactNode;
   /** Max width of content: 'default' (max-w-6xl) | 'narrow' (max-w-3xl) | 'compact' (max-w-xl) */
   contentWidth?: 'default' | 'narrow' | 'compact';
@@ -25,7 +27,7 @@ const widthClass = {
 /**
  * Editorial page header: eyebrow, oversized italic serif title (SplitText word reveal), subtitle.
  */
-export default function PageLayout({ title, subtitle, eyebrow, aside, floatAside = false, children, contentWidth = 'default' }: PageLayoutProps) {
+export default function PageLayout({ title, subtitle, eyebrow, aside, floatAside = false, hideHeader = false, children, contentWidth = 'default' }: PageLayoutProps) {
   const root = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
 
@@ -61,8 +63,8 @@ export default function PageLayout({ title, subtitle, eyebrow, aside, floatAside
   );
 
   return (
-    <div ref={root} className={`mx-auto w-full px-4 sm:px-6 pt-6 md:pt-12 pb-10 ${widthClass[contentWidth]}`}>
-      <header className="relative mb-8 md:mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+    <div ref={root} className={`mx-auto w-full px-4 sm:px-6 pb-10 ${hideHeader ? 'pt-3 md:pt-8' : 'pt-6 md:pt-12'} ${widthClass[contentWidth]}`}>
+      <header className={hideHeader ? 'sr-only' : 'relative mb-8 md:mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4'}>
         <div className="relative z-10 min-w-0">
           {eyebrow && (
             <p data-reveal="eyebrow" className="eyebrow mb-3 flex items-center gap-2">

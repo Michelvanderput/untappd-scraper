@@ -12,6 +12,7 @@ import type { NightEntry } from '../components/GameKit';
 import { haptics } from '../utils/haptic';
 import { stagger } from '../lib/stagger';
 import { HAND, INK, INK_RED, plural, rememberGame } from '../lib/games';
+import { useWakeLock } from '../lib/useWakeLock';
 
 /*
  * Hartenjagen (Heart Hunter) scoreboard, 32 cards.
@@ -65,6 +66,8 @@ interface GameState {
   rounds: Round[];
   limit: number;
   mode: Mode;
+  /** The rounds as they were before the last correction, so it can be undone */
+  beforeEdit?: Round[];
 }
 
 const EMPTY: GameState = { phase: 'setup', players: [], rounds: [], limit: 50, mode: 'first' };
@@ -95,6 +98,7 @@ function loadGame(): GameState {
     rounds: Array.isArray(saved.rounds) ? saved.rounds : [],
     limit: typeof saved.limit === 'number' ? saved.limit : 50,
     mode: saved.mode === 'last' ? 'last' : 'first',
+    beforeEdit: Array.isArray(saved.beforeEdit) ? saved.beforeEdit : undefined,
   };
 }
 
@@ -109,8 +113,17 @@ function deduct(score: number, points: number): { next: number; bounced: boolean
   return raw < 0 ? { next: -raw, bounced: true } : { next: raw, bounced: false };
 }
 
+/** Points of a round; "all points" depends on the phase, which can shift when an earlier round is corrected */
+function pointsOf(round: Round, count: number, phase: 1 | 2): number[] {
+  return Array.from({ length: count }, (_, i) => {
+    if (round.moon === null) return round.points[i] ?? 0;
+    return (round.moon === i) === (phase === 2) ? ALL : 0;
+  });
+}
+
 interface RoundOutcome {
   phase: 1 | 2;
+  points: number[];
   after: number[];
   bounced: boolean[];
 }
@@ -137,9 +150,10 @@ function simulate(count: number, rounds: Round[], limit: number): Sim {
   const outcomes: RoundOutcome[] = [];
 
   rounds.forEach((round, r) => {
+    const points = pointsOf(round, count, phase);
     if (phase === 1) {
-      scores = scores.map((s, i) => s + (round.points[i] ?? 0));
-      outcomes.push({ phase: 1, after: [...scores], bounced: Array<boolean>(count).fill(false) });
+      scores = scores.map((s, i) => s + points[i]);
+      outcomes.push({ phase: 1, points, after: [...scores], bounced: Array<boolean>(count).fill(false) });
       if (Math.max(...scores) >= limit) {
         phase = 2;
         flipAfter = r;
@@ -153,12 +167,12 @@ function simulate(count: number, rounds: Round[], limit: number): Sim {
     const bounced = Array<boolean>(count).fill(false);
     scores = scores.map((s, i) => {
       if (done[i] !== null) return 0;
-      const result = deduct(s, round.points[i] ?? 0);
+      const result = deduct(s, points[i]);
       bounced[i] = result.bounced;
       if (result.next === 0) done[i] = r + 1;
       return result.next;
     });
-    outcomes.push({ phase: 2, after: [...scores], bounced });
+    outcomes.push({ phase: 2, points, after: [...scores], bounced });
   });
 
   return { scores, phase, start, done, flipAfter, outcomes };
@@ -423,6 +437,7 @@ function RoundSheet({
   players,
   sim,
   round,
+  initial,
   onClose,
   onSave,
 }: {
@@ -430,23 +445,38 @@ function RoundSheet({
   players: Player[];
   sim: Sim;
   round: number;
+  /** Set when correcting a round that was already written down */
+  initial?: Round;
   onClose: () => void;
   onSave: (round: Round) => void;
 }) {
   return (
-    <Sheet open={open} onClose={onClose} title={`Ronde ${round}`}>
+    <Sheet open={open} onClose={onClose} title={initial ? `Ronde ${round} aanpassen` : `Ronde ${round}`}>
       {/* The form is mounted only while open, so every round starts with a clean slate */}
-      <RoundForm players={players} sim={sim} onSave={onSave} />
+      <RoundForm key={round} players={players} sim={sim} initial={initial} onSave={onSave} />
     </Sheet>
   );
 }
 
-function RoundForm({ players, sim, onSave }: { players: Player[]; sim: Sim; onSave: (round: Round) => void }) {
+function RoundForm({
+  players,
+  sim,
+  initial,
+  onSave,
+}: {
+  players: Player[];
+  /** The standings just before this round */
+  sim: Sim;
+  initial?: Round;
+  onSave: (round: Round) => void;
+}) {
   const phase2 = sim.phase === 2;
-  const [tab, setTab] = useState<'normal' | 'moon'>('normal');
-  const [hearts, setHearts] = useState<number[]>(() => players.map(() => 0));
-  const [queen, setQueen] = useState<number | null>(null);
-  const [moon, setMoon] = useState<number | null>(null);
+  const [tab, setTab] = useState<'normal' | 'moon'>(initial && initial.moon !== null ? 'moon' : 'normal');
+  const [hearts, setHearts] = useState<number[]>(() =>
+    players.map((_, i) => (initial && initial.moon === null ? initial.points[i] - (initial.queen === i ? QUEEN : 0) : 0))
+  );
+  const [queen, setQueen] = useState<number | null>(initial?.queen ?? null);
+  const [moon, setMoon] = useState<number | null>(initial?.moon ?? null);
 
   const given = hearts.reduce((a, b) => a + b, 0);
   const left = HEARTS - given;
@@ -454,6 +484,11 @@ function RoundForm({ players, sim, onSave }: { players: Player[]; sim: Sim; onSa
   const setHeart = (i: number, delta: number) => {
     haptics.tap();
     setHearts((prev) => prev.map((h, idx) => (idx === i ? Math.max(0, Math.min(h + delta, h + (delta > 0 ? left : 0))) : h)));
+  };
+
+  const giveRest = (i: number) => {
+    haptics.select();
+    setHearts((prev) => prev.map((h, idx) => (idx === i ? h + left : h)));
   };
 
   const pointsFor = (i: number) => hearts[i] + (queen === i ? QUEEN : 0);
@@ -489,23 +524,19 @@ function RoundForm({ players, sim, onSave }: { players: Player[]; sim: Sim; onSa
     if (tab === 'normal') {
       onSave({ points: players.map((_, i) => pointsFor(i)), queen, moon: null });
     } else if (moon !== null) {
-      // Phase 1: everybody else gets all points. Phase 2: the shooter deducts them.
-      onSave({
-        points: players.map((_, i) => (phase2 ? (i === moon ? ALL : 0) : i === moon ? 0 : ALL)),
-        queen: null,
-        moon,
-      });
+      const round: Round = { points: [], queen: null, moon };
+      onSave({ ...round, points: pointsOf(round, players.length, sim.phase) });
     }
   };
 
   return (
-    <div className="space-y-5 pb-2">
-      <p
-        className={`flex items-center gap-2 rounded-2xl px-4 py-3 text-sm ${phase2 ? 'bg-gold/10 border border-gold/30 text-fg' : 'bg-line/5 border border-line/10 text-muted'}`}
-      >
-        {phase2 ? <Target className="w-4 h-4 shrink-0 text-gold" aria-hidden /> : <Heart className="w-4 h-4 shrink-0 text-ember" aria-hidden />}
-        {phase2 ? 'Fase 2: wat je binnenhaalt gaat van je score af.' : 'Fase 1: punten tellen op, liefst zo min mogelijk.'}
-      </p>
+    <div className="space-y-4">
+      {phase2 && (
+        <p className="flex items-center gap-2 text-sm text-muted">
+          <Target className="w-4 h-4 shrink-0 text-gold" aria-hidden />
+          Fase 2: wat je binnenhaalt gaat van je score af.
+        </p>
+      )}
 
       <div className="grid grid-cols-2 gap-1 p-1 rounded-full bg-line/5 border border-line/10" role="tablist" aria-label="Soort ronde">
         {(
@@ -540,10 +571,20 @@ function RoundForm({ players, sim, onSave }: { players: Player[]; sim: Sim; onSa
               const lands = phase2 && text === 'op 0!';
               return (
                 <li key={player.id} className="flex items-center gap-3 rounded-2xl border border-line/10 bg-surface-2/50 pl-4 pr-2 py-2">
-                  <div className="min-w-0 flex-1">
-                    <p className="font-medium truncate">{player.name}</p>
-                    <p className={`text-xs tabular ${lands ? 'text-hop font-medium' : 'text-muted'}`}>{text}</p>
-                  </div>
+                  {/* Tapping the name hands over every heart that is left */}
+                  <button
+                    type="button"
+                    onClick={() => giveRest(i)}
+                    disabled={left === 0}
+                    className="min-w-0 flex-1 min-h-11 text-left active:opacity-60"
+                    aria-label={`Resterende harten naar ${player.name}`}
+                  >
+                    <span className="block font-medium truncate">{player.name}</span>
+                    <span className="block text-xs tabular truncate">
+                      <span className={lands ? 'text-hop font-medium' : 'text-muted'}>{text}</span>
+                      {left > 0 && <span className="text-gold"> · {left === HEARTS ? 'alle 8' : `rest (${left})`}</span>}
+                    </span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => setHeart(i, -1)}
@@ -572,9 +613,7 @@ function RoundForm({ players, sim, onSave }: { players: Player[]; sim: Sim; onSa
           </ul>
 
           <div>
-            <p className="stat-label mb-2">
-              Schoppenvrouw · {QUEEN} punten
-            </p>
+            <p className="stat-label mb-2">Schoppenvrouw · {QUEEN} punten</p>
             <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Wie kreeg de schoppenvrouw?">
               {players.map((player, i) => (
                 <button
@@ -622,14 +661,14 @@ function RoundForm({ players, sim, onSave }: { players: Player[]; sim: Sim; onSa
         </div>
       )}
 
-      <div className="sticky bottom-0 -mx-5 px-5 pt-3 pb-1 bg-surface border-t border-line/10">
+      <div className="sticky -bottom-5 -mx-5 -mb-5 px-5 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] bg-surface border-t border-line/10">
         <p className={`text-sm mb-2 text-center ${ready ? 'text-hop' : 'text-muted'}`} aria-live="polite">
           {ready && <Check className="inline w-4 h-4 mr-1 -mt-0.5" aria-hidden />}
           {hint}
         </p>
         <button type="button" className="btn-primary w-full h-12" disabled={!ready} onClick={save}>
           <PenLine className="w-5 h-5" aria-hidden />
-          Ronde opschrijven
+          {initial ? 'Ronde aanpassen' : 'Ronde opschrijven'}
         </button>
       </div>
     </div>
@@ -713,7 +752,7 @@ function EndOverlay({
             <div className="grid grid-cols-2 gap-3">
               <button type="button" className="btn-ghost px-3 text-sm" onClick={onUndo}>
                 <Undo2 className="w-4 h-4" />
-                Ronde terug
+                Ongedaan
               </button>
               <button type="button" className="btn-ghost px-3 text-sm" onClick={onNewPlayers}>
                 <Users className="w-4 h-4" />
@@ -758,6 +797,8 @@ export default function HartenjagenPage() {
   const [setupLimit, setSetupLimit] = useState(() => loadGame().limit);
   const [setupMode, setSetupMode] = useState<Mode>(() => loadGame().mode);
   const [sheetOpen, setSheetOpen] = useState(false);
+  /** Index of the round being corrected; null for a new round */
+  const [editing, setEditing] = useState<number | null>(null);
   const [confirm, setConfirm] = useState<null | 'reset' | 'clear-night'>(null);
 
   useEffect(() => rememberGame('/hartenjagen'), []);
@@ -765,6 +806,7 @@ export default function HartenjagenPage() {
   useEffect(() => writeStorage(NIGHT_KEY, night), [night]);
 
   const playing = game.phase === 'playing' && game.players.length >= MIN_PLAYERS;
+  useWakeLock(playing);
   const sim = simulate(game.players.length, game.rounds, game.limit);
   const ending = playing ? endingOf(sim, game.mode) : null;
   const phase2 = sim.phase === 2;
@@ -798,21 +840,29 @@ export default function HartenjagenPage() {
     });
   };
 
+  const openSheet = (index: number | null) => {
+    haptics.select();
+    setEditing(index);
+    setSheetOpen(true);
+  };
+
   const saveRound = (round: Round) => {
-    const after = simulate(game.players.length, [...game.rounds, round], game.limit);
+    const rounds = editing === null ? [...game.rounds, round] : game.rounds.map((r, i) => (i === editing ? round : r));
+    const after = simulate(game.players.length, rounds, game.limit);
     const result = endingOf(after, game.mode);
     const flipped = after.phase === 2 && sim.phase === 1;
     const landed = after.done.some((d, i) => d !== null && sim.done[i] === null);
     if (result) haptics.error();
     else if (flipped || landed) haptics.warning();
     else haptics.success();
-    setGame((g) => ({ ...g, rounds: [...g.rounds, round] }));
+    setGame((g) => ({ ...g, rounds, beforeEdit: editing === null ? undefined : g.rounds }));
     setSheetOpen(false);
   };
 
+  /** Takes back the last correction, or else the last round */
   const undoRound = () => {
     haptics.tap();
-    setGame((g) => ({ ...g, rounds: g.rounds.slice(0, -1) }));
+    setGame((g) => ({ ...g, rounds: g.beforeEdit ?? g.rounds.slice(0, -1), beforeEdit: undefined }));
   };
 
   const recordResult = () => setNight((n) => withResult(n));
@@ -844,6 +894,7 @@ export default function HartenjagenPage() {
         title="Hartenjagen"
         subtitle={!playing ? 'Eerst punten verzamelen, dan precies terug naar 0. Schrijf per ronde de harten en de schoppenvrouw op.' : undefined}
         contentWidth="compact"
+        hideHeader={playing}
       >
         <GameSwitch current="/hartenjagen" />
         {!playing ? (
@@ -908,7 +959,7 @@ export default function HartenjagenPage() {
                   style={{ ...HAND, fontWeight: 700, borderColor: `${INK}55` }}
                 >
                   <Undo2 className="w-4 h-4" />
-                  Ronde terug
+                  {game.beforeEdit ? 'Ongedaan' : 'Ronde terug'}
                 </button>
               </div>
 
@@ -981,11 +1032,14 @@ export default function HartenjagenPage() {
                       {game.rounds.flatMap((round, r) => {
                         const outcome = sim.outcomes[r];
                         const rows = [
-                          <tr key={r}>
+                          <tr key={r} onClick={() => openSheet(r)} className="cursor-pointer active:bg-black/5">
                             <th scope="row" className="text-left text-lg font-bold" style={{ color: `${INK}99` }}>
-                              {r + 1}
+                              {/* The click bubbles up to the row; the button is there for keyboard and screen reader */}
+                              <button type="button" className="h-11 w-full text-left" aria-label={`Ronde ${r + 1} aanpassen`}>
+                                {r + 1}
+                              </button>
                             </th>
-                            {round.points.map((pts, i) => {
+                            {outcome.points.map((pts, i) => {
                               const queen = round.queen === i;
                               const moon = round.moon === i;
                               const landed = outcome.phase === 2 && sim.done[i] === r + 1;
@@ -1018,6 +1072,9 @@ export default function HartenjagenPage() {
                       })}
                     </tbody>
                   </table>
+                  <p className="mt-1 text-center text-lg leading-tight" style={{ ...HAND, color: `${INK}b3` }}>
+                    Foutje? Tik op een ronde om hem aan te passen.
+                  </p>
                 </div>
               )}
             </section>
@@ -1026,10 +1083,7 @@ export default function HartenjagenPage() {
               <button
                 type="button"
                 className="btn-primary w-full h-14 text-lg"
-                onClick={() => {
-                  haptics.select();
-                  setSheetOpen(true);
-                }}
+                onClick={() => openSheet(null)}
               >
                 <PenLine className="w-5 h-5" />
                 Ronde noteren
@@ -1050,8 +1104,9 @@ export default function HartenjagenPage() {
         <RoundSheet
           open={sheetOpen && !ending}
           players={game.players}
-          sim={sim}
-          round={game.rounds.length + 1}
+          sim={editing === null ? sim : simulate(game.players.length, game.rounds.slice(0, editing), game.limit)}
+          round={(editing ?? game.rounds.length) + 1}
+          initial={editing === null ? undefined : game.rounds[editing]}
           onClose={() => setSheetOpen(false)}
           onSave={saveRound}
         />
