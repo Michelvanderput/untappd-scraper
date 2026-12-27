@@ -1,17 +1,14 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { Spade, Heart, Skull, Trophy } from 'lucide-react';
+import { Spade, Heart, Skull, Trophy, UserPlus, Users, X } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { usePresence } from '../lib/usePresence';
 import { haptics } from '../utils/haptic';
 import { HAND, INK, plural } from '../lib/games';
+import type { NightEntry } from '../lib/games';
 
 /* Shared building blocks of the card-game scoreboards (Toepen, Hartenjagen) */
-
-export interface NightEntry {
-  name: string;
-  wins: number;
-  losses: number;
-}
 
 export function ConfirmSheet({
   open,
@@ -153,5 +150,154 @@ export function GameSwitch({ current }: { current: (typeof GAMES)[number]['path'
         );
       })}
     </nav>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+
+/** The two ways to play a game, as a pair of cards */
+export function ModePicker<T extends string>({
+  modes,
+  value,
+  onChange,
+}: {
+  modes: { id: T; label: string; hint: string; icon: LucideIcon }[];
+  value: T;
+  onChange: (mode: T) => void;
+}) {
+  return (
+    <div>
+      <p className="stat-label mb-3 px-1">Hoe spelen jullie?</p>
+      <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Spelvorm">
+        {modes.map(({ id, label, hint, icon: Icon }) => {
+          const active = value === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              role="radio"
+              aria-checked={active}
+              onClick={() => {
+                haptics.tap();
+                onChange(id);
+              }}
+              className={`relative text-left rounded-2xl border p-4 transition-[border-color,background-color,transform] duration-200 active:scale-[0.98] ${
+                active ? 'border-gold bg-gold/10 shadow-[0_8px_24px_-12px_rgb(var(--gold)/0.6)]' : 'border-line/10 bg-surface hover:border-line/25'
+              }`}
+            >
+              <span
+                className={`grid place-items-center w-9 h-9 rounded-full mb-3 ${active ? 'bg-gold text-on-gold' : 'bg-line/10 text-muted'}`}
+              >
+                <Icon className="w-5 h-5" aria-hidden />
+              </span>
+              <span className="block font-semibold leading-tight">{label}</span>
+              <span className="block mt-1 text-xs text-muted leading-snug">{hint}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/** Add, remove and reorder the people at the table */
+export function PlayerPicker({
+  names,
+  max,
+  hint,
+  onChange,
+}: {
+  names: string[];
+  max: number;
+  hint: string;
+  onChange: (names: string[]) => void;
+}) {
+  const [draft, setDraft] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const trimmed = draft.trim();
+  const duplicate = names.some((n) => n.toLowerCase() === trimmed.toLowerCase());
+  const full = names.length >= max;
+
+  const add = (e: FormEvent) => {
+    e.preventDefault();
+    if (!trimmed || duplicate || full) return;
+    onChange([...names, trimmed]);
+    setDraft('');
+    haptics.tap();
+    inputRef.current?.focus();
+  };
+
+  const remove = (name: string) => onChange(names.filter((n) => n !== name));
+
+  /** One seat up; the first one wraps around to the end */
+  const move = (index: number) => {
+    haptics.tap();
+    const next = [...names];
+    const target = index === 0 ? next.length - 1 : index - 1;
+    [next[index], next[target]] = [next[target], next[index]];
+    onChange(next);
+  };
+
+  return (
+    <>
+      <form onSubmit={add} className="surface p-4 sm:p-5">
+        <label htmlFor="player-name" className="stat-label block mb-3">
+          Wie doen er mee?
+        </label>
+        <div className="flex gap-2">
+          <input
+            ref={inputRef}
+            id="player-name"
+            className="field text-lg"
+            placeholder="Naam van speler"
+            value={draft}
+            maxLength={20}
+            autoComplete="off"
+            autoCapitalize="words"
+            enterKeyHint="done"
+            onChange={(e) => setDraft(e.target.value)}
+            disabled={full}
+            aria-describedby="player-hint"
+          />
+          <button type="submit" className="btn-primary px-4 shrink-0" disabled={!trimmed || duplicate || full} aria-label="Speler toevoegen">
+            <UserPlus className="w-5 h-5" />
+          </button>
+        </div>
+        <p id="player-hint" className={`mt-2 text-sm ${duplicate && trimmed ? 'text-ember' : 'text-muted'}`}>
+          {duplicate && trimmed
+            ? 'Die naam staat er al tussen.'
+            : full
+              ? `Maximaal ${max} spelers.`
+              : hint}
+        </p>
+      </form>
+
+      {names.length > 0 ? (
+        <ul className="space-y-2" aria-label="Spelers">
+          {names.map((name, i) => (
+            <li key={name} className="enter-left surface flex items-center gap-3 pl-2 pr-2 py-2 rounded-2xl">
+              <button
+                type="button"
+                onClick={() => move(i)}
+                className="flex-1 min-w-0 flex items-center gap-3 min-h-[44px] text-left rounded-xl px-2 hover:bg-line/5"
+                aria-label={`${name}, plek ${i + 1}. Tik om een plek op te schuiven`}
+              >
+                <span className="grid place-items-center w-8 h-8 shrink-0 rounded-full bg-line/10 text-sm tabular text-muted">{i + 1}</span>
+                <span className="font-medium text-lg truncate">{name}</span>
+              </button>
+              <button type="button" onClick={() => remove(name)} className="icon-btn text-muted" aria-label={`Verwijder ${name}`}>
+                <X className="w-5 h-5" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="text-center py-8 text-muted">
+          <Users className="w-8 h-8 mx-auto mb-3 opacity-60" aria-hidden />
+          Nog geen spelers.
+        </div>
+      )}
+    </>
   );
 }

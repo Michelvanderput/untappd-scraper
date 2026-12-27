@@ -1,17 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
-import type { FormEvent } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Heart, Minus, Plus, Undo2, RotateCcw, UserPlus, X, Play, Crown, Skull, Users, Moon, Check, PenLine, Target } from 'lucide-react';
+import { Heart, Minus, Plus, Undo2, RotateCcw, Play, Crown, Skull, Users, Moon, Check, PenLine, Target } from 'lucide-react';
 import PageLayout from '../components/PageLayout';
 import BottleCap from '../components/BottleCap';
 import SEO from '../components/SEO';
 import Bubbles from '../components/Bubbles';
 import Sheet from '../components/Sheet';
-import { ConfirmSheet, DealerTag, GameSwitch, NightStandings } from '../components/GameKit';
-import type { NightEntry } from '../components/GameKit';
+import { ConfirmSheet, DealerTag, GameSwitch, ModePicker, NightStandings, PlayerPicker } from '../components/GameKit';
 import { haptics } from '../utils/haptic';
 import { stagger } from '../lib/stagger';
-import { HAND, INK, INK_RED, plural, rememberGame } from '../lib/games';
+import { HAND, INK, INK_RED, addResult, joinNames, newId, plural, readStorage, rememberGame, writeStorage } from '../lib/games';
+import type { NightEntry } from '../lib/games';
 import { useWakeLock } from '../lib/useWakeLock';
 
 /*
@@ -72,23 +71,6 @@ interface GameState {
 
 const EMPTY: GameState = { phase: 'setup', players: [], rounds: [], limit: 50, mode: 'first' };
 
-function readStorage<T>(key: string, fallback: T): T {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? (JSON.parse(raw) as T) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function writeStorage(key: string, value: unknown) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // storage unavailable: the game still works for this session
-  }
-}
-
 function loadGame(): GameState {
   const saved = readStorage<Partial<GameState>>(STORAGE_KEY, EMPTY);
   const players = Array.isArray(saved.players) ? saved.players : [];
@@ -101,8 +83,6 @@ function loadGame(): GameState {
     beforeEdit: Array.isArray(saved.beforeEdit) ? saved.beforeEdit : undefined,
   };
 }
-
-const newId = () => Math.random().toString(36).slice(2, 10);
 
 /* ------------------------------------------------------------------ */
 /* Game rules                                                          */
@@ -224,66 +204,11 @@ function Setup({
     const own = readStorage<string[]>(NAMES_KEY, []);
     return (own.length ? own : readStorage<string[]>(TOEPEN_NAMES_KEY, [])).slice(0, MAX_PLAYERS);
   });
-  const [draft, setDraft] = useState('');
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  const trimmed = draft.trim();
-  const duplicate = names.some((n) => n.toLowerCase() === trimmed.toLowerCase());
-  const full = names.length >= MAX_PLAYERS;
   const missing = MIN_PLAYERS - names.length;
-
-  const add = (e: FormEvent) => {
-    e.preventDefault();
-    if (!trimmed || duplicate || full) return;
-    setNames((prev) => [...prev, trimmed]);
-    setDraft('');
-    haptics.tap();
-    inputRef.current?.focus();
-  };
-
-  const remove = (name: string) => setNames((prev) => prev.filter((n) => n !== name));
-
-  const move = (index: number) => {
-    haptics.tap();
-    setNames((prev) => {
-      const next = [...prev];
-      const target = index === 0 ? next.length - 1 : index - 1;
-      [next[index], next[target]] = [next[target], next[index]];
-      return next;
-    });
-  };
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="stat-label mb-3 px-1">Hoe spelen jullie?</p>
-        <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Spelvorm">
-          {MODES.map(({ id, label, hint, icon: Icon }) => {
-            const active = mode === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                role="radio"
-                aria-checked={active}
-                onClick={() => {
-                  haptics.tap();
-                  onMode(id);
-                }}
-                className={`text-left rounded-2xl border p-4 transition-[border-color,background-color,transform] duration-200 active:scale-[0.98] ${
-                  active ? 'border-gold bg-gold/10 shadow-[0_8px_24px_-12px_rgb(var(--gold)/0.6)]' : 'border-line/10 bg-surface hover:border-line/25'
-                }`}
-              >
-                <span className={`grid place-items-center w-9 h-9 rounded-full mb-3 ${active ? 'bg-gold text-on-gold' : 'bg-line/10 text-muted'}`}>
-                  <Icon className="w-5 h-5" aria-hidden />
-                </span>
-                <span className="block font-semibold leading-tight">{label}</span>
-                <span className="block mt-1 text-xs text-muted leading-snug">{hint}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <ModePicker modes={MODES} value={mode} onChange={onMode} />
 
       <div>
         <p className="stat-label mb-3 px-1">Fase 1 duurt tot…</p>
@@ -312,63 +237,12 @@ function Setup({
         <p className="mt-2 px-1 text-sm text-muted">Zodra iemand dit aantal punten haalt, gaat iedereen terug naar 0.</p>
       </div>
 
-      <form onSubmit={add} className="surface p-4 sm:p-5">
-        <label htmlFor="harten-name" className="stat-label block mb-3">
-          Wie doen er mee?
-        </label>
-        <div className="flex gap-2">
-          <input
-            ref={inputRef}
-            id="harten-name"
-            className="field text-lg"
-            placeholder="Naam van speler"
-            value={draft}
-            maxLength={20}
-            autoComplete="off"
-            autoCapitalize="words"
-            enterKeyHint="done"
-            onChange={(e) => setDraft(e.target.value)}
-            disabled={full}
-            aria-describedby="harten-hint"
-          />
-          <button type="submit" className="btn-primary px-4 shrink-0" disabled={!trimmed || duplicate || full} aria-label="Speler toevoegen">
-            <UserPlus className="w-5 h-5" />
-          </button>
-        </div>
-        <p id="harten-hint" className={`mt-2 text-sm ${duplicate && trimmed ? 'text-ember' : 'text-muted'}`}>
-          {duplicate && trimmed
-            ? 'Die naam staat er al tussen.'
-            : full
-              ? `Maximaal ${MAX_PLAYERS} spelers.`
-              : `${MIN_PLAYERS} tot ${MAX_PLAYERS} spelers. Tik op een naam om een plek op te schuiven.`}
-        </p>
-      </form>
-
-      {names.length > 0 ? (
-        <ul className="space-y-2" aria-label="Spelers">
-          {names.map((name, i) => (
-            <li key={name} className="enter-left surface flex items-center gap-3 pl-2 pr-2 py-2 rounded-2xl">
-              <button
-                type="button"
-                onClick={() => move(i)}
-                className="flex-1 min-w-0 flex items-center gap-3 min-h-[44px] text-left rounded-xl px-2 hover:bg-line/5"
-                aria-label={`${name}, plek ${i + 1}. Tik om een plek op te schuiven`}
-              >
-                <span className="grid place-items-center w-8 h-8 shrink-0 rounded-full bg-line/10 text-sm tabular text-muted">{i + 1}</span>
-                <span className="font-medium text-lg truncate">{name}</span>
-              </button>
-              <button type="button" onClick={() => remove(name)} className="icon-btn text-muted" aria-label={`Verwijder ${name}`}>
-                <X className="w-5 h-5" />
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="text-center py-8 text-muted">
-          <Users className="w-8 h-8 mx-auto mb-3 opacity-60" aria-hidden />
-          Nog geen spelers.
-        </div>
-      )}
+      <PlayerPicker
+        names={names}
+        max={MAX_PLAYERS}
+        hint={`${MIN_PLAYERS} tot ${MAX_PLAYERS} spelers, in zitvolgorde. Nummer 1 deelt als eerste. Tik op een naam om een plek op te schuiven.`}
+        onChange={setNames}
+      />
 
       <NightStandings night={night} onClear={onClearNight} />
 
@@ -564,13 +438,16 @@ function RoundForm({
 
       {tab === 'normal' ? (
         <>
-          <ul className="space-y-2" aria-label="Harten per speler">
+          <p className="text-xs text-muted">
+            <strong className="font-semibold text-fg">V</strong> is de schoppenvrouw ({QUEEN} punten). Tik op een naam voor alle harten die over zijn.
+          </p>
+          <ul className="space-y-1.5" aria-label="Punten per speler">
             {players.map((player, i) => {
               const points = pointsFor(i);
               const text = preview(i, points);
               const lands = phase2 && text === 'op 0!';
               return (
-                <li key={player.id} className="flex items-center gap-3 rounded-2xl border border-line/10 bg-surface-2/50 pl-4 pr-2 py-2">
+                <li key={player.id} className="flex items-center gap-1.5 rounded-2xl border border-line/10 bg-surface-2/50 pl-4 pr-2 py-1.5">
                   {/* Tapping the name hands over every heart that is left */}
                   <button
                     type="button"
@@ -587,6 +464,20 @@ function RoundForm({
                   </button>
                   <button
                     type="button"
+                    aria-pressed={queen === i}
+                    onClick={() => {
+                      haptics.select();
+                      setQueen(queen === i ? null : i);
+                    }}
+                    className={`grid place-items-center w-11 h-11 mr-1 shrink-0 rounded-xl border font-display italic font-extrabold text-xl transition-colors active:scale-90 ${
+                      queen === i ? 'bg-fg text-bg border-fg' : 'border-line/15 text-muted'
+                    }`}
+                    aria-label={`Schoppenvrouw voor ${player.name}`}
+                  >
+                    V
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setHeart(i, -1)}
                     disabled={hearts[i] === 0}
                     className="grid place-items-center w-11 h-11 rounded-full border border-line/15 disabled:opacity-25 active:scale-90 transition-transform"
@@ -594,7 +485,7 @@ function RoundForm({
                   >
                     <Minus className="w-5 h-5" />
                   </button>
-                  <span className="inline-flex items-center justify-center gap-1 w-14 text-center tabular text-xl font-medium" aria-label={`${hearts[i]} harten`}>
+                  <span className="inline-flex items-center justify-center gap-1 w-10 shrink-0 text-center tabular text-xl font-medium" aria-label={`${hearts[i]} harten`}>
                     <Heart className="w-4 h-4 text-ember fill-ember" aria-hidden />
                     {hearts[i]}
                   </span>
@@ -612,26 +503,6 @@ function RoundForm({
             })}
           </ul>
 
-          <div>
-            <p className="stat-label mb-2">Schoppenvrouw · {QUEEN} punten</p>
-            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Wie kreeg de schoppenvrouw?">
-              {players.map((player, i) => (
-                <button
-                  key={player.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={queen === i}
-                  onClick={() => {
-                    haptics.select();
-                    setQueen(queen === i ? null : i);
-                  }}
-                  className={`chip ${queen === i ? 'chip-active' : ''}`}
-                >
-                  {player.name}
-                </button>
-              ))}
-            </div>
-          </div>
         </>
       ) : (
         <div>
@@ -695,10 +566,7 @@ function EndOverlay({
   onUndo: () => void;
 }) {
   const { winners, losers } = ending;
-  const join = (idx: number[]) => {
-    const names = idx.map((i) => players[i].name);
-    return names.length > 1 ? `${names.slice(0, -1).join(', ')} & ${names[names.length - 1]}` : names[0];
-  };
+  const join = (idx: number[]) => joinNames(idx.map((i) => players[i].name));
   const title = join(winners);
   const winRound = sim.done[winners[0]] as number;
   // Finished players by the round they landed on 0, then the rest by how far they still have to go
@@ -815,18 +683,8 @@ export default function HartenjagenPage() {
 
   const withResult = (base: NightEntry[]): NightEntry[] => {
     if (!ending) return base;
-    const next = base.map((e) => ({ ...e }));
-    const bump = (name: string, key: 'wins' | 'losses') => {
-      let entry = next.find((e) => e.name.toLowerCase() === name.toLowerCase());
-      if (!entry) {
-        entry = { name, wins: 0, losses: 0 };
-        next.push(entry);
-      }
-      entry[key] += 1;
-    };
-    ending.winners.forEach((i) => bump(game.players[i].name, 'wins'));
-    ending.losers.forEach((i) => bump(game.players[i].name, 'losses'));
-    return next;
+    const names = (idx: number[]) => idx.map((i) => game.players[i].name);
+    return addResult(base, names(ending.winners), names(ending.losers));
   };
 
   const start = (names: string[]) => {

@@ -1,16 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
-import type { FormEvent } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronRight, Minus, Pencil, Undo2, RotateCcw, UserPlus, X, Play, Crown, Skull, Users, Beer } from 'lucide-react';
+import { Minus, Pencil, Undo2, RotateCcw, Play, Crown, Skull, Users, Beer } from 'lucide-react';
 import PageLayout from '../components/PageLayout';
 import BottleCap from '../components/BottleCap';
 import SEO from '../components/SEO';
 import Bubbles from '../components/Bubbles';
 import { haptics } from '../utils/haptic';
 import { stagger } from '../lib/stagger';
-import { ConfirmSheet, DealerTag, GameSwitch, NightStandings } from '../components/GameKit';
-import type { NightEntry } from '../components/GameKit';
-import { HAND, INK, INK_RED, rememberGame } from '../lib/games';
+import { ConfirmSheet, GameSwitch, ModePicker, NightStandings, PlayerPicker } from '../components/GameKit';
+import { HAND, INK, INK_RED, addResult, joinNames, newId, readStorage, rememberGame, writeStorage } from '../lib/games';
+import type { NightEntry } from '../lib/games';
 import { useWakeLock } from '../lib/useWakeLock';
 
 /*
@@ -50,55 +49,24 @@ interface Snapshot {
 interface GameState extends Snapshot {
   phase: 'setup' | 'playing';
   mode: GameMode;
-  /** Seat of whoever deals; passed on by hand because Toepen has no fixed rounds */
-  dealer: number;
   history: Snapshot[];
 }
 
-const EMPTY: GameState = { phase: 'setup', mode: 'winner', players: [], dealer: 0, history: [] };
-
-function readStorage<T>(key: string, fallback: T): T {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? (JSON.parse(raw) as T) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function writeStorage(key: string, value: unknown) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // storage unavailable — the game still works for this session
-  }
-}
+const EMPTY: GameState = { phase: 'setup', mode: 'winner', players: [], history: [] };
 
 /** Older saved games have no mode yet, and may still carry stake/round/dealer from an earlier version */
 function loadGame(): GameState {
   const saved = readStorage<Partial<GameState>>(STORAGE_KEY, EMPTY);
   return {
-    ...EMPTY,
-    ...saved,
+    phase: saved.phase === 'playing' ? 'playing' : 'setup',
     mode: saved.mode === 'loser' ? 'loser' : 'winner',
     players: saved.players ?? [],
-    dealer: Number.isInteger(saved.dealer) && (saved.dealer as number) < (saved.players?.length ?? 0) ? (saved.dealer as number) : 0,
     history: (saved.history ?? []).map((h) => ({ players: h.players })),
   };
 }
 
-const newId = () => Math.random().toString(36).slice(2, 10);
 const isOut = (p: Player) => p.score >= MAX_POINTS;
 const hasP = (p: Player) => p.score === P_POINTS;
-
-/** Next seat after `from` that is still in the game */
-function nextDealer(players: Player[], from: number): number {
-  for (let step = 1; step <= players.length; step++) {
-    const i = (from + step) % players.length;
-    if (!isOut(players[i])) return i;
-  }
-  return from;
-}
 
 /* ------------------------------------------------------------------ */
 
@@ -149,12 +117,10 @@ function Tally({ score, red }: { score: number; red: boolean }) {
 
 function PlayerRow({
   player,
-  dealer,
   onAdd,
   onSubtract,
 }: {
   player: Player;
-  dealer: boolean;
   onAdd: () => void;
   onSubtract: () => void;
 }) {
@@ -181,7 +147,6 @@ function PlayerRow({
           >
             {player.name}
           </span>
-          {dealer && !out && <DealerTag />}
           {p && (
             <span
               className="enter-pop shrink-0 grid place-items-center w-7 h-7 rounded-full border-2 text-lg leading-none"
@@ -252,127 +217,12 @@ function Setup({
   onStart: (names: string[]) => void;
 }) {
   const [names, setNames] = useState<string[]>(() => readStorage<string[]>(NAMES_KEY, []));
-  const [draft, setDraft] = useState('');
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  const trimmed = draft.trim();
-  const duplicate = names.some((n) => n.toLowerCase() === trimmed.toLowerCase());
-  const full = names.length >= MAX_PLAYERS;
-
-  const add = (e: FormEvent) => {
-    e.preventDefault();
-    if (!trimmed || duplicate || full) return;
-    setNames((prev) => [...prev, trimmed]);
-    setDraft('');
-    haptics.tap();
-    inputRef.current?.focus();
-  };
-
-  const remove = (name: string) => setNames((prev) => prev.filter((n) => n !== name));
-
-  const move = (index: number) => {
-    // Move player one seat up (wraps to end) — seat order matters for dealing
-    haptics.tap();
-    setNames((prev) => {
-      const next = [...prev];
-      const target = index === 0 ? next.length - 1 : index - 1;
-      [next[index], next[target]] = [next[target], next[index]];
-      return next;
-    });
-  };
 
   return (
     <div className="space-y-6">
-      {/* Game mode */}
-      <div>
-        <p className="stat-label mb-3 px-1">Hoe spelen jullie?</p>
-        <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Spelvorm">
-          {MODES.map(({ id, label, hint, icon: Icon }) => {
-            const active = mode === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                role="radio"
-                aria-checked={active}
-                onClick={() => {
-                  haptics.tap();
-                  onModeChange(id);
-                }}
-                className={`relative text-left rounded-2xl border p-4 transition-[border-color,background-color,transform] duration-200 active:scale-[0.98] ${
-                  active ? 'border-gold bg-gold/10 shadow-[0_8px_24px_-12px_rgb(var(--gold)/0.6)]' : 'border-line/10 bg-surface hover:border-line/25'
-                }`}
-              >
-                <span
-                  className={`grid place-items-center w-9 h-9 rounded-full mb-3 ${active ? 'bg-gold text-on-gold' : 'bg-line/10 text-muted'}`}
-                >
-                  <Icon className="w-5 h-5" aria-hidden />
-                </span>
-                <span className="block font-semibold leading-tight">{label}</span>
-                <span className="block mt-1 text-xs text-muted leading-snug">{hint}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <ModePicker modes={MODES} value={mode} onChange={onModeChange} />
 
-      <form onSubmit={add} className="surface p-4 sm:p-5">
-        <label htmlFor="player-name" className="stat-label block mb-3">
-          Wie doen er mee?
-        </label>
-        <div className="flex gap-2">
-          <input
-            ref={inputRef}
-            id="player-name"
-            className="field text-lg"
-            placeholder="Naam van speler"
-            value={draft}
-            maxLength={20}
-            autoComplete="off"
-            autoCapitalize="words"
-            enterKeyHint="done"
-            onChange={(e) => setDraft(e.target.value)}
-            disabled={full}
-            aria-describedby="player-hint"
-          />
-          <button type="submit" className="btn-primary px-4 shrink-0" disabled={!trimmed || duplicate || full} aria-label="Speler toevoegen">
-            <UserPlus className="w-5 h-5" />
-          </button>
-        </div>
-        <p id="player-hint" className={`mt-2 text-sm ${duplicate && trimmed ? 'text-ember' : 'text-muted'}`}>
-          {duplicate && trimmed
-            ? 'Die naam staat er al tussen.'
-            : full
-              ? `Maximaal ${MAX_PLAYERS} spelers.`
-              : 'Voeg spelers toe in zitvolgorde. Nummer 1 deelt als eerste. Tik op een naam om een plek op te schuiven.'}
-        </p>
-      </form>
-
-      {names.length > 0 ? (
-        <ul className="space-y-2" aria-label="Spelers">
-          {names.map((name, i) => (
-            <li key={name} className="enter-left surface flex items-center gap-3 pl-2 pr-2 py-2 rounded-2xl">
-              <button
-                type="button"
-                onClick={() => move(i)}
-                className="flex-1 min-w-0 flex items-center gap-3 min-h-[44px] text-left rounded-xl px-2 hover:bg-line/5"
-                aria-label={`${name}, plek ${i + 1}. Tik om een plek op te schuiven`}
-              >
-                <span className="grid place-items-center w-8 h-8 shrink-0 rounded-full bg-line/10 text-sm tabular text-muted">{i + 1}</span>
-                <span className="font-medium text-lg truncate">{name}</span>
-              </button>
-              <button type="button" onClick={() => remove(name)} className="icon-btn text-muted" aria-label={`Verwijder ${name}`}>
-                <X className="w-5 h-5" />
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="text-center py-8 text-muted">
-          <Users className="w-8 h-8 mx-auto mb-3 opacity-60" aria-hidden />
-          Nog geen spelers.
-        </div>
-      )}
+      <PlayerPicker names={names} max={MAX_PLAYERS} hint="Tik op een naam om een plek op te schuiven." onChange={setNames} />
 
       <NightStandings night={night} onClear={onClearNight} />
 
@@ -440,7 +290,7 @@ function EndOverlay({
 }) {
   const lost = mode === 'loser';
   const names = players.map((p) => p.name);
-  const title = names.length > 1 ? `${names.slice(0, -1).join(', ')} & ${names[names.length - 1]}` : names[0];
+  const title = joinNames(names);
 
   return (
     <div
@@ -554,21 +404,8 @@ export default function ToepenPage() {
   /** The night standings including the game that just ended (recorded once you move on) */
   const withResult = (base: NightEntry[]): NightEntry[] => {
     if (ended.length === 0) return base;
-    const next = base.map((e) => ({ ...e }));
-    const bump = (name: string, key: 'wins' | 'losses') => {
-      let entry = next.find((e) => e.name.toLowerCase() === name.toLowerCase());
-      if (!entry) {
-        entry = { name, wins: 0, losses: 0 };
-        next.push(entry);
-      }
-      entry[key] += 1;
-    };
-    if (game.mode === 'loser') {
-      ended.forEach((p) => bump(p.name, 'losses'));
-    } else {
-      bump(ended[0].name, 'wins');
-    }
-    return next;
+    const names = ended.map((p) => p.name);
+    return game.mode === 'loser' ? addResult(base, [], names) : addResult(base, names, []);
   };
 
   /** Apply a change and push the previous state on the undo stack */
@@ -579,13 +416,12 @@ export default function ToepenPage() {
       history: [...g.history, { players: g.players }].slice(-UNDO_LIMIT),
     }));
 
-  const start = (names: string[], mode: GameMode = setupMode, dealer = 0) => {
+  const start = (names: string[], mode: GameMode = setupMode) => {
     haptics.success();
     setGame({
       phase: 'playing',
       mode,
       players: names.map((name) => ({ id: newId(), name, score: 0 })),
-      dealer: dealer % Math.max(1, names.length),
       history: [],
     });
   };
@@ -621,14 +457,8 @@ export default function ToepenPage() {
     recordResult();
     start(
       game.players.map((p) => p.name),
-      game.mode,
-      dealerIdx + 1
+      game.mode
     );
-  };
-
-  const passDeal = () => {
-    haptics.tap();
-    setGame((g) => ({ ...g, dealer: nextDealer(g.players, dealerIdx) }));
   };
 
   const newPlayers = () => {
@@ -645,8 +475,6 @@ export default function ToepenPage() {
 
   // Status line: in "tot 1 verliezer" the interesting bit is who's closest to 15
   const sorted = [...alive].sort((a, b) => a.score - b.score);
-  // If the dealer has just been knocked out, the deal moves on to the next player still in
-  const dealerIdx = game.players[game.dealer] && !isOut(game.players[game.dealer]) ? game.dealer : nextDealer(game.players, game.dealer);
   const best = sorted[0];
   const worst = sorted[sorted.length - 1];
 
@@ -704,18 +532,9 @@ export default function ToepenPage() {
             >
               <div className="absolute inset-2 rounded-[1.6rem] border-2 border-dashed pointer-events-none" style={{ borderColor: `${INK}22` }} aria-hidden />
               <div className="relative flex items-center justify-between gap-3 mb-1">
-                <h2 className="sr-only">De stand</h2>
-                <button
-                  type="button"
-                  onClick={passDeal}
-                  className="min-w-0 inline-flex items-center gap-1 h-11 -ml-1 pl-1 pr-2 rounded-full text-2xl leading-none active:bg-black/5"
-                  style={{ ...HAND, fontWeight: 700 }}
-                  aria-label={`${game.players[dealerIdx]?.name} deelt. Tik om de deal door te geven`}
-                >
-                  <span className="truncate leading-[1.3]">{game.players[dealerIdx]?.name}</span>
-                  <span className="shrink-0">deelt</span>
-                  <ChevronRight className="w-5 h-5 shrink-0 opacity-60" aria-hidden />
-                </button>
+                <h2 className="text-2xl leading-none" style={{ ...HAND, fontWeight: 700 }}>
+                  De stand
+                </h2>
                 <button
                   type="button"
                   onClick={undo}
@@ -728,11 +547,10 @@ export default function ToepenPage() {
                 </button>
               </div>
               <ul className="relative" aria-label="Scorebord">
-                {game.players.map((player, i) => (
+                {game.players.map((player) => (
                   <PlayerRow
                     key={player.id}
                     player={player}
-                    dealer={i === dealerIdx}
                     onAdd={() => addPoints(player.id)}
                     onSubtract={() => subtractPoint(player.id)}
                   />
