@@ -1,35 +1,21 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-27T12:42:30.586Z",
-  "count": 405,
-  "scrape_duration_seconds": 1.5,
+  "fetched_at": "2026-12-27T17:53:31.026Z",
+  "count": 407,
+  "scrape_duration_seconds": 1.85,
   "stats": {
-    "total_fetched": 405,
-    "total_valid": 405,
+    "total_fetched": 407,
+    "total_valid": 407,
     "duplicates_removed": 0,
     "errors": 0,
     "by_category": {
       "Wisseltap bieren": 18,
       "Vaste bieren van de tap": 11,
-      "Op=Op kaart": 81,
+      "Op=Op kaart": 83,
       "Bierbijbel": 295
     }
   },
   "beers": [
-    {
-      "name": "Glühkriek",
-      "beer_url": "https://untappd.com/b/brouwerij-liefmans-gluhkriek/2353",
-      "image_url": "https://labels.untappd.com/2353",
-      "style": "Fruit Beer",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 6,
-      "ibu": 13,
-      "rating": 3.45,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
     {
       "name": "Delirium Noël / Christmas",
       "beer_url": "https://untappd.com/b/delirium-huyghe-brewery-delirium-noel-christmas/8767",
@@ -59,6 +45,34 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
     {
+      "name": "Glühkriek",
+      "beer_url": "https://untappd.com/b/brouwerij-liefmans-gluhkriek/2353",
+      "image_url": "https://labels.untappd.com/2353",
+      "style": "Fruit Beer",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 6,
+      "ibu": 13,
+      "rating": 3.45,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
+      "name": "Winter Haze",
+      "beer_url": "https://untappd.com/b/brouwerij-kees-winter-haze/7722477",
+      "image_url": "https://labels.untappd.com/7722477",
+      "style": "IPA - New England / Hazy",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 5.5,
+      "ibu": null,
+      "rating": 3.49,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
       "name": "Gouden Vorst",
       "beer_url": "https://untappd.com/b/delirium-huyghe-brewery-gouden-vorst/7685254",
       "image_url": "https://labels.untappd.com/7685254",
@@ -68,7 +82,7 @@
       "subcategory": null,
       "abv": 6.5,
       "ibu": 26,
-      "rating": 3.54,
+      "rating": 3.53,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -83,20 +97,6 @@
       "abv": 7.5,
       "ibu": 25,
       "rating": 3.59,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
-      "name": "Jingle Hops 2026",
-      "beer_url": "https://untappd.com/b/brouwerij-kees-jingle-hops-2026/7672720",
-      "image_url": "https://labels.untappd.com/7672720",
-      "style": "IPA - Triple",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 8,
-      "ibu": 51,
-      "rating": 3.63,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -271,6 +271,34 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
     {
+      "name": "Triporteur From Heaven",
+      "beer_url": "https://untappd.com/b/bombrewery-triporteur-from-heaven/213636",
+      "image_url": "https://labels.untappd.com/213636",
+      "style": "Belgian Blonde",
+      "brewery_url": null,
+      "category": "Op=Op kaart",
+      "subcategory": null,
+      "abv": 6.2,
+      "ibu": 28,
+      "rating": 3.55,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
+    },
+    {
+      "name": "Kameradski Balsamico",
+      "beer_url": "https://untappd.com/b/brouwerij-t-verzet-kameradski-balsamico/1868050",
+      "image_url": "https://labels.untappd.com/1868050",
+      "style": "Stout - Russian Imperial",
+      "brewery_url": null,
+      "category": "Op=Op kaart",
+      "subcategory": null,
+      "abv": 12.5,
+      "ibu": 45,
+      "rating": 3.59,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
+    },
+    {
       "name": "SIPA",
       "beer_url": "https://untappd.com/b/biergilde-sainte-gertrude-sipa/7738096",
       "image_url": "https://labels.untappd.com/7738096",
@@ -295,7 +323,7 @@
       "subcategory": null,
       "abv": 9,
       "ibu": 40,
-      "rating": 3.41,
+      "rating": 3.42,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -323,7 +351,7 @@
       "subcategory": null,
       "abv": 8.5,
       "ibu": null,
-      "rating": 3.25,
+      "rating": 3.27,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -887,7 +915,7 @@
       "subcategory": null,
       "abv": 10.5,
       "ibu": 29,
-      "rating": 3.86,
+      "rating": 3.85,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -1139,7 +1167,7 @@
       "subcategory": null,
       "abv": 9.5,
       "ibu": null,
-      "rating": 4.18,
+      "rating": 4.2,
       "container": "473ml",
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -1321,7 +1349,7 @@
       "subcategory": null,
       "abv": 12,
       "ibu": null,
-      "rating": 4.29,
+      "rating": 4.28,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -2884,7 +2912,7 @@
       "subcategory": "Amber - Red Ale",
       "abv": 7.5,
       "ibu": 26,
-      "rating": 3.49,
+      "rating": 3.5,
       "container": "33cl Bottle",
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141985"
     },
@@ -3782,7 +3810,7 @@
       "subcategory": "Blond - Sterk Blond - Tripels",
       "abv": 10,
       "ibu": 35,
-      "rating": 3.53,
+      "rating": 3.52,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141985"
     },
