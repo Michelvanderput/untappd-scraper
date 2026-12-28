@@ -1,8 +1,8 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-28T15:39:33.611Z",
+  "fetched_at": "2026-12-28T22:08:57.094Z",
   "count": 407,
-  "scrape_duration_seconds": 2.56,
+  "scrape_duration_seconds": 1.64,
   "stats": {
     "total_fetched": 407,
     "total_valid": 407,
@@ -11,11 +11,25 @@
     "by_category": {
       "Wisseltap bieren": 18,
       "Op=Op kaart": 83,
-      "Bierbijbel": 295,
-      "Vaste bieren van de tap": 11
+      "Vaste bieren van de tap": 11,
+      "Bierbijbel": 295
     }
   },
   "beers": [
+    {
+      "name": "Glühkriek",
+      "beer_url": "https://untappd.com/b/brouwerij-liefmans-gluhkriek/2353",
+      "image_url": "https://labels.untappd.com/2353",
+      "style": "Fruit Beer",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 6,
+      "ibu": 13,
+      "rating": 3.45,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
     {
       "name": "Delirium Noël / Christmas",
       "beer_url": "https://untappd.com/b/delirium-huyghe-brewery-delirium-noel-christmas/8767",
@@ -45,16 +59,16 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
     {
-      "name": "Glühkriek",
-      "beer_url": "https://untappd.com/b/brouwerij-liefmans-gluhkriek/2353",
-      "image_url": "https://labels.untappd.com/2353",
-      "style": "Fruit Beer",
+      "name": "Witte Winter",
+      "beer_url": "https://untappd.com/b/jopen-witte-winter/6073415",
+      "image_url": "https://labels.untappd.com/6073415",
+      "style": "Wheat Beer - Witbier / Blanche",
       "brewery_url": null,
       "category": "Wisseltap bieren",
       "subcategory": null,
-      "abv": 6,
-      "ibu": 13,
-      "rating": 3.45,
+      "abv": 7.5,
+      "ibu": 25,
+      "rating": 3.59,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -87,16 +101,16 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
     {
-      "name": "Witte Winter",
-      "beer_url": "https://untappd.com/b/jopen-witte-winter/6073415",
-      "image_url": "https://labels.untappd.com/6073415",
-      "style": "Wheat Beer - Witbier / Blanche",
+      "name": "Meesterstuk 2026",
+      "beer_url": "https://untappd.com/b/jopen-meesterstuk-2026/6421726",
+      "image_url": "https://labels.untappd.com/6421726",
+      "style": "Stout - Imperial / Double Pastry",
       "brewery_url": null,
       "category": "Wisseltap bieren",
       "subcategory": null,
-      "abv": 7.5,
-      "ibu": 25,
-      "rating": 3.59,
+      "abv": 11.1,
+      "ibu": 20,
+      "rating": 3.93,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -154,20 +168,6 @@
       "abv": 11.2,
       "ibu": null,
       "rating": 3.96,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
-      "name": "Deer Hunter (2026)",
-      "beer_url": "https://untappd.com/b/frontaal-brewing-co-deer-hunter-2026/7661260",
-      "image_url": "https://labels.untappd.com/7661260",
-      "style": "Stout - Imperial / Double",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 10,
-      "ibu": null,
-      "rating": 3.85,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
