@@ -1,8 +1,8 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-29T14:35:50.568Z",
+  "fetched_at": "2026-12-29T19:44:50.012Z",
   "count": 407,
-  "scrape_duration_seconds": 1.96,
+  "scrape_duration_seconds": 1.74,
   "stats": {
     "total_fetched": 407,
     "total_valid": 407,
@@ -11,11 +11,25 @@
     "by_category": {
       "Wisseltap bieren": 18,
       "Vaste bieren van de tap": 11,
-      "Op=Op kaart": 83,
-      "Bierbijbel": 295
+      "Bierbijbel": 295,
+      "Op=Op kaart": 83
     }
   },
   "beers": [
+    {
+      "name": "Tynt Meadow Blond",
+      "beer_url": "https://untappd.com/b/mount-saint-bernard-abbey-tynt-meadow-blond/5571049",
+      "image_url": "https://labels.untappd.com/5571049",
+      "style": "Blonde / Golden Ale - English",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 5,
+      "ibu": null,
+      "rating": 3.54,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
     {
       "name": "Glühkriek",
       "beer_url": "https://untappd.com/b/brouwerij-liefmans-gluhkriek/2353",
@@ -140,20 +154,6 @@
       "abv": 8.5,
       "ibu": 20,
       "rating": 3.58,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
-      "name": "Mestreechs Bloond / Maastrichts Blond",
-      "beer_url": "https://untappd.com/b/brouwerij-klinker-mestreechs-bloond-maastrichts-blond/4744344",
-      "image_url": "https://labels.untappd.com/4744344",
-      "style": "Blonde / Golden Ale - Other",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 6,
-      "ibu": 20,
-      "rating": 3.4,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -337,7 +337,7 @@
       "subcategory": null,
       "abv": 10,
       "ibu": 15,
-      "rating": 0,
+      "rating": 4.03,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
