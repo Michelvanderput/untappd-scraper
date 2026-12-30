@@ -1,17 +1,17 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-30T13:42:41.880Z",
-  "count": 406,
-  "scrape_duration_seconds": 2.08,
+  "fetched_at": "2026-12-30T19:13:04.189Z",
+  "count": 407,
+  "scrape_duration_seconds": 1.82,
   "stats": {
-    "total_fetched": 406,
-    "total_valid": 406,
+    "total_fetched": 407,
+    "total_valid": 407,
     "duplicates_removed": 0,
     "errors": 0,
     "by_category": {
-      "Vaste bieren van de tap": 11,
       "Wisseltap bieren": 18,
-      "Op=Op kaart": 82,
+      "Vaste bieren van de tap": 11,
+      "Op=Op kaart": 83,
       "Bierbijbel": 295
     }
   },
@@ -96,7 +96,7 @@
       "subcategory": null,
       "abv": 6.5,
       "ibu": 26,
-      "rating": 3.54,
+      "rating": 3.59,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -195,7 +195,7 @@
       "subcategory": null,
       "abv": 5.5,
       "ibu": null,
-      "rating": 3.73,
+      "rating": 3.72,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -337,7 +337,7 @@
       "subcategory": null,
       "abv": 10,
       "ibu": 15,
-      "rating": 4.03,
+      "rating": 4.02,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -351,7 +351,7 @@
       "subcategory": null,
       "abv": 8.5,
       "ibu": null,
-      "rating": 3.27,
+      "rating": 3.25,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -578,7 +578,7 @@
       "subcategory": null,
       "abv": 10,
       "ibu": 20,
-      "rating": 3.68,
+      "rating": 3.69,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -831,7 +831,7 @@
       "subcategory": null,
       "abv": 5.5,
       "ibu": null,
-      "rating": 3.73,
+      "rating": 3.72,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -957,7 +957,7 @@
       "subcategory": null,
       "abv": 11.1,
       "ibu": null,
-      "rating": 3.89,
+      "rating": 3.9,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -1242,6 +1242,34 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
     {
+      "name": "Gooische Grape Ale XII - Brandy Barrel Aged",
+      "beer_url": "https://untappd.com/b/gooische-bierbrouwerij-gooische-grape-ale-xii-brandy-barrel-aged/6372964",
+      "image_url": "https://labels.untappd.com/6372964",
+      "style": "Grape Ale - Other",
+      "brewery_url": null,
+      "category": "Op=Op kaart",
+      "subcategory": null,
+      "abv": 10,
+      "ibu": null,
+      "rating": 3.76,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
+    },
+    {
+      "name": "Gooische Barley Wine BA Ruby Port",
+      "beer_url": "https://untappd.com/b/gooische-bierbrouwerij-gooische-barley-wine-ba-ruby-port/6493772",
+      "image_url": "https://labels.untappd.com/6493772",
+      "style": "Barleywine - Other",
+      "brewery_url": null,
+      "category": "Op=Op kaart",
+      "subcategory": null,
+      "abv": 11,
+      "ibu": null,
+      "rating": 3.91,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
+    },
+    {
       "name": "Oude Kriek Jart-Elle (2025)",
       "beer_url": "https://untappd.com/b/lambiek-fabriek-oude-kriek-jart-elle-2025/6533048",
       "image_url": "https://labels.untappd.com/6533048",
@@ -1293,21 +1321,7 @@
       "subcategory": null,
       "abv": 11,
       "ibu": null,
-      "rating": 3.85,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
-    },
-    {
-      "name": "Gooische Barley Wine (gerijpt Op Brandy Vaten)",
-      "beer_url": "https://untappd.com/b/gooische-bierbrouwerij-gooische-barley-wine-gerijpt-op-brandy-vaten/6495141",
-      "image_url": "https://labels.untappd.com/6495141",
-      "style": "Barleywine - Other",
-      "brewery_url": null,
-      "category": "Op=Op kaart",
-      "subcategory": null,
-      "abv": 11,
-      "ibu": null,
-      "rating": 4.08,
+      "rating": 3.84,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
