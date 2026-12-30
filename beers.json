@@ -1,35 +1,21 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-29T23:08:04.485Z",
-  "count": 407,
-  "scrape_duration_seconds": 1.85,
+  "fetched_at": "2026-12-30T13:42:41.880Z",
+  "count": 406,
+  "scrape_duration_seconds": 2.08,
   "stats": {
-    "total_fetched": 407,
-    "total_valid": 407,
+    "total_fetched": 406,
+    "total_valid": 406,
     "duplicates_removed": 0,
     "errors": 0,
     "by_category": {
-      "Wisseltap bieren": 18,
       "Vaste bieren van de tap": 11,
-      "Op=Op kaart": 83,
+      "Wisseltap bieren": 18,
+      "Op=Op kaart": 82,
       "Bierbijbel": 295
     }
   },
   "beers": [
-    {
-      "name": "Tynt Meadow Blond",
-      "beer_url": "https://untappd.com/b/mount-saint-bernard-abbey-tynt-meadow-blond/5571049",
-      "image_url": "https://labels.untappd.com/5571049",
-      "style": "Blonde / Golden Ale - English",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 5,
-      "ibu": null,
-      "rating": 3.54,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
     {
       "name": "Glühkriek",
       "beer_url": "https://untappd.com/b/brouwerij-liefmans-gluhkriek/2353",
@@ -115,6 +101,20 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
     {
+      "name": "Tynt Meadow Blond",
+      "beer_url": "https://untappd.com/b/mount-saint-bernard-abbey-tynt-meadow-blond/5571049",
+      "image_url": "https://labels.untappd.com/5571049",
+      "style": "Blonde / Golden Ale - English",
+      "brewery_url": null,
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 5,
+      "ibu": null,
+      "rating": 3.54,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
       "name": "Meesterstuk 2026",
       "beer_url": "https://untappd.com/b/jopen-meesterstuk-2026/6421726",
       "image_url": "https://labels.untappd.com/6421726",
@@ -167,7 +167,7 @@
       "subcategory": null,
       "abv": 11.2,
       "ibu": null,
-      "rating": 3.95,
+      "rating": 3.96,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -597,20 +597,6 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
     {
-      "name": "Vreug Duuster (Editie 2026-2027)",
-      "beer_url": "https://untappd.com/b/brouwerij-vakwerk-vreug-duuster-editie-2026-2027/7658638",
-      "image_url": "https://labels.untappd.com/7658638",
-      "style": "Winter Ale",
-      "brewery_url": null,
-      "category": "Op=Op kaart",
-      "subcategory": null,
-      "abv": 8.8,
-      "ibu": 24,
-      "rating": 3.73,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
-    },
-    {
       "name": "Light Pants",
       "beer_url": "https://untappd.com/b/de-struise-brouwers-light-pants/5908104",
       "image_url": "https://labels.untappd.com/5908104",
@@ -690,7 +676,7 @@
       "subcategory": null,
       "abv": 11,
       "ibu": null,
-      "rating": 4.08,
+      "rating": 4.07,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -985,7 +971,7 @@
       "subcategory": null,
       "abv": 8.2,
       "ibu": null,
-      "rating": 3.07,
+      "rating": 3.06,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -1041,7 +1027,7 @@
       "subcategory": null,
       "abv": 5,
       "ibu": 29,
-      "rating": 3.26,
+      "rating": 3.27,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -2078,7 +2064,7 @@
       "subcategory": "Geuzes - Wild Ales - Sours",
       "abv": 8,
       "ibu": 20,
-      "rating": 3.78,
+      "rating": 3.77,
       "container": "37,5cl Bottle",
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141985"
     },
@@ -5082,7 +5068,7 @@
       "subcategory": "Donker - Sterk Donker",
       "abv": 11,
       "ibu": 35,
-      "rating": 3.89,
+      "rating": 3.88,
       "container": "33cl Bottle",
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141985"
     },
