@@ -1,8 +1,8 @@
 {
   "source": "https://untappd.com/v/biertaverne-de-gouverneur/1826909",
-  "fetched_at": "2026-12-30T23:36:41.146Z",
+  "fetched_at": "2026-12-31T13:55:53.092Z",
   "count": 407,
-  "scrape_duration_seconds": 1.69,
+  "scrape_duration_seconds": 1.51,
   "stats": {
     "total_fetched": 407,
     "total_valid": 407,
@@ -31,20 +31,6 @@
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
     {
-      "name": "Delirium Noël / Christmas",
-      "beer_url": "https://untappd.com/b/delirium-huyghe-brewery-delirium-noel-christmas/8767",
-      "image_url": "https://labels.untappd.com/8767",
-      "style": "Winter Ale",
-      "brewery_url": null,
-      "category": "Wisseltap bieren",
-      "subcategory": null,
-      "abv": 10,
-      "ibu": 26,
-      "rating": 3.74,
-      "container": null,
-      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
-    },
-    {
       "name": "Bush de Noël",
       "beer_url": "https://untappd.com/b/brasserie-dubuisson-bush-de-noel/12695",
       "image_url": "https://labels.untappd.com/12695",
@@ -69,6 +55,21 @@
       "abv": 7.5,
       "ibu": 25,
       "rating": 3.59,
+      "container": null,
+      "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
+    },
+    {
+      "name": "Artevelde Grand Cru",
+      "beer_url": "https://untappd.com/b/stadsbrouwerij-artevelde-artevelde-grand-cru/5171696",
+      "image_url": "https://labels.untappd.com/5171696",
+      "style": "Belgian Dubbel",
+      "brewery": "Stadsbrouwerij Artevelde",
+      "brewery_url": "https://untappd.com/w/stadsbrouwerij-artevelde/528216",
+      "category": "Wisseltap bieren",
+      "subcategory": null,
+      "abv": 7.3,
+      "ibu": null,
+      "rating": 3.55,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -167,7 +168,7 @@
       "subcategory": null,
       "abv": 11.2,
       "ibu": null,
-      "rating": 3.96,
+      "rating": 3.95,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141695"
     },
@@ -705,7 +706,7 @@
       "subcategory": null,
       "abv": 5.7,
       "ibu": 25,
-      "rating": 3.4,
+      "rating": 3.39,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -943,7 +944,7 @@
       "subcategory": null,
       "abv": 11.3,
       "ibu": null,
-      "rating": 3.76,
+      "rating": 3.75,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -999,7 +1000,7 @@
       "subcategory": null,
       "abv": 6.2,
       "ibu": 49,
-      "rating": 3.56,
+      "rating": 3.57,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141692"
     },
@@ -3796,7 +3797,7 @@
       "subcategory": "Trappistenbieren",
       "abv": 7.6,
       "ibu": 15,
-      "rating": 3.54,
+      "rating": 3.53,
       "container": null,
       "source_menu_url": "https://untappd.com/v/biertaverne-de-gouverneur/1826909?menu_id=141985"
     },
